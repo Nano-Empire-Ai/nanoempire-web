@@ -1,12 +1,12 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-11-27",
+  "last_updated": "2026-11-29",
   "rolling_window_days": 7,
   "summary": {
     "total_recalls_indexed": 25,
     "recent_recalls_count": 0,
-    "total_mcp_repos_audited": 55,
-    "recent_audits_count": 8,
+    "total_mcp_repos_audited": 57,
+    "recent_audits_count": 10,
     "quarantined_records_count": 2
   },
   "recent_recalls": [],
@@ -175,6 +175,26 @@
       "preaudit_id": "SP-83828C4A9C8F8F71",
       "surface_summary": "Scanned 4 entrypoints (src/main.rs, crates/net/src/mcp.rs); 1 line-cited sinks incl. SHELL_EXEC_SURFACE at crates/net/src/mcp.rs:L171.",
       "findings_count": 1,
+      "governance_gaps_count": 1
+    },
+    {
+      "repo": "ahpio/ahpd",
+      "stars": 22,
+      "score": 92,
+      "tree_sha": "5f61b2ed6c8b",
+      "preaudit_id": "SP-C15D65420A878CA5",
+      "surface_summary": "Scanned 4 entrypoints (tools/git.ts, tools/wait.ts); 0 static shell/eval sinks; 1 governance gaps flagged.",
+      "findings_count": 0,
+      "governance_gaps_count": 1
+    },
+    {
+      "repo": "futuretea/rancher-mcp-server",
+      "stars": 21,
+      "score": 92,
+      "tree_sha": "c7b0d92a42bf",
+      "preaudit_id": "SP-2844CFEAEBC07C82",
+      "surface_summary": "Scanned 4 entrypoints (pkg/server/mcp/mcp.go, pkg/toolset/client.go); 0 static shell/eval sinks; 1 governance gaps flagged.",
+      "findings_count": 0,
       "governance_gaps_count": 1
     }
   ]

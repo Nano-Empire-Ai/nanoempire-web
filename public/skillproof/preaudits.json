@@ -1,9 +1,9 @@
 {
   "schema": "https://www.nanoempireai.com/skillproof/preaudits.v1.json",
   "schema_version": "1.1.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-29",
   "quality_gate_policy": "Requires >=1 sampled code entrypoint (sampled_source_files) AND line-cited static/governance findings; stub/list-only repos quarantined.",
-  "total_repos_audited": 55,
+  "total_repos_audited": 57,
   "certification_endpoint": "https://www.nanoempireai.com/skillproof",
   "changelog_url": "https://www.nanoempireai.com/changelog.json",
   "status_url": "https://www.nanoempireai.com/status.json",
@@ -1770,6 +1770,28 @@
       "surface_summary": "Scanned 4 entrypoints (cmd/mcp-assert/main.go, go-plugin/mcpassert.go); 0 static shell/eval sinks; 1 governance gaps flagged."
     },
     {
+      "repo": "ahpio/ahpd",
+      "stars": 22,
+      "branch": "main",
+      "tree_sha": "5f61b2ed6c8b",
+      "license": "MIT",
+      "total_files_in_repo": 6446,
+      "sampled_source_files": [
+        "tools/git.ts",
+        "tools/wait.ts",
+        "tools/links.ts",
+        "tools/posix.ts"
+      ],
+      "skillproof_score": 92,
+      "governance_gaps": [
+        "Missing `SECURITY.md` vulnerability disclosure policy"
+      ],
+      "code_surface_findings": [],
+      "preaudit_id": "SP-C15D65420A878CA5",
+      "audited_at": "2026-11-29",
+      "surface_summary": "Scanned 4 entrypoints (tools/git.ts, tools/wait.ts); 0 static shell/eval sinks; 1 governance gaps flagged."
+    },
+    {
       "repo": "fathomise/MailFathom",
       "stars": 21,
       "branch": "main",
@@ -1797,6 +1819,28 @@
       "preaudit_id": "SP-0CEF74F9F140E34F",
       "audited_at": "2026-11-09",
       "surface_summary": "Scanned 4 entrypoints (design/data/client-states.js, design/logic/client-states.js); 1 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at docfx/template/public/main.js:L91."
+    },
+    {
+      "repo": "futuretea/rancher-mcp-server",
+      "stars": 21,
+      "branch": "main",
+      "tree_sha": "c7b0d92a42bf",
+      "license": "Apache-2.0",
+      "total_files_in_repo": 188,
+      "sampled_source_files": [
+        "pkg/server/mcp/mcp.go",
+        "pkg/toolset/client.go",
+        "pkg/toolset/toolset.go",
+        "pkg/client/steve/gvr.go"
+      ],
+      "skillproof_score": 92,
+      "governance_gaps": [
+        "Missing `SECURITY.md` vulnerability disclosure policy"
+      ],
+      "code_surface_findings": [],
+      "preaudit_id": "SP-2844CFEAEBC07C82",
+      "audited_at": "2026-11-29",
+      "surface_summary": "Scanned 4 entrypoints (pkg/server/mcp/mcp.go, pkg/toolset/client.go); 0 static shell/eval sinks; 1 governance gaps flagged."
     },
     {
       "repo": "Nano-Empire-Ai/nanoempire-web",
