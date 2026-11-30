@@ -1,4 +1,4 @@
-# The Machine Economy: State of the Stack (November 25, 2026)
+# The Machine Economy: State of the Stack (November 30, 2026)
 
 *The rails are real. The buyers and the autonomous volume are early. While the agent-payment stack is now institutionalized across composable identity, communication, and settlement layers, measured machine spend remains overwhelmingly sub-dollar to sub-cent micro-traffic (~$0.05 average, with >87–90% under $0.10 and 90.8% under $0.01 in sampled Base+Solana cohorts), and institutional automation readiness scores just **12/100** vs. **60.7/100** for micropayments. Recent live security failures (~$281k drained via untrusted instruction encodings, and 20 disclosed `x402` attack categories enabling 10× overpayment) prove that **identity-to-trust translation (`KYA`), non-repudiable pre-payment verification (`SkillProof`), deterministic compliance gates outside the LLM (`BidShield`), and unified compliance graph verification (`VCIL`)—not raw payment rails—are the binding constraints to scale.** Nano Empire sits in the deterministic verification and tollbooth layer, not the hype layer.*
 
@@ -12,6 +12,30 @@
   - **Staff on Demand & Algorithms:** `POST /api/mcp` (`jev_causal_entropy_router`) scores candidate agent steps and recommends deterministic verification gates (`/api/skillproof/status`, `/api/bidshield/gate`, `/api/x402/guard`).
   - **Community & Crowd Leaderboard:** Publicly ranked pre-audit leaderboard at `https://www.nanoempireai.com/skillproof/leaderboard.json` (`30` pre-audited repos scored by `skillproof_score` and `optionality_delta_bps`).
   - **Fail-Closed Honesty Latch:** All canonical locks remain immutable (`46,642` recall records, `853` live CanadaBuys tenders, `$299 / $499 / $999` BidShield, `$499` Zero-PHI HealthShield, `0` outside paying customers, `1` operator self-test on Base block `51961194`).
+
+---
+
+## Update: November 30, 2026 — Card-Network Acceptance Expansion + Gemini AP2 Live; x402 Cumulative ~209M
+
+- **Visa Agentic Ready Acceptance Expansion (`SIG-2026-11-30-VISA-AGENTIC-READY-EU`, Nov 18, 2026):** Visa extended Agentic Ready (part of Intelligent Commerce) to the European acceptance side with **85+** initial participants (Adyen, Barclaycard Payments, Checkout.com, Global Payments, Nuvei, PayPal, Stripe, Worldline, and others), joining 40+ European issuers already in the program. Provides a shared framework for recognizing, authenticating, and processing agent-initiated transactions on consumer and commercial cards (`optionality_delta_bps: +380`, `SPAR: external_noise`).
+- **Google Gemini Tasks + AP2 / Google Pay Live (`SIG-2026-11-30-AP2-GEMINI-LIVE`, Nov 17, 2026):** Gemini now uses AP2 for purchases via Google Pay checkout in Tasks (US users 18+, English), with hard spending caps, store restrictions, network tokens (Mastercard/Visa), and receipts in Google Wallet. Demonstrates signed-mandate authorization at consumer scale while remaining human-gated by default (`optionality_delta_bps: +450`, `SPAR: external_noise`).
+- **`x402` Volume Continuity (`SIG-2026-11-30-X402-VOL-UPDATE`, Nov 30, 2026):** `agenteconomy.to` reports **~208.98 million** cumulative on-chain transactions settling **~$43.87 million** across 12 chains / 18 facilitators (latest complete day Nov 29: `478,571` txs; recent daily run-rate `~400–500k`). Continues post-speculation micro-traffic floor (sub-dollar to sub-cent USDC dominant); organic commercial value remains modest relative to transaction counts (`optionality_delta_bps: +110`, `SPAR: external_noise`).
+- **Black Friday 2026 Agent Checkout Reality:** Adobe/Accertify data shows AI-referred retailer traffic doubled and agents interacted with 55% of merchants, yet completed **<1%** of purchases — proving influence far exceeds autonomous checkout while trust, authorization evidence, and spend limits remain the binding constraints.
+
+---
+
+## Update: November 29, 2026 — x402 Advances to 208.5M Txs / $43.83M; ERC-8004 Reaches 2.37M Identities; Visa Agentic Ready Expands
+
+- **`x402` Multi-Chain Volume Update (`SIG-2026-11-29-X402-VOL`, Nov 29, 2026):** `agenteconomy.to` reports **208,479,111** cumulative on-chain transactions settling **$43,829,076** across 12 chains / 18 facilitators (Nov 28: `504,476` txs; Base dominant) (`optionality_delta_bps: +80`, `SPAR: external_noise`).
+- **ERC-8004 Identity Registry Growth (`SIG-2026-11-29-ERC8004`, Nov 29, 2026):** `agenteconomy.to` counts **2,369,922** registered agents across 24 chains (Base: `1,232,978`), with recent 7-day concentration ~94% from a single domain — highlighting Sybil/inflation risk and proving on-chain registration does not equal behavioral trust (`optionality_delta_bps: +180`, `SPAR: external_noise`).
+- **Visa Agentic Ready Acceptance Ecosystem (`SIG-2026-11-29-VISA-AGENTIC`, Nov 18, 2026):** Expanded beyond issuers to merchants, PSPs, and acquirers (140+ launch participants globally, more expected in 2027), reinforcing pre-action verification layers (`optionality_delta_bps: +280`, `SPAR: external_noise`).
+
+---
+
+## Update: November 28, 2026 — x402 Cumulative Advances to 208M Txs / $43.8M; Directory Reaches 1,465 Services
+
+- **`x402` Multi-Chain Volume Continuity (`SIG-2026-11-28-X402-VOL`, Nov 28, 2026):** `agenteconomy.to` reports **207,997,570** cumulative on-chain transactions settling **$43,798,453** across 12 chains / 18 facilitators (Nov 27: `519,448` txs; trailing 7d ~3.85M; all-time average ~$0.21, recent months sub-dime) (`optionality_delta_bps: +80`, `SPAR: external_noise`).
+- **Directory & Service Growth (`SIG-2026-11-28-X402-LIST`, Nov 28, 2026):** x402 List tracks **1,465** services (**1,389** payment-ready) with trailing-30d on-chain volume **~$2.18M** / **6,447,597** settlements. Facilitator concentration persists, reinforcing offline Ed25519 pre-payment verification (`SPAR: external_noise`).
 
 ---
 
