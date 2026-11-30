@@ -1,12 +1,12 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-11-30",
   "rolling_window_days": 7,
   "summary": {
     "total_recalls_indexed": 25,
     "recent_recalls_count": 0,
-    "total_mcp_repos_audited": 57,
-    "recent_audits_count": 10,
+    "total_mcp_repos_audited": 59,
+    "recent_audits_count": 12,
     "quarantined_records_count": 2
   },
   "recent_recalls": [],
@@ -98,6 +98,16 @@
   ],
   "recent_mcp_audits": [
     {
+      "repo": "qybaihe/bla",
+      "stars": 7319,
+      "score": 84,
+      "tree_sha": "37dddd421091",
+      "preaudit_id": "SP-B5517E3926740B54",
+      "surface_summary": "Scanned 4 entrypoints (src/cli.ts, src/index.ts); 2 line-cited sinks incl. SHELL_EXEC_SURFACE at src/mcp/server.ts:L1525.",
+      "findings_count": 2,
+      "governance_gaps_count": 0
+    },
+    {
       "repo": "IncarnaMind/IncarnaMind",
       "stars": 861,
       "score": 98,
@@ -176,6 +186,16 @@
       "surface_summary": "Scanned 4 entrypoints (src/main.rs, crates/net/src/mcp.rs); 1 line-cited sinks incl. SHELL_EXEC_SURFACE at crates/net/src/mcp.rs:L171.",
       "findings_count": 1,
       "governance_gaps_count": 1
+    },
+    {
+      "repo": "echelongraph/echelongraph-mcp",
+      "stars": 26,
+      "score": 82,
+      "tree_sha": "b60efff7c19b",
+      "preaudit_id": "SP-32CD4FED10D82EAE",
+      "surface_summary": "Scanned 4 entrypoints (src/index.ts, src/tools/get_cwe.ts); 3 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at src/index.ts:L282.",
+      "findings_count": 3,
+      "governance_gaps_count": 0
     },
     {
       "repo": "ahpio/ahpd",
