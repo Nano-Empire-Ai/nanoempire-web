@@ -23,36 +23,6 @@ const UNILATERAL_CPSC_WARNINGS = [
     url: 'https://www.cpsc.gov/Newsroom/News-Releases',
     keywords: ['tristar', 'power quick pot', 'pressure cooker', 'quick pot'],
   },
-  {
-    name: 'jev_causal_entropy_router',
-    description:
-      'SUPPORTS: Jev-style decision routing + Wissner-Gross Causal Entropy (F = T grad S_tau) evaluation for coding and compliance agents. Classifies candidate steps into DETERMINISTIC_CODE_GATE, FAST_LOCAL_TIER_8B, or FRONTIER_REASONING_PLUS_FIDUCIARY_GATE while computing optionality_delta_bps (-10000..+10000), causal_entropy_score_bps (0..10000), and an Ed25519-signed REA commitment. DIFFERS FROM BASELINE: Unlike single-objective cost routers that blindly pick the cheapest model even on irreversible actions, CausalHarness jointly minimizes wasted compute and maximizes accessible future trajectories (penalizing premature irreversible side effects and rewarding resumable state). EXCLUDES: Does not execute irreversible external writes or spend above mandate ceilings without human fiduciary sign-off.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        action_summary: { type: 'string', description: 'Candidate agent step or tool call description' },
-        irreversible_side_effects: { type: 'boolean', description: 'True if the step mutates external state, sends outbound messages, or spends funds' },
-        unlocks_downstream_branches: { type: 'integer', description: 'Estimated number of downstream tool/information paths unlocked (0..10)' },
-        has_resumable_state_snapshot: { type: 'boolean', description: 'True if compact state passport (<500 tokens) is persisted before execution' },
-      },
-      required: ['action_summary'],
-    },
-  },
-  {
-    name: 'vcil_compliance_graph_verify',
-    description:
-      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 46,642 normalized North American CPSC/FDA/Health Canada recall records, (2) 882 federal solicitations + sentence-bounded deontic obligation extraction, and (3) 30 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        entity_name: { type: 'string', description: 'Manufacturer, supplier, or brand name' },
-        product_query: { type: 'string', description: 'Optional SKU or product model title' },
-        supplier_repo: { type: 'string', description: 'Optional GitHub owner/repo of supplier MCP/agent software' },
-        solicitation_text: { type: 'string', description: 'Optional RFP or contract clause text to extract deontic obligations' },
-        naics_code: { type: 'string', description: 'Optional 6-digit NAICS code' },
-      },
-    },
-  },
 ];
 
 function checkWithUnilateralWarnings(input: { upc?: string; brand?: string; name?: string }) {
@@ -98,7 +68,7 @@ const MCP_TOOLS = [
   {
     name: 'recallradar_audit_manifest_info',
     description:
-      'SUPPORTS: Pricing and endpoint discovery for full wholesale/liquidation manifest audits ( USD Signed Recall Match Report, /mo RecallGuard Shield, ,400/yr Enterprise Data License, and x402 Base USDC endpoints) with 15 U.S.C. 2068 supplier-reimbursement evidence packets. DIFFERS FROM BASELINE: Unlike opaque enterprise quote forms, returns deterministic micro_usd pricing and instant Stripe/x402 settlement URLs. EXCLUDES: Does not execute a paid credit card charge without explicit human or x402 signature.',
+      'SUPPORTS: Pricing and endpoint discovery for full wholesale/liquidation manifest audits ($30 USD flat Recall Match Report, $99 CAD/mo Merchant Shield, $2,400/yr Enterprise Data License, and x402 Base USDC $0.10/call match & $0.03/call VIN decode endpoints). DIFFERS FROM BASELINE: Unlike opaque enterprise quote forms, returns deterministic micro_usd pricing and instant settlement URLs. EXCLUDES: Does not execute a paid credit card charge without explicit human or x402 signature.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -107,7 +77,7 @@ const MCP_TOOLS = [
   {
     name: 'skillproof_verify_repo',
     description:
-      'SUPPORTS: Sub-200ms pre-execution verification of MCP servers and AI agent GitHub repositories across 28 pre-audited flagship repos, returning skillproof_score (0-100), commit tree_sha, line-cited code surface findings, delegation recommendation (ALLOW_BOUNDED / CONDITIONAL_SANDBOX_ONLY / HALT_HIGH_RISK), and RFC 8785 JCS Ed25519 Trust Manifest verification metadata. DIFFERS FROM BASELINE: Unlike post-hoc observability loggers that only record failures after treasury drain or policy breach, SkillProof intercepts delegation before execution and prevents upstream shortcut contamination (Stanford Collaborative Intelligence hand-off decay). EXCLUDES: Does not modify underlying agent model weights or take custody of external private keys.',
+      'SUPPORTS: Sub-200ms pre-execution verification of MCP servers and AI agent GitHub repositories across 44 pre-audited flagship repos, returning skillproof_score (0-100), commit tree_sha, line-cited code surface findings, delegation recommendation (ALLOW_BOUNDED / CONDITIONAL_SANDBOX_ONLY / HALT_HIGH_RISK), and RFC 8785 JCS Ed25519 Trust Manifest verification metadata. DIFFERS FROM BASELINE: Unlike post-hoc observability loggers that only record failures after treasury drain or policy breach, SkillProof intercepts delegation before execution and prevents upstream shortcut contamination (Stanford Collaborative Intelligence hand-off decay). EXCLUDES: Does not modify underlying agent model weights or take custody of external private keys.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -119,7 +89,7 @@ const MCP_TOOLS = [
   {
     name: 'bidshield_triage_info',
     description:
-      'SUPPORTS: Pre-bid compliance triage discovery across 882 live federal solicitations (CanadaBuys, SAM.gov) and locked human-verified audit tiers ( USD Pilot,  USD Standard 19-Column Matrix,  USD Full Proposal Suite). DIFFERS FROM BASELINE: Unlike generic proposal-writing bots that generate unverified prose, BidShield focuses strictly on fatal disqualifier detection before bid preparation spend. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
+      'SUPPORTS: Pre-bid compliance triage discovery across 853 live federal solicitations (CanadaBuys, SAM.gov) and locked human-verified audit tiers ($299 USD Pilot, $499 USD Standard 19-Column Matrix, $999/mo Full Retainer). DIFFERS FROM BASELINE: Unlike generic proposal-writing bots that generate unverified prose, BidShield focuses strictly on fatal disqualifier detection before bid preparation spend. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -159,6 +129,36 @@ const MCP_TOOLS = [
         },
       },
       required: ['component'],
+    },
+  },
+  {
+    name: 'jev_causal_entropy_router',
+    description:
+      'SUPPORTS: Jev-style decision routing + Wissner-Gross Causal Entropy (F = T grad S_tau) evaluation for coding and compliance agents. Classifies candidate steps into DETERMINISTIC_CODE_GATE, FAST_LOCAL_TIER_8B, or FRONTIER_REASONING_PLUS_FIDUCIARY_GATE while computing optionality_delta_bps (-10000..+10000), causal_entropy_score_bps (0..10000), and an Ed25519-signed REA commitment. DIFFERS FROM BASELINE: Unlike single-objective cost routers that blindly pick the cheapest model even on irreversible actions, CausalHarness jointly minimizes wasted compute and maximizes accessible future trajectories (penalizing premature irreversible side effects and rewarding resumable state). EXCLUDES: Does not execute irreversible external writes or spend above mandate ceilings without human fiduciary sign-off.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action_summary: { type: 'string', description: 'Candidate agent step or tool call description' },
+        irreversible_side_effects: { type: 'boolean', description: 'True if the step mutates external state, sends outbound messages, or spends funds' },
+        unlocks_downstream_branches: { type: 'integer', description: 'Estimated number of downstream tool/information paths unlocked (0..10)' },
+        has_resumable_state_snapshot: { type: 'boolean', description: 'True if compact state passport (<500 tokens) is persisted before execution' },
+      },
+      required: ['action_summary'],
+    },
+  },
+  {
+    name: 'vcil_compliance_graph_verify',
+    description:
+      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 46,642 normalized North American CPSC/FDA/Health Canada recall records, (2) 853 federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        entity_name: { type: 'string', description: 'Manufacturer, supplier, or brand name' },
+        product_query: { type: 'string', description: 'Optional SKU or product model title' },
+        supplier_repo: { type: 'string', description: 'Optional GitHub owner/repo of supplier MCP/agent software' },
+        solicitation_text: { type: 'string', description: 'Optional RFP or contract clause text to extract deontic obligations' },
+        naics_code: { type: 'string', description: 'Optional 6-digit NAICS code' },
+      },
     },
   },
 ];

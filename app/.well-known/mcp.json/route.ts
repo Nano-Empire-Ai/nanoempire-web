@@ -10,6 +10,17 @@ export async function GET() {
     serverUrl: 'https://www.nanoempireai.com/api/mcp',
     transport: 'streamable-http',
     authentication: 'none',
+    tool_count: 8,
+    tools: [
+      'recallradar_check_product',
+      'recallradar_audit_manifest_info',
+      'skillproof_verify_repo',
+      'bidshield_triage_info',
+      'bidshield_evaluate_solicitation_gate',
+      'astryx_compose_proof_ui',
+      'jev_causal_entropy_router',
+      'vcil_compliance_graph_verify',
+    ],
     governance_home: 'Agentic AI Foundation (AAIF / Linux Foundation) compatible',
     verification_authority: {
       issuer: 'Nano Empire AI',
