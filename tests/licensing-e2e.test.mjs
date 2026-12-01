@@ -209,7 +209,40 @@ test('T6 webhook handler enforces currency/amount/mode and deduplicates safely',
   assert.equal(res2.duplicate, true);
   assert.equal(res2.action, 'duplicate_event_ignored');
 
-  // 4. Unrelated smaller refund (<$2,400) does NOT revoke the $2,400 license (T6-M1)
+  // 4. Stripe v23 invoice.payment_failed (parent.subscription_details.subscription) suspends license -> invoice.payment_succeeded reactivates
+  const failInvEvt = makeSignedEvent({
+    id: 'evt_t6_inv_fail_v23',
+    object: 'event',
+    type: 'invoice.payment_failed',
+    livemode: false,
+    data: {
+      object: {
+        id: 'in_test_001',
+        parent: { subscription_details: { subscription: 'sub_valid_001' } },
+      },
+    },
+  });
+  const invFailRes = await processStripeLicensingEvent(failInvEvt);
+  assert.equal(invFailRes.action, 'license_suspended_past_due');
+  assert.equal((await licenseManager.findBySessionId('cs_test_valid_001'))?.status, 'past_due');
+
+  const okInvEvt = makeSignedEvent({
+    id: 'evt_t6_inv_ok_v23',
+    object: 'event',
+    type: 'invoice.payment_succeeded',
+    livemode: false,
+    data: {
+      object: {
+        id: 'in_test_002',
+        parent: { subscription_details: { subscription: 'sub_valid_001' } },
+      },
+    },
+  });
+  const invOkRes = await processStripeLicensingEvent(okInvEvt);
+  assert.equal(invOkRes.action, 'license_reactivated');
+  assert.equal((await licenseManager.findBySessionId('cs_test_valid_001'))?.status, 'active');
+
+  // 5. Unrelated smaller refund (<$2,400) does NOT revoke the $2,400 license (T6-M1)
   const smallRefundEvt = makeSignedEvent({
     id: 'evt_t6_small_refund',
     object: 'event',

@@ -5,7 +5,7 @@ import { LICENSE_TIERS } from '@/lib/licensing/manager';
 const CANONICAL_ORIGIN = 'https://www.nanoempireai.com';
 
 const stripeSecret = process.env.STRIPE_SECRET_KEY;
-const stripe = stripeSecret ? new Stripe(stripeSecret, { apiVersion: '2023-10-16' }) : null;
+const stripe = stripeSecret ? new Stripe(stripeSecret) : null;
 
 // Strictly locked self-serve tiers ONLY (no unapproved tiers or arbitrary price_id passthrough)
 const ALIAS_TO_TIER: Record<string, string> = {
@@ -66,7 +66,6 @@ export async function GET(request: NextRequest) {
     try {
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
-        payment_method_types: ['card'],
         line_items: [
           {
             price_data: {
@@ -109,7 +108,6 @@ export async function GET(request: NextRequest) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
-      payment_method_types: ['card'],
       line_items: [
         {
           price_data: {

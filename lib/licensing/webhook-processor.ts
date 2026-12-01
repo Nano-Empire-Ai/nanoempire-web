@@ -36,7 +36,7 @@ async function handleCheckoutPaid(
   if (!customerEmail || !stripeCustomerId) {
     return { action: 'missing_customer_or_email', duplicate: false };
   }
-  if (session.mode && session.mode !== 'subscription') {
+  if (session.mode !== 'subscription') {
     return { action: 'invalid_checkout_mode_rejected', duplicate: false };
   }
 
@@ -136,7 +136,8 @@ export async function processStripeLicensingEvent(event: Stripe.Event): Promise<
     }
     case 'invoice.payment_failed': {
       const invoice = event.data.object as Stripe.Invoice;
-      const subId = typeof invoice.subscription === 'string' ? invoice.subscription : invoice.subscription?.id;
+      const rawSub = (invoice as any).subscription ?? invoice.parent?.subscription_details?.subscription;
+      const subId = typeof rawSub === 'string' ? rawSub : rawSub?.id;
       if (!subId) {
         result = { received: true, action: 'invoice_missing_subscription' };
         break;
@@ -147,7 +148,8 @@ export async function processStripeLicensingEvent(event: Stripe.Event): Promise<
     }
     case 'invoice.payment_succeeded': {
       const invoice = event.data.object as Stripe.Invoice;
-      const subId = typeof invoice.subscription === 'string' ? invoice.subscription : invoice.subscription?.id;
+      const rawSub = (invoice as any).subscription ?? invoice.parent?.subscription_details?.subscription;
+      const subId = typeof rawSub === 'string' ? rawSub : rawSub?.id;
       if (!subId) {
         result = { received: true, action: 'invoice_missing_subscription' };
         break;
