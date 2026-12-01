@@ -1,13 +1,17 @@
-# 📡 Overnight Market & Safety Delta — 2026-11-30
+# 📡 Overnight Market & Safety Delta — 2026-12-01
 
-> **Autonomous Sync:** Generated at `12:30:10 UTC`. Verified by deterministic quality gate; 0 unreviewed outbound actions.
+> **Autonomous Sync:** Generated at `12:30:09 UTC`. Verified by deterministic quality gate; 0 unreviewed outbound actions.
 
 ## 1. High-Exposure Consumer Recalls (CPSC 2026)
 
 - **Total Active 2026 Recalls in Public Registry:** `25`
-- **New / Updated in Last 7 Days:** `0`
+- **New / Updated in Last 7 Days:** `7`
 
 ### High-Unit Exposure Alerts (>=50,000 Units)
+- **CPSC #27109 · Zenara Recalls 4-in-1 Plug in Steadfast Haven Carbon Monoxide (CO) and Natural Gas Detectors Due to Risk of Serious Injury or Death from Failure to Alert Consumers to Hazardous Levels of Gas and CO**
+  - *Units:* `About 210,410` | *Sold At:* `Sold Online At:
+truststeadfast.com from February 2026 through September 2026 for between $48 and $70.`
+  - *Official Notice:* [https://cpsc.gov/Recalls/2027/Zenara-Recalls-4-in-1-Plug-in-Steadfast-Haven-Carbon-Monoxide-CO-and-Natural-Gas-Detectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Hazardous-Levels-of-Gas-and-CO](https://cpsc.gov/Recalls/2027/Zenara-Recalls-4-in-1-Plug-in-Steadfast-Haven-Carbon-Monoxide-CO-and-Natural-Gas-Detectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Hazardous-Levels-of-Gas-and-CO)
 - **CPSC #27096 · CHE-US Recalls Magnetic Robot Toys Due to Risk of Serious Injury or Death from Magnet Ingestion; Violate Mandatory Standard for Toys**
   - *Units:* `About 101,282` | *Sold At:* `Sold Online At:
 Amazon.com from April 2025 through August 2026 for between t $9 and $18.`
@@ -18,13 +22,10 @@ Amazon.com from April 2025 through August 2026 for between t $9 and $18.`
 - **CPSC #27082 · Allstar Recalls Sharper Image Tabletop and Infinity Fire Pits Due to Risk of Serious Injury from Burn and Fire Hazards**
   - *Units:* `About 265,000` | *Sold At:* `Ace Hardware, Burlington, Home Depot, Lowe’s, Kohl’s, Marshalls, Nordstrom, Rite Aid, Target, TJ Maxx, Walgreens, Walmart and other retailers nationwide, and online, including Amazon.com and Hsn.com from January 2023 through June 2026 for between $30 and $50.`
   - *Official Notice:* [https://www.cpsc.gov/Recalls/2027/Allstar-Recalls-Sharper-Image-Tabletop-and-Infinity-Fire-Pits-Due-to-Risk-of-Serious-Injury-from-Burn-and-Fire-Hazards](https://www.cpsc.gov/Recalls/2027/Allstar-Recalls-Sharper-Image-Tabletop-and-Infinity-Fire-Pits-Due-to-Risk-of-Serious-Injury-from-Burn-and-Fire-Hazards)
-- **CPSC #27072 · Baby Brezza Enterprises Recalls SuperFast Sterilizer Dryers Due to Overheating and Burn Hazards**
-  - *Units:* `About 29,000 (In addition, about 4,500 were sold in Canada)` | *Sold At:* `TJ Maxx and Marshall’s storesnationwide and online at babybrezza.com, target.com and babylist.com from January 2024 through October 2026 for between $160 and $180.`
-  - *Official Notice:* [https://www.cpsc.gov/Recalls/2027/Baby-Brezza-Enterprises-Recalls-SuperFast-Sterilizer-Dryers-Due-to-Overheating-and-Burn-Hazards](https://www.cpsc.gov/Recalls/2027/Baby-Brezza-Enterprises-Recalls-SuperFast-Sterilizer-Dryers-Due-to-Overheating-and-Burn-Hazards)
 
 ## 2. Model Context Protocol (MCP) & Agent Pre-Audit Index
 
-- **Total Validated MCP Repositories in Public Index:** `59`
+- **Total Validated MCP Repositories in Public Index:** `61`
 - **Quality Gate Filtered/Quarantined:** `2` non-code / empty stub repositories
 
 | Repository | Stars | Score | Key Surface Finding / Summary |
