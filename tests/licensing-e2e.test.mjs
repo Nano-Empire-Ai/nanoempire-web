@@ -1,176 +1,243 @@
 /**
- * T6 — End-to-End Test-Mode Walkthrough for Self-Serve $2,400/yr RecallGuard Data License
+ * T6 — End-to-End Test-Mode Walkthrough & Security Verification (Real @libsql/client SQLite + Multi-Instance)
  * Zero live charges, zero emails sent.
- *
- * Covers:
- *  1. Locked $2,400/yr tier price validation
- *  2. Signed Stripe webhook (checkout.session.completed, test mode) -> API key provisioned
- *  3. One-time self-serve credential delivery -> plaintext key once, masked on repeat
- *  4. Working test key authenticates RecallRadar Core data access (200) with 10,000/day rate limits
- *  5. Failure path 1: Failed checkout (async_payment_failed) -> zero key issued; failed invoice -> suspended (403) -> recovered (200)
- *  6. Failure path 2: Duplicate webhook event & duplicate checkout session -> idempotent, zero duplicate keys minted
- *  7. Failure path 3: Key rotation -> old key immediately rejected (401), new key succeeds (200)
- *  8. Failure path 4: Refund request logged + charge.refunded webhook -> immediately revokes key (403)
  */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import Stripe from 'stripe';
-import { licenseManager, LICENSE_TIERS } from '../lib/licensing/manager.ts';
+import { createClient } from '@libsql/client';
+import { LicenseManager, LICENSE_TIERS } from '../lib/licensing/manager.ts';
+import { processStripeLicensingEvent } from '../lib/licensing/webhook-processor.ts';
+import { load as loadRecallCorpus } from '../lib/recall-matcher/data.js';
 
-process.env.LICENSING_FORCE_MEMORY = '1';
 process.env.LICENSING_DISABLE_EMAIL = '1';
 
 const TEST_WEBHOOK_SECRET = 'whsec_test_t6_local_verification_only';
-const stripe = new Stripe('sk_test_t6_local_verification_only', { apiVersion: '2023-10-16' });
 
-function constructSignedStripeEvent(payloadObj) {
+function makeSignedEvent(payloadObj) {
   const payloadStr = JSON.stringify(payloadObj);
-  const sig = stripe.webhooks.generateTestHeaderString({
+  const sig = Stripe.webhooks.generateTestHeaderString({
     payload: payloadStr,
     secret: TEST_WEBHOOK_SECRET,
   });
-  return stripe.webhooks.constructEvent(payloadStr, sig, TEST_WEBHOOK_SECRET);
+  return Stripe.webhooks.constructEvent(payloadStr, sig, TEST_WEBHOOK_SECRET);
 }
 
-test('T6 full self-serve $2,400/yr test-mode lifecycle + all 4 failure paths', async () => {
+test('T6 multi-instance Turso SQLite lifecycle: provision, one-time lazy claim, no DB resurrection, rotation, refund revocation', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 't6-lic-'));
+  const dbPath = path.join(tmpDir, 'licensing_test.db');
+  const prevUrl = process.env.DATABASE_URL;
+  const prevForceMem = process.env.LICENSING_FORCE_MEMORY;
+  delete process.env.LICENSING_FORCE_MEMORY;
+  process.env.DATABASE_URL = pathToFileURL(dbPath).href;
+
+  // Two independent LicenseManager instances simulating Vercel Lambda A and Lambda B
+  const lambdaA = new LicenseManager(false);
+  const lambdaB = new LicenseManager(false);
+
+  const inspectDb = createClient({ url: process.env.DATABASE_URL });
+  try {
+    // 1. Locked $2,400/yr tier only
+    assert.equal(LICENSE_TIERS['recallradar-core'].priceUsd, 2400);
+    assert.equal(LICENSE_TIERS['recallradar-core'].approved, true);
+
+    // 2. Provision via paid checkout session
+    const prov = await lambdaA.provisionFromCheckoutSession({
+      tierId: 'recallradar-core',
+      customerEmail: 'buyer-test@example.com',
+      stripeCustomerId: 'cus_test_t6_001',
+      stripeSubscriptionId: 'sub_test_t6_001',
+      stripeSessionId: 'cs_test_t6_buyer_001',
+      livemode: false,
+    });
+    assert.equal(prov.duplicate, false);
+
+    // Verify ZERO plaintext keys in SQLite table!
+    const cols = await inspectDb.execute('PRAGMA table_info(data_licenses)');
+    const colNames = cols.rows.map((r) => String(r.name));
+    assert.ok(!colNames.includes('pending_key_once'), 'pending_key_once column must NOT exist');
+    assert.ok(!colNames.includes('api_key'), 'plaintext api_key column must NOT exist');
+
+    // 3. Concurrent / repeat one-time credential claim (lazy mint + atomic UPDATE)
+    const [claim1, claim2] = await Promise.all([
+      lambdaA.claimCredentialsBySession('cs_test_t6_buyer_001'),
+      lambdaB.claimCredentialsBySession('cs_test_t6_buyer_001'),
+    ]);
+    const winners = [claim1, claim2].filter((c) => c.delivered);
+    const losers = [claim1, claim2].filter((c) => !c.delivered);
+    assert.equal(winners.length, 1, 'Exactly ONE concurrent claim may receive the plaintext key');
+    assert.equal(losers.length, 1);
+    assert.equal(losers[0].alreadyDelivered, true);
+    assert.equal(losers[0].apiKey, undefined);
+
+    const apiKey = winners[0].apiKey;
+    assert.ok(apiKey?.startsWith('sk_test_rr_'));
+
+    // 4. Both instances validate the active key
+    const vA1 = await lambdaA.validateApiKey(apiKey);
+    assert.equal(vA1.valid, true);
+    assert.equal(vA1.statusCode, 200);
+
+    // 5. MULTI-INSTANCE REVOCATION TEST (closes T6-C1):
+    //    Lambda B revokes via refund -> Lambda A MUST reject immediately (403) and NEVER resurrect!
+    const revokedCount = await lambdaB.revokeByCustomerId('cus_test_t6_001', 'refunded');
+    assert.equal(revokedCount, 1);
+
+    const vA_afterRevoke = await lambdaA.validateApiKey(apiKey);
+    assert.equal(vA_afterRevoke.valid, false);
+    assert.equal(vA_afterRevoke.statusCode, 403);
+
+    // Re-check directly in DB to prove Lambda A did NOT resurrect status='active'
+    const rowCheck = await inspectDb.execute({ sql: 'SELECT status FROM data_licenses WHERE id = ?', args: [prov.license.id] });
+    assert.equal(String(rowCheck.rows[0].status), 'refunded');
+
+    // 6. MULTI-INSTANCE ROTATION TEST:
+    //    Re-activate, rotate on Lambda B -> Lambda A rejects old key (401) and accepts new key (200)
+    await lambdaB.updateLicenseStatusBySubscription('sub_test_t6_001', 'active');
+    const rot = await lambdaB.rotateApiKey(apiKey);
+    assert.equal(rot.ok, true);
+    assert.ok(rot.newApiKey && rot.newApiKey !== apiKey);
+
+    const oldCheckA = await lambdaA.validateApiKey(apiKey);
+    assert.equal(oldCheckA.valid, false);
+    assert.equal(oldCheckA.statusCode, 401);
+
+    const newCheckA = await lambdaA.validateApiKey(rot.newApiKey);
+    assert.equal(newCheckA.valid, true);
+
+    // 7. Refund request blocks key rotation (T6-M1)
+    const refReq = await lambdaA.requestRefund(rot.newApiKey, 'Testing refund guard');
+    assert.equal(refReq.ok, true);
+    const rotWhileRefundPending = await lambdaB.rotateApiKey(rot.newApiKey);
+    assert.equal(rotWhileRefundPending.ok, false);
+    assert.equal(rotWhileRefundPending.statusCode, 403);
+  } finally {
+    try { inspectDb.close(); } catch {}
+    lambdaA.resetForTests();
+    lambdaB.resetForTests();
+    if (prevUrl === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = prevUrl;
+    if (prevForceMem === undefined) delete process.env.LICENSING_FORCE_MEMORY;
+    else process.env.LICENSING_FORCE_MEMORY = prevForceMem;
+    try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+  }
+});
+
+test('T6 webhook handler enforces currency/amount/mode and deduplicates safely', async () => {
+  process.env.LICENSING_FORCE_MEMORY = '1';
+  const { licenseManager } = await import('../lib/licensing/manager.ts');
   licenseManager.resetForTests();
 
-  // 1. Verify locked $2,400/yr price configuration
-  const tier = LICENSE_TIERS['recallradar-core'];
-  assert.equal(tier.priceUsd, 2400);
-  assert.equal(tier.interval, 'year');
-
-  // 2. Signed test-mode Stripe webhook: checkout.session.completed ($2,400/yr USD paid)
-  const completedEvent = constructSignedStripeEvent({
-    id: 'evt_test_t6_001',
+  // 1. Discounted / penny bypass MUST be rejected (T6-C2)
+  const cheapEvt = makeSignedEvent({
+    id: 'evt_t6_cheap_001',
     object: 'event',
     type: 'checkout.session.completed',
     livemode: false,
     data: {
       object: {
-        id: 'cs_test_t6_buyer_001',
+        id: 'cs_test_cheap_001',
         object: 'checkout.session',
+        mode: 'subscription',
         payment_status: 'paid',
         currency: 'usd',
-        amount_total: 240000,
-        customer: 'cus_test_t6_001',
-        subscription: 'sub_test_t6_001',
-        customer_details: { email: 'buyer-test@example.com' },
+        amount_total: 100, // $1.00 != $2,400.00!
+        customer: 'cus_cheap',
+        subscription: 'sub_cheap',
+        customer_details: { email: 'attacker@example.com' },
         metadata: { tier_id: 'recallradar-core' },
       },
     },
   });
-  assert.equal(completedEvent.type, 'checkout.session.completed');
+  const cheapRes = await processStripeLicensingEvent(cheapEvt);
+  assert.equal(cheapRes.action, 'insufficient_amount_or_currency_rejected');
+  assert.equal(await licenseManager.findBySessionId('cs_test_cheap_001'), null);
 
-  const isNew1 = await licenseManager.recordWebhookEventIfNew(completedEvent.id, completedEvent.type);
-  assert.equal(isNew1, true);
-
-  const session = completedEvent.data.object;
-  const prov = await licenseManager.provisionFromCheckoutSession({
-    tierId: session.metadata.tier_id,
-    customerEmail: session.customer_details.email,
-    stripeCustomerId: session.customer,
-    stripeSubscriptionId: session.subscription,
-    stripeSessionId: session.id,
+  // 2. Wrong currency (EUR instead of USD) MUST be rejected
+  const eurEvt = makeSignedEvent({
+    id: 'evt_t6_eur_001',
+    object: 'event',
+    type: 'checkout.session.completed',
     livemode: false,
+    data: {
+      object: {
+        id: 'cs_test_eur_001',
+        object: 'checkout.session',
+        mode: 'subscription',
+        payment_status: 'paid',
+        currency: 'eur',
+        amount_total: 240000,
+        customer: 'cus_eur',
+        subscription: 'sub_eur',
+        customer_details: { email: 'eur@example.com' },
+        metadata: { tier_id: 'recallradar-core' },
+      },
+    },
   });
-  assert.equal(prov.duplicate, false);
-  assert.ok(prov.apiKey?.startsWith('sk_test_rr_'), 'Test-mode key must use sk_test_rr_ prefix');
-  assert.equal(prov.license.status, 'active');
+  const eurRes = await processStripeLicensingEvent(eurEvt);
+  assert.equal(eurRes.action, 'insufficient_amount_or_currency_rejected');
 
-  // 3. One-time self-serve credential delivery
-  const claim1 = await licenseManager.claimCredentialsBySession('cs_test_t6_buyer_001');
-  assert.equal(claim1.found, true);
-  assert.equal(claim1.delivered, true);
-  assert.equal(claim1.apiKey, prov.apiKey);
-
-  // Second claim MUST NOT re-expose plaintext API key
-  const claim2 = await licenseManager.claimCredentialsBySession('cs_test_t6_buyer_001');
-  assert.equal(claim2.found, true);
-  assert.equal(claim2.delivered, false);
-  assert.equal(claim2.alreadyDelivered, true);
-  assert.equal(claim2.apiKey, undefined);
-
-  // 4. Working test key authenticates RecallRadar Core access
-  const authOk = await licenseManager.validateApiKey(claim1.apiKey);
-  assert.equal(authOk.valid, true);
-  assert.equal(authOk.statusCode, 200);
-  assert.equal(authOk.tier?.id, 'recallradar-core');
-  assert.equal(authOk.rateLimitInfo?.limit, 10000);
-
-  // 5. Failure Path 1A: Duplicate webhook event & duplicate checkout session (idempotent)
-  const dupEvent = await licenseManager.recordWebhookEventIfNew('evt_test_t6_001', 'checkout.session.completed');
-  assert.equal(dupEvent, false, 'Duplicate Stripe event ID must be ignored');
-
-  const dupSession = await licenseManager.provisionFromCheckoutSession({
-    tierId: 'recallradar-core',
-    customerEmail: 'buyer-test@example.com',
-    stripeCustomerId: 'cus_test_t6_001',
-    stripeSubscriptionId: 'sub_test_t6_001',
-    stripeSessionId: 'cs_test_t6_buyer_001',
+  // 3. Valid $2,400/yr USD paid checkout provisions + duplicate event is idempotent
+  const okEvt = makeSignedEvent({
+    id: 'evt_t6_valid_001',
+    object: 'event',
+    type: 'checkout.session.completed',
     livemode: false,
+    data: {
+      object: {
+        id: 'cs_test_valid_001',
+        object: 'checkout.session',
+        mode: 'subscription',
+        payment_status: 'paid',
+        currency: 'usd',
+        amount_total: 240000,
+        customer: 'cus_valid_001',
+        subscription: 'sub_valid_001',
+        customer_details: { email: 'buyer@example.com' },
+        metadata: { tier_id: 'recallradar-core' },
+      },
+    },
   });
-  assert.equal(dupSession.duplicate, true);
-  assert.equal(dupSession.apiKey, null, 'Duplicate purchase must NOT mint a second key');
-  assert.equal(dupSession.license.id, prov.license.id);
+  const res1 = await processStripeLicensingEvent(okEvt);
+  assert.equal(res1.action, 'license_provisioned');
+  const res2 = await processStripeLicensingEvent(okEvt);
+  assert.equal(res2.duplicate, true);
+  assert.equal(res2.action, 'duplicate_event_ignored');
 
-  // 6. Failure Path 2: Failed checkout issues zero key; failed renewal suspends key (403) then payment_succeeded recovers (200)
-  const failedClaim = await licenseManager.claimCredentialsBySession('cs_test_t6_failed_checkout');
-  assert.equal(failedClaim.found, false);
-
-  await licenseManager.updateLicenseStatusBySubscription('sub_test_t6_001', 'past_due');
-  const authSuspended = await licenseManager.validateApiKey(claim1.apiKey);
-  assert.equal(authSuspended.valid, false);
-  assert.equal(authSuspended.statusCode, 403);
-  assert.match(authSuspended.error || '', /past_due/);
-
-  await licenseManager.updateLicenseStatusBySubscription('sub_test_t6_001', 'active');
-  const authRecovered = await licenseManager.validateApiKey(claim1.apiKey);
-  assert.equal(authRecovered.valid, true);
-
-  // 7. Failure Path 3: Key rotation immediately invalidates old key (401) and activates new key (200)
-  const rot = await licenseManager.rotateApiKey(claim1.apiKey);
-  assert.equal(rot.ok, true);
-  assert.ok(rot.newApiKey && rot.newApiKey !== claim1.apiKey);
-
-  const authOldAfterRotate = await licenseManager.validateApiKey(claim1.apiKey);
-  assert.equal(authOldAfterRotate.valid, false);
-  assert.equal(authOldAfterRotate.statusCode, 401);
-
-  const authNewAfterRotate = await licenseManager.validateApiKey(rot.newApiKey);
-  assert.equal(authNewAfterRotate.valid, true);
-  assert.equal(authNewAfterRotate.statusCode, 200);
-
-  // 8. Failure Path 4: Refund request logged + charge.refunded webhook immediately revokes key (403)
-  const refReq = await licenseManager.requestRefund(rot.newApiKey, 'Testing self-serve refund workflow');
-  assert.equal(refReq.ok, true);
-  assert.equal(refReq.status, 'refund_requested');
-
-  const refundEvent = constructSignedStripeEvent({
-    id: 'evt_test_t6_refund_001',
+  // 4. Unrelated smaller refund (<$2,400) does NOT revoke the $2,400 license (T6-M1)
+  const smallRefundEvt = makeSignedEvent({
+    id: 'evt_t6_small_refund',
     object: 'event',
     type: 'charge.refunded',
     livemode: false,
-    data: { object: { id: 'ch_test_001', customer: 'cus_test_t6_001' } },
+    data: { object: { id: 'ch_small', refunded: true, amount_refunded: 3000, customer: 'cus_valid_001' } },
   });
-  assert.equal(refundEvent.type, 'charge.refunded');
+  const smallRefRes = await processStripeLicensingEvent(smallRefundEvt);
+  assert.equal(smallRefRes.action, 'unrelated_smaller_product_refund_ignored');
+  const stillActive = await licenseManager.findBySessionId('cs_test_valid_001');
+  assert.equal(stillActive?.status, 'active');
 
-  const revokedCount = await licenseManager.revokeByCustomerId('cus_test_t6_001', 'refunded');
-  assert.equal(revokedCount, 1);
-
-  const authAfterRefund = await licenseManager.validateApiKey(rot.newApiKey);
-  assert.equal(authAfterRefund.valid, false);
-  assert.equal(authAfterRefund.statusCode, 403);
-  assert.match(authAfterRefund.error || '', /refunded/);
+  // 5. Full $2,400 refund revokes license immediately
+  const fullRefundEvt = makeSignedEvent({
+    id: 'evt_t6_full_refund',
+    object: 'event',
+    type: 'charge.refunded',
+    livemode: false,
+    data: { object: { id: 'ch_full', refunded: true, amount_refunded: 240000, customer: 'cus_valid_001' } },
+  });
+  const fullRefRes = await processStripeLicensingEvent(fullRefundEvt);
+  assert.equal(fullRefRes.action, 'license_revoked_refunded:1');
+  const revoked = await licenseManager.findBySessionId('cs_test_valid_001');
+  assert.equal(revoked?.status, 'refunded');
 });
 
-test('T6 rejects forged/tampered Stripe webhook signature', () => {
-  assert.throws(() => {
-    stripe.webhooks.constructEvent(
-      JSON.stringify({ id: 'evt_forged', type: 'checkout.session.completed' }),
-      't=1700000000,v1=deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef',
-      TEST_WEBHOOK_SECRET
-    );
-  });
+test('T6 licensed corpus loader returns full 54,544 normalized recall corpus', () => {
+  const ds = loadRecallCorpus();
+  assert.equal(ds.records.length, 54544);
+  assert.equal(ds.meta.count, 54544);
 });

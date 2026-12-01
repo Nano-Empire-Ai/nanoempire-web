@@ -50,7 +50,9 @@ export default async function LicensingDashboardPage({
               Claim your one-time API key immediately using your verified Stripe Checkout session ID:
             </p>
             <pre className="text-xs font-mono text-[#A3FF00] bg-black/60 p-4 rounded-xl overflow-x-auto">
-              <code>{`curl -s "https://www.nanoempireai.com/api/licensing/credentials?session_id=${encodeURIComponent(sessionId)}"`}</code>
+              <code>{`curl -s -X POST -H "Content-Type: application/json" \\
+  -d '{"session_id":${JSON.stringify(sessionId)}}' \\
+  "https://www.nanoempireai.com/api/licensing/credentials"`}</code>
             </pre>
             <p className="text-xs text-[#8C92A4]">
               After the first claim, the plaintext secret is wiped from pending delivery storage. Keep it in your secrets manager.

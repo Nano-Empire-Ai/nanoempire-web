@@ -1,15 +1,14 @@
 /**
  * Licensed Data API — RecallRadar Core ($2,400/yr)
- * Serves authenticated recall corpus metadata & latest normalized recall records (54,544-record corpus)
- * with strict Bearer API key validation, revocation enforcement, rate limiting, and JSON/CSV formats.
+ * Serves authenticated recall records from the live 54,544-record normalized corpus (lib/recall-matcher/recalls.json.gz)
+ * with filtering, pagination, JSON/CSV export, strict Bearer key validation, and rate limits.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { readFile } from 'fs/promises';
-import path from 'path';
 import { licenseManager } from '@/lib/licensing/manager';
 import { usageTracker } from '@/lib/licensing/usage';
 import { createLicenseMiddleware, checkProductAccess, getAllowedFormats, getProductForPath } from '@/lib/licensing/gateway';
+import { load as loadRecallCorpus } from '@/lib/recall-matcher/data';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,15 +53,36 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const { records, corpusMeta } = await loadRecallData({
-      brand,
-      hazard,
-      severity,
-      source,
-      search,
-      limit,
-      offset,
-    });
+    const ds = loadRecallCorpus();
+    let filtered: any[] = ds.records || [];
+
+    if (brand) {
+      const q = brand.toLowerCase();
+      filtered = filtered.filter((r) => String(r.brand || r.firm || r.title || '').toLowerCase().includes(q));
+    }
+    if (hazard) {
+      const q = hazard.toLowerCase();
+      filtered = filtered.filter((r) => String(r.hazard || '').toLowerCase().includes(q));
+    }
+    if (severity) {
+      const s = severity.toLowerCase();
+      filtered = filtered.filter((r) => String(r.severity || '').toLowerCase() === s);
+    }
+    if (source) {
+      const src = source.toLowerCase();
+      filtered = filtered.filter((r) => String(r.source || '').toLowerCase() === src);
+    }
+    if (search) {
+      const q = search.toLowerCase();
+      filtered = filtered.filter(
+        (r) =>
+          String(r.title || '').toLowerCase().includes(q) ||
+          String(r.brand || '').toLowerCase().includes(q) ||
+          String(r.hazard || '').toLowerCase().includes(q)
+      );
+    }
+
+    const page = filtered.slice(offset, offset + limit);
 
     await licenseManager.recordEndpointUsage(
       request.headers.get('authorization')?.substring(7) || '',
@@ -83,16 +103,17 @@ export async function GET(request: NextRequest) {
     });
 
     if (format === 'csv') {
-      return generateCSVResponse(records);
+      return generateCSVResponse(page);
     }
 
     return NextResponse.json(
       {
-        data: records,
+        data: page,
         meta: {
-          returned: records.length,
-          corpus_total_records: corpusMeta.dataset_count,
-          corpus_built_at: corpusMeta.dataset_built_at,
+          returned: page.length,
+          total_matching: filtered.length,
+          corpus_total_records: ds.meta?.count || ds.records.length,
+          corpus_built_at: ds.meta?.built_at || null,
           limit,
           offset,
           format,
@@ -116,79 +137,6 @@ export async function GET(request: NextRequest) {
     console.error('Recall data API error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
-}
-
-async function loadRecallData(filters: {
-  brand?: string | null;
-  hazard?: string | null;
-  severity?: string | null;
-  source?: string | null;
-  search?: string | null;
-  limit: number;
-  offset: number;
-}): Promise<{ records: any[]; corpusMeta: { dataset_count: number; dataset_built_at: string } }> {
-  let corpusMeta = { dataset_count: 54544, dataset_built_at: '2026-12-01T19:43:38Z' };
-  let rows: any[] = [];
-
-  try {
-    const filePath = path.join(process.cwd(), 'public', 'recalls', 'latest-cpsc.json');
-    const raw = JSON.parse(await readFile(filePath, 'utf8'));
-    if (Array.isArray(raw.recalls)) rows = raw.recalls;
-    else if (Array.isArray(raw.items)) rows = raw.items;
-    else if (Array.isArray(raw)) rows = raw;
-    if (raw.corpus_total_records) corpusMeta.dataset_count = Number(raw.corpus_total_records);
-  } catch {
-    rows = [];
-  }
-
-  // Enrich live corpus health count from recallguard-api when available
-  try {
-    const hRes = await fetch('https://recallguard-api.vercel.app/api/v1/health', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(4000),
-    });
-    if (hRes.ok) {
-      const h = await hRes.json();
-      if (typeof h.dataset_count === 'number') {
-        corpusMeta = {
-          dataset_count: h.dataset_count,
-          dataset_built_at: h.dataset_built_at || corpusMeta.dataset_built_at,
-        };
-      }
-    }
-  } catch {
-    // fallback to local corpusMeta
-  }
-
-  let filtered = rows;
-  if (filters.brand) {
-    const q = filters.brand.toLowerCase();
-    filtered = filtered.filter((r) => String(r.brand || r.firm || r.title || '').toLowerCase().includes(q));
-  }
-  if (filters.hazard) {
-    const q = filters.hazard.toLowerCase();
-    filtered = filtered.filter((r) => String(r.hazard || '').toLowerCase().includes(q));
-  }
-  if (filters.severity) {
-    filtered = filtered.filter((r) => String(r.severity || '').toLowerCase() === filters.severity!.toLowerCase());
-  }
-  if (filters.source) {
-    filtered = filtered.filter((r) => String(r.source || '').toLowerCase() === filters.source!.toLowerCase());
-  }
-  if (filters.search) {
-    const q = filters.search.toLowerCase();
-    filtered = filtered.filter(
-      (r) =>
-        String(r.title || '').toLowerCase().includes(q) ||
-        String(r.brand || '').toLowerCase().includes(q) ||
-        String(r.hazard || '').toLowerCase().includes(q)
-    );
-  }
-
-  return {
-    records: filtered.slice(filters.offset, filters.offset + filters.limit),
-    corpusMeta,
-  };
 }
 
 function generateCSVResponse(data: any[]): NextResponse {

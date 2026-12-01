@@ -3,11 +3,10 @@
  *
  * Security & Reliability Guarantees:
  * - Zero hardcoded signing secrets; keys are high-entropy random tokens stored ONLY as SHA-256 hashes.
- * - Durable persistence via Turso (@libsql/client) when DATABASE_URL is configured, with seamless
- *   in-memory fallback for local/test-mode runs.
- * - Full lifecycle coverage: idempotent checkout provisioning, one-time credential delivery,
- *   payment failure suspension, duplicate-event deduplication, instant key rotation, and
- *   refund/cancellation revocation.
+ * - Zero plaintext keys in Turso: keys are minted lazily and atomically on first POST /api/licensing/credentials claim.
+ * - Multi-instance safe: when Turso (@libsql/client) is configured, ALL reads/writes/revocations go directly to Turso
+ *   (never served from TTL-less in-memory Maps). Usage increments NEVER overwrite status or api_key_hash.
+ * - Strictly locked pricing: only approved tiers (recallradar-core $2,400/yr) are enabled for self-serve checkout.
  */
 
 import { createHash, randomBytes } from 'crypto';
@@ -18,6 +17,7 @@ export interface LicenseTier {
   name: string;
   priceUsd: number;
   interval: 'year' | 'month';
+  approved: boolean;
   products: string[];
   rateLimit: { requests: number; window: 'hour' | 'day' };
   formats: ('json' | 'csv' | 'parquet')[];
@@ -26,71 +26,17 @@ export interface LicenseTier {
 }
 
 export const LICENSE_TIERS: Record<string, LicenseTier> = {
-  'recallguard-shield': {
-    id: 'recallguard-shield',
-    name: 'RecallGuard Shield (Continuous Monitoring)',
-    priceUsd: 99,
-    interval: 'month',
-    products: ['recallradar-core', 'recallradar-delta'],
-    rateLimit: { requests: 2500, window: 'day' },
-    formats: ['json', 'csv'],
-    support: 'email',
-    sla: 'Daily automated sync & instant alert webhooks',
-  },
   'recallradar-core': {
     id: 'recallradar-core',
     name: 'Enterprise Data License (RecallRadar Corpus)',
     priceUsd: 2400,
     interval: 'year',
-    products: ['recallradar-core', 'recallradar-delta', 'skillproof-index', 'bidshield-tenders'],
+    approved: true,
+    products: ['recallradar-core'],
     rateLimit: { requests: 10000, window: 'day' },
     formats: ['json', 'csv'],
     support: 'email',
     sla: '99.5% uptime, 24h response',
-  },
-  'skillproof-index': {
-    id: 'skillproof-index',
-    name: 'SkillProof MCP Index License',
-    priceUsd: 1200,
-    interval: 'year',
-    products: ['skillproof-index'],
-    rateLimit: { requests: 5000, window: 'day' },
-    formats: ['json'],
-    support: 'email',
-    sla: '99.5% uptime, 24h response',
-  },
-  'bidshield-tenders': {
-    id: 'bidshield-tenders',
-    name: 'BidShield Tender Intelligence License',
-    priceUsd: 1200,
-    interval: 'year',
-    products: ['bidshield-tenders'],
-    rateLimit: { requests: 5000, window: 'day' },
-    formats: ['json'],
-    support: 'email',
-    sla: '99.5% uptime, 24h response',
-  },
-  'enterprise-bundle': {
-    id: 'enterprise-bundle',
-    name: 'Enterprise Data Bundle',
-    priceUsd: 5000,
-    interval: 'year',
-    products: ['recallradar-core', 'recallradar-delta', 'skillproof-index', 'bidshield-tenders'],
-    rateLimit: { requests: 100000, window: 'day' },
-    formats: ['json', 'csv', 'parquet'],
-    support: 'priority',
-    sla: '99.9% uptime, 4h response, dedicated Slack',
-  },
-  'recallradar-delta-addon': {
-    id: 'recallradar-delta-addon',
-    name: 'RecallRadar Delta Feed (Add-on)',
-    priceUsd: 500,
-    interval: 'month',
-    products: ['recallradar-delta'],
-    rateLimit: { requests: 50000, window: 'day' },
-    formats: ['json'],
-    support: 'email',
-    sla: 'Hourly freshness guarantee',
   },
 };
 
@@ -147,7 +93,6 @@ export interface LicenseValidationResult {
 
 export interface ProvisionResult {
   license: License;
-  apiKey: string | null; // Plaintext returned ONLY when newly provisioned; null on duplicate idempotent hit
   duplicate: boolean;
 }
 
@@ -161,84 +106,16 @@ export interface CredentialClaimResult {
 }
 
 declare global {
-  var _licStoreMem: Map<string, License> | undefined;
-  var _licKeyHashMem: Map<string, string> | undefined;
-  var _licSessionMem: Map<string, string> | undefined;
-  var _licSubMem: Map<string, string> | undefined;
-  var _licPendingDeliverMem: Map<string, string> | undefined; // session_id -> one-time plaintext key
-  var _licWebhookEventsMem: Set<string> | undefined;
   var _licTursoClient: Client | undefined;
   var _licTursoReady: Promise<void> | undefined;
 }
 
-const memLicenses = globalThis._licStoreMem || new Map<string, License>();
-globalThis._licStoreMem = memLicenses;
-
-const memKeyHashIndex = globalThis._licKeyHashMem || new Map<string, string>();
-globalThis._licKeyHashMem = memKeyHashIndex;
-
-const memSessionIndex = globalThis._licSessionMem || new Map<string, string>();
-globalThis._licSessionMem = memSessionIndex;
-
-const memSubIndex = globalThis._licSubMem || new Map<string, string>();
-globalThis._licSubMem = memSubIndex;
-
-const memPendingDeliver = globalThis._licPendingDeliverMem || new Map<string, string>();
-globalThis._licPendingDeliverMem = memPendingDeliver;
-
-const memWebhookEvents = globalThis._licWebhookEventsMem || new Set<string>();
-globalThis._licWebhookEventsMem = memWebhookEvents;
-
-function getTurso(): Client | null {
+function getTursoUrlAndToken(): { url: string; authToken?: string } | null {
   if (process.env.LICENSING_FORCE_MEMORY === '1') return null;
   const url = (process.env.DATABASE_URL || process.env.NEXT_PUBLIC_TURSO_API_URL || '').trim();
   if (!url) return null;
-  if (!globalThis._licTursoClient) {
-    const authToken = (process.env.DATABASE_AUTH_TOKEN || process.env.NEXT_PUBLIC_TURSO_API_KEY || '').trim() || undefined;
-    globalThis._licTursoClient = createClient({ url, authToken });
-  }
-  return globalThis._licTursoClient;
-}
-
-async function ensureSchema(db: Client): Promise<void> {
-  if (!globalThis._licTursoReady) {
-    globalThis._licTursoReady = (async () => {
-      await db.execute(`
-        CREATE TABLE IF NOT EXISTS data_licenses (
-          id TEXT PRIMARY KEY,
-          api_key_hash TEXT UNIQUE NOT NULL,
-          api_key_preview TEXT NOT NULL,
-          tier_id TEXT NOT NULL,
-          customer_email TEXT NOT NULL,
-          stripe_customer_id TEXT NOT NULL,
-          stripe_subscription_id TEXT NOT NULL,
-          stripe_session_id TEXT UNIQUE NOT NULL,
-          livemode INTEGER NOT NULL DEFAULT 0,
-          status TEXT NOT NULL,
-          created_at TEXT NOT NULL,
-          expires_at TEXT NOT NULL,
-          last_used_at TEXT,
-          credentials_delivered_at TEXT,
-          rotated_at TEXT,
-          refund_requested_at TEXT,
-          refund_reason TEXT,
-          pending_key_once TEXT,
-          usage_json TEXT NOT NULL
-        )
-      `);
-      await db.execute(`
-        CREATE TABLE IF NOT EXISTS license_webhook_events (
-          event_id TEXT PRIMARY KEY,
-          event_type TEXT NOT NULL,
-          processed_at TEXT NOT NULL
-        )
-      `);
-    })().catch((err) => {
-      globalThis._licTursoReady = undefined;
-      throw err;
-    });
-  }
-  return globalThis._licTursoReady;
+  const authToken = (process.env.DATABASE_AUTH_TOKEN || process.env.NEXT_PUBLIC_TURSO_API_KEY || '').trim() || undefined;
+  return { url, authToken };
 }
 
 function rowToLicense(row: any): License {
@@ -281,7 +158,88 @@ function maskPreview(apiKey: string): string {
   return `${apiKey.slice(0, 12)}...${apiKey.slice(-4)}`;
 }
 
-class LicenseManager {
+export class LicenseManager {
+  // In-memory store is used ONLY when Turso DATABASE_URL is unset (single-process local dev/test).
+  private memLicenses = new Map<string, License>();
+  private memKeyHashIndex = new Map<string, string>();
+  private memSessionIndex = new Map<string, string>();
+  private memSubIndex = new Map<string, string>();
+  private memWebhookEvents = new Set<string>();
+  private instanceDb: Client | null = null;
+  private instanceReady: Promise<void> | undefined;
+  private readonly useGlobalClient: boolean;
+
+  constructor(useGlobalClient: boolean = true) {
+    this.useGlobalClient = useGlobalClient;
+  }
+
+  private getDb(): Client | null {
+    const cfg = getTursoUrlAndToken();
+    if (!cfg) return null;
+    if (this.useGlobalClient) {
+      if (!globalThis._licTursoClient) {
+        globalThis._licTursoClient = createClient({ url: cfg.url, authToken: cfg.authToken });
+      }
+      return globalThis._licTursoClient;
+    }
+    if (!this.instanceDb) {
+      this.instanceDb = createClient({ url: cfg.url, authToken: cfg.authToken });
+    }
+    return this.instanceDb;
+  }
+
+  private async ensureSchema(db: Client): Promise<void> {
+    const runInit = async () => {
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS data_licenses (
+          id TEXT PRIMARY KEY,
+          api_key_hash TEXT UNIQUE NOT NULL,
+          api_key_preview TEXT NOT NULL,
+          tier_id TEXT NOT NULL,
+          customer_email TEXT NOT NULL,
+          stripe_customer_id TEXT NOT NULL,
+          stripe_subscription_id TEXT NOT NULL,
+          stripe_session_id TEXT UNIQUE NOT NULL,
+          livemode INTEGER NOT NULL DEFAULT 0,
+          status TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          expires_at TEXT NOT NULL,
+          last_used_at TEXT,
+          credentials_delivered_at TEXT,
+          rotated_at TEXT,
+          refund_requested_at TEXT,
+          refund_reason TEXT,
+          usage_json TEXT NOT NULL
+        )
+      `);
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS license_webhook_events (
+          event_id TEXT PRIMARY KEY,
+          event_type TEXT NOT NULL,
+          processed_at TEXT NOT NULL
+        )
+      `);
+    };
+
+    if (this.useGlobalClient) {
+      if (!globalThis._licTursoReady) {
+        globalThis._licTursoReady = runInit().catch((err) => {
+          globalThis._licTursoReady = undefined;
+          throw err;
+        });
+      }
+      return globalThis._licTursoReady;
+    }
+
+    if (!this.instanceReady) {
+      this.instanceReady = runInit().catch((err) => {
+        this.instanceReady = undefined;
+        throw err;
+      });
+    }
+    return this.instanceReady;
+  }
+
   generateApiKey(livemode: boolean = false): string {
     const prefix = livemode ? 'sk_live_rr_' : 'sk_test_rr_';
     return `${prefix}${randomBytes(28).toString('base64url')}`;
@@ -292,166 +250,91 @@ class LicenseManager {
   }
 
   resetForTests(): void {
-    memLicenses.clear();
-    memKeyHashIndex.clear();
-    memSessionIndex.clear();
-    memSubIndex.clear();
-    memPendingDeliver.clear();
-    memWebhookEvents.clear();
-  }
-
-  private indexInMemory(license: License, pendingKeyOnce?: string | null) {
-    memLicenses.set(license.id, license);
-    memKeyHashIndex.set(license.apiKeyHash, license.id);
-    if (license.stripeSessionId) memSessionIndex.set(license.stripeSessionId, license.id);
-    if (license.stripeSubscriptionId) memSubIndex.set(license.stripeSubscriptionId, license.id);
-    if (pendingKeyOnce) {
-      memPendingDeliver.set(license.stripeSessionId, pendingKeyOnce);
+    this.memLicenses.clear();
+    this.memKeyHashIndex.clear();
+    this.memSessionIndex.clear();
+    this.memSubIndex.clear();
+    this.memWebhookEvents.clear();
+    if (this.useGlobalClient) {
+      globalThis._licTursoClient = undefined;
+      globalThis._licTursoReady = undefined;
+    } else {
+      this.instanceDb = null;
+      this.instanceReady = undefined;
     }
   }
 
-  private async persistLicense(license: License, pendingKeyOnce?: string | null): Promise<void> {
-    this.indexInMemory(license, pendingKeyOnce);
-    const db = getTurso();
-    if (!db) return;
-    await ensureSchema(db);
-    await db.execute({
-      sql: `INSERT INTO data_licenses (
-              id, api_key_hash, api_key_preview, tier_id, customer_email,
-              stripe_customer_id, stripe_subscription_id, stripe_session_id,
-              livemode, status, created_at, expires_at, last_used_at,
-              credentials_delivered_at, rotated_at, refund_requested_at, refund_reason,
-              pending_key_once, usage_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(id) DO UPDATE SET
-              api_key_hash = excluded.api_key_hash,
-              api_key_preview = excluded.api_key_preview,
-              status = excluded.status,
-              expires_at = excluded.expires_at,
-              last_used_at = excluded.last_used_at,
-              credentials_delivered_at = excluded.credentials_delivered_at,
-              rotated_at = excluded.rotated_at,
-              refund_requested_at = excluded.refund_requested_at,
-              refund_reason = excluded.refund_reason,
-              pending_key_once = excluded.pending_key_once,
-              usage_json = excluded.usage_json`,
-      args: [
-        license.id,
-        license.apiKeyHash,
-        license.apiKeyPreview,
-        license.tierId,
-        license.customerEmail,
-        license.stripeCustomerId,
-        license.stripeSubscriptionId,
-        license.stripeSessionId,
-        license.livemode ? 1 : 0,
-        license.status,
-        license.createdAt,
-        license.expiresAt,
-        license.lastUsedAt,
-        license.credentialsDeliveredAt,
-        license.rotatedAt,
-        license.refundRequestedAt,
-        license.refundReason,
-        pendingKeyOnce ?? null,
-        JSON.stringify(license.usage),
-      ],
-    });
+  async isWebhookEventProcessed(eventId: string): Promise<boolean> {
+    const db = this.getDb();
+    if (db) {
+      await this.ensureSchema(db);
+      const res = await db.execute({
+        sql: 'SELECT 1 FROM license_webhook_events WHERE event_id = ? LIMIT 1',
+        args: [eventId],
+      });
+      return res.rows.length > 0;
+    }
+    return this.memWebhookEvents.has(eventId);
   }
 
-  async recordWebhookEventIfNew(eventId: string, eventType: string): Promise<boolean> {
-    if (memWebhookEvents.has(eventId)) return false;
-    const db = getTurso();
+  async markWebhookEventProcessed(eventId: string, eventType: string): Promise<void> {
+    const db = this.getDb();
     if (db) {
-      await ensureSchema(db);
-      const res = await db.execute({
+      await this.ensureSchema(db);
+      await db.execute({
         sql: 'INSERT OR IGNORE INTO license_webhook_events (event_id, event_type, processed_at) VALUES (?, ?, ?)',
         args: [eventId, eventType, new Date().toISOString()],
       });
-      if ((res.rowsAffected || 0) === 0) {
-        memWebhookEvents.add(eventId);
-        return false;
-      }
+      return;
     }
-    memWebhookEvents.add(eventId);
-    return true;
+    this.memWebhookEvents.add(eventId);
   }
 
-  async findBySessionId(sessionId: string): Promise<{ license: License | null; pendingKeyOnce: string | null }> {
-    const memId = memSessionIndex.get(sessionId);
-    if (memId && memLicenses.has(memId)) {
-      return {
-        license: memLicenses.get(memId)!,
-        pendingKeyOnce: memPendingDeliver.get(sessionId) || null,
-      };
+  async findBySessionId(sessionId: string): Promise<License | null> {
+    const db = this.getDb();
+    if (db) {
+      await this.ensureSchema(db);
+      const res = await db.execute({
+        sql: 'SELECT * FROM data_licenses WHERE stripe_session_id = ? LIMIT 1',
+        args: [sessionId],
+      });
+      return res.rows.length > 0 ? rowToLicense(res.rows[0]) : null;
     }
-    const db = getTurso();
-    if (!db) return { license: null, pendingKeyOnce: null };
-    await ensureSchema(db);
-    const res = await db.execute({
-      sql: 'SELECT * FROM data_licenses WHERE stripe_session_id = ? LIMIT 1',
-      args: [sessionId],
-    });
-    if (res.rows.length === 0) return { license: null, pendingKeyOnce: null };
-    const row: any = res.rows[0];
-    const lic = rowToLicense(row);
-    const pending = row.pending_key_once ? String(row.pending_key_once) : null;
-    this.indexInMemory(lic, pending);
-    return { license: lic, pendingKeyOnce: pending };
+    const id = this.memSessionIndex.get(sessionId);
+    return id ? this.memLicenses.get(id) || null : null;
   }
 
   async findBySubscriptionId(subId: string): Promise<License | null> {
-    const memId = memSubIndex.get(subId);
-    if (memId && memLicenses.has(memId)) return memLicenses.get(memId)!;
-    const db = getTurso();
-    if (!db) return null;
-    await ensureSchema(db);
-    const res = await db.execute({
-      sql: 'SELECT * FROM data_licenses WHERE stripe_subscription_id = ? LIMIT 1',
-      args: [subId],
-    });
-    if (res.rows.length === 0) return null;
-    const lic = rowToLicense(res.rows[0]);
-    this.indexInMemory(lic);
-    return lic;
-  }
-
-  async findByCustomerId(customerId: string): Promise<License[]> {
-    const db = getTurso();
+    const db = this.getDb();
     if (db) {
-      await ensureSchema(db);
+      await this.ensureSchema(db);
       const res = await db.execute({
-        sql: 'SELECT * FROM data_licenses WHERE stripe_customer_id = ?',
-        args: [customerId],
+        sql: 'SELECT * FROM data_licenses WHERE stripe_subscription_id = ? LIMIT 1',
+        args: [subId],
       });
-      return res.rows.map((r) => {
-        const lic = rowToLicense(r);
-        this.indexInMemory(lic);
-        return lic;
-      });
+      return res.rows.length > 0 ? rowToLicense(res.rows[0]) : null;
     }
-    return Array.from(memLicenses.values()).filter((l) => l.stripeCustomerId === customerId);
+    const id = this.memSubIndex.get(subId);
+    return id ? this.memLicenses.get(id) || null : null;
   }
 
   async findByApiKeyHash(hash: string): Promise<License | null> {
-    const memId = memKeyHashIndex.get(hash);
-    if (memId && memLicenses.has(memId)) return memLicenses.get(memId)!;
-    const db = getTurso();
-    if (!db) return null;
-    await ensureSchema(db);
-    const res = await db.execute({
-      sql: 'SELECT * FROM data_licenses WHERE api_key_hash = ? LIMIT 1',
-      args: [hash],
-    });
-    if (res.rows.length === 0) return null;
-    const lic = rowToLicense(res.rows[0]);
-    this.indexInMemory(lic);
-    return lic;
+    const db = this.getDb();
+    if (db) {
+      await this.ensureSchema(db);
+      const res = await db.execute({
+        sql: 'SELECT * FROM data_licenses WHERE api_key_hash = ? LIMIT 1',
+        args: [hash],
+      });
+      return res.rows.length > 0 ? rowToLicense(res.rows[0]) : null;
+    }
+    const id = this.memKeyHashIndex.get(hash);
+    return id ? this.memLicenses.get(id) || null : null;
   }
 
   /**
-   * Idempotently provisions a license from a completed Stripe Checkout session.
-   * Duplicate session_id or duplicate subscription_id returns duplicate=true with zero new keys minted.
+   * Idempotently provisions a license record from a paid Stripe Checkout session.
+   * Zero plaintext keys are stored in the database; the API key is minted lazily on first claim.
    */
   async provisionFromCheckoutSession(params: {
     tierId: string;
@@ -462,17 +345,13 @@ class LicenseManager {
     livemode?: boolean;
   }): Promise<ProvisionResult> {
     const tier = LICENSE_TIERS[params.tierId];
-    if (!tier) throw new Error(`Invalid tier: ${params.tierId}`);
+    if (!tier || !tier.approved) throw new Error(`Tier not approved: ${params.tierId}`);
 
     const existingBySession = await this.findBySessionId(params.stripeSessionId);
-    if (existingBySession.license) {
-      return { license: existingBySession.license, apiKey: null, duplicate: true };
-    }
+    if (existingBySession) return { license: existingBySession, duplicate: true };
     if (params.stripeSubscriptionId) {
       const existingBySub = await this.findBySubscriptionId(params.stripeSubscriptionId);
-      if (existingBySub) {
-        return { license: existingBySub, apiKey: null, duplicate: true };
-      }
+      if (existingBySub) return { license: existingBySub, duplicate: true };
     }
 
     const now = new Date();
@@ -481,13 +360,12 @@ class LicenseManager {
     else expiresAt.setMonth(expiresAt.getMonth() + 1);
 
     const licenseId = `lic_${randomBytes(12).toString('base64url')}`;
-    const apiKey = this.generateApiKey(Boolean(params.livemode));
-    const apiKeyHash = this.hashApiKey(apiKey);
+    const placeholderHash = `PENDING_CLAIM:${licenseId}`;
 
     const license: License = {
       id: licenseId,
-      apiKeyHash,
-      apiKeyPreview: maskPreview(apiKey),
+      apiKeyHash: placeholderHash,
+      apiKeyPreview: 'pending_first_claim',
       tierId: params.tierId,
       customerEmail: params.customerEmail,
       stripeCustomerId: params.stripeCustomerId,
@@ -511,16 +389,56 @@ class LicenseManager {
       },
     };
 
-    await this.persistLicense(license, apiKey);
-    return { license, apiKey, duplicate: false };
+    const db = this.getDb();
+    if (db) {
+      await this.ensureSchema(db);
+      const ins = await db.execute({
+        sql: `INSERT OR IGNORE INTO data_licenses (
+                id, api_key_hash, api_key_preview, tier_id, customer_email,
+                stripe_customer_id, stripe_subscription_id, stripe_session_id,
+                livemode, status, created_at, expires_at, last_used_at,
+                credentials_delivered_at, rotated_at, refund_requested_at, refund_reason, usage_json
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [
+          license.id,
+          license.apiKeyHash,
+          license.apiKeyPreview,
+          license.tierId,
+          license.customerEmail,
+          license.stripeCustomerId,
+          license.stripeSubscriptionId,
+          license.stripeSessionId,
+          license.livemode ? 1 : 0,
+          license.status,
+          license.createdAt,
+          license.expiresAt,
+          null,
+          null,
+          null,
+          null,
+          null,
+          JSON.stringify(license.usage),
+        ],
+      });
+      if ((ins.rowsAffected || 0) === 0) {
+        const winner = await this.findBySessionId(params.stripeSessionId);
+        return { license: winner || license, duplicate: true };
+      }
+      return { license, duplicate: false };
+    }
+
+    this.memLicenses.set(license.id, license);
+    this.memSessionIndex.set(license.stripeSessionId, license.id);
+    if (license.stripeSubscriptionId) this.memSubIndex.set(license.stripeSubscriptionId, license.id);
+    return { license, duplicate: false };
   }
 
   /**
-   * One-time self-serve credential delivery keyed by paid Stripe checkout session ID.
-   * First call returns plaintext API key and wipes pending_key_once; subsequent calls return masked preview only.
+   * Atomically mints and delivers the API key ONCE per paid checkout session.
+   * Plaintext is never persisted; concurrent or repeat calls see alreadyDelivered=true.
    */
   async claimCredentialsBySession(sessionId: string): Promise<CredentialClaimResult> {
-    const { license, pendingKeyOnce } = await this.findBySessionId(sessionId);
+    const license = await this.findBySessionId(sessionId);
     if (!license) {
       return { found: false, delivered: false, alreadyDelivered: false, error: 'License not found for checkout session' };
     }
@@ -534,7 +452,7 @@ class LicenseManager {
         error: `License is not active (status=${license.status})`,
       };
     }
-    if (license.credentialsDeliveredAt || !pendingKeyOnce) {
+    if (license.credentialsDeliveredAt) {
       return {
         found: true,
         delivered: false,
@@ -543,25 +461,60 @@ class LicenseManager {
       };
     }
 
-    license.credentialsDeliveredAt = new Date().toISOString();
-    memPendingDeliver.delete(sessionId);
-    await this.persistLicense(license, null);
+    const newApiKey = this.generateApiKey(license.livemode);
+    const newHash = this.hashApiKey(newApiKey);
+    const newPreview = maskPreview(newApiKey);
+    const deliveredAt = new Date().toISOString();
 
+    const db = this.getDb();
+    if (db) {
+      await this.ensureSchema(db);
+      const upd = await db.execute({
+        sql: `UPDATE data_licenses
+              SET api_key_hash = ?, api_key_preview = ?, credentials_delivered_at = ?
+              WHERE stripe_session_id = ? AND status IN ('active', 'trialing') AND credentials_delivered_at IS NULL`,
+        args: [newHash, newPreview, deliveredAt, sessionId],
+      });
+      if ((upd.rowsAffected || 0) !== 1) {
+        const latest = await this.findBySessionId(sessionId);
+        const safeLatest = latest ? (({ apiKeyHash: _h, ...rest }) => rest)(latest) : safeLicense;
+        return {
+          found: true,
+          delivered: false,
+          alreadyDelivered: true,
+          license: safeLatest,
+        };
+      }
+      return {
+        found: true,
+        delivered: true,
+        alreadyDelivered: false,
+        license: { ...safeLicense, apiKeyPreview: newPreview, credentialsDeliveredAt: deliveredAt },
+        apiKey: newApiKey,
+      };
+    }
+
+    // In-memory atomic equivalent (single JS tick)
+    license.apiKeyHash = newHash;
+    license.apiKeyPreview = newPreview;
+    license.credentialsDeliveredAt = deliveredAt;
+    this.memKeyHashIndex.set(newHash, license.id);
     return {
       found: true,
       delivered: true,
       alreadyDelivered: false,
-      license: { ...safeLicense, credentialsDeliveredAt: license.credentialsDeliveredAt },
-      apiKey: pendingKeyOnce,
+      license: { ...safeLicense, apiKeyPreview: newPreview, credentialsDeliveredAt: deliveredAt },
+      apiKey: newApiKey,
     };
   }
 
   /**
-   * Authenticates an API key against durable state (never bypasses revocation!).
+   * Authenticates an API key against authoritative storage (never serves auth from stale cache
+   * when Turso is configured, and NEVER overwrites status or api_key_hash on usage update).
    */
   async validateApiKey(apiKey: string): Promise<LicenseValidationResult> {
     const trimmed = String(apiKey || '').trim();
-    if (!trimmed || (!trimmed.startsWith('sk_live_') && !trimmed.startsWith('sk_test_'))) {
+    if (!trimmed || (!trimmed.startsWith('sk_live_rr_') && !trimmed.startsWith('sk_test_rr_'))) {
       return { valid: false, statusCode: 401, error: 'Invalid API key format' };
     }
 
@@ -578,8 +531,15 @@ class LicenseManager {
       return { valid: false, statusCode: 403, error: `License suspended (${license.status})` };
     }
     if (new Date(license.expiresAt) < new Date()) {
-      license.status = 'canceled';
-      await this.persistLicense(license, null);
+      const db = this.getDb();
+      if (db) {
+        await db.execute({
+          sql: `UPDATE data_licenses SET status = 'canceled' WHERE id = ? AND status IN ('active', 'trialing')`,
+          args: [license.id],
+        });
+      } else {
+        license.status = 'canceled';
+      }
       return { valid: false, statusCode: 403, error: 'License expired' };
     }
 
@@ -625,7 +585,20 @@ class LicenseManager {
     license.usage.totalRequests++;
     license.usage.lastRequestAt = now.toISOString();
     license.lastUsedAt = now.toISOString();
-    await this.persistLicense(license, memPendingDeliver.get(license.stripeSessionId) || null);
+
+    const db = this.getDb();
+    if (db) {
+      // Targeted UPDATE ONLY on usage_json + last_used_at, gated on active/trialing/refund_requested (NEVER resurrects revoked/rotated keys!)
+      const upd = await db.execute({
+        sql: `UPDATE data_licenses
+              SET usage_json = ?, last_used_at = ?
+              WHERE id = ? AND api_key_hash = ? AND status IN ('active', 'trialing', 'refund_requested')`,
+        args: [JSON.stringify(license.usage), license.lastUsedAt, license.id, hash],
+      });
+      if ((upd.rowsAffected || 0) === 0) {
+        return { valid: false, statusCode: 403, error: 'License revoked or rotated during validation' };
+      }
+    }
 
     return {
       valid: true,
@@ -641,7 +614,8 @@ class LicenseManager {
   }
 
   /**
-   * Immediately rotates an active license's API key and invalidates the old key hash.
+   * Immediately rotates an active license's API key and invalidates the old key hash atomically.
+   * Rejects rotation when status is refund_requested, refunded, canceled, or past_due.
    */
   async rotateApiKey(currentApiKey: string): Promise<{ ok: boolean; newApiKey?: string; licenseId?: string; error?: string; statusCode?: number }> {
     const check = await this.validateApiKey(currentApiKey);
@@ -649,55 +623,99 @@ class LicenseManager {
       return { ok: false, error: check.error || 'Unauthorized', statusCode: check.statusCode || 401 };
     }
     const lic = check.license;
+    if (lic.status === 'refund_requested') {
+      return { ok: false, error: 'Cannot rotate API key while refund request is pending', statusCode: 403 };
+    }
+
     const oldHash = lic.apiKeyHash;
     const newKey = this.generateApiKey(lic.livemode);
     const newHash = this.hashApiKey(newKey);
+    const newPreview = maskPreview(newKey);
+    const rotatedAt = new Date().toISOString();
 
-    memKeyHashIndex.delete(oldHash);
-    memPendingDeliver.delete(lic.stripeSessionId);
+    const db = this.getDb();
+    if (db) {
+      const upd = await db.execute({
+        sql: `UPDATE data_licenses
+              SET api_key_hash = ?, api_key_preview = ?, rotated_at = ?
+              WHERE id = ? AND api_key_hash = ? AND status IN ('active', 'trialing')`,
+        args: [newHash, newPreview, rotatedAt, lic.id, oldHash],
+      });
+      if ((upd.rowsAffected || 0) !== 1) {
+        return { ok: false, error: 'License state changed concurrently; rotation rejected', statusCode: 409 };
+      }
+      return { ok: true, newApiKey: newKey, licenseId: lic.id, statusCode: 200 };
+    }
+
+    this.memKeyHashIndex.delete(oldHash);
     lic.apiKeyHash = newHash;
-    lic.apiKeyPreview = maskPreview(newKey);
-    lic.rotatedAt = new Date().toISOString();
-    await this.persistLicense(lic, null);
-
+    lic.apiKeyPreview = newPreview;
+    lic.rotatedAt = rotatedAt;
+    this.memKeyHashIndex.set(newHash, lic.id);
     return { ok: true, newApiKey: newKey, licenseId: lic.id, statusCode: 200 };
   }
 
-  /**
-   * Records a buyer refund request (audit-logged; awaits Stripe refund webhook to finalize revocation).
-   */
   async requestRefund(currentApiKey: string, reason: string): Promise<{ ok: boolean; licenseId?: string; status?: LicenseStatus; error?: string; statusCode?: number }> {
     const check = await this.validateApiKey(currentApiKey);
     if (!check.valid || !check.license) {
       return { ok: false, error: check.error || 'Unauthorized', statusCode: check.statusCode || 401 };
     }
     const lic = check.license;
-    lic.status = 'refund_requested';
-    lic.refundRequestedAt = new Date().toISOString();
-    lic.refundReason = String(reason || 'Buyer requested refund').slice(0, 500);
-    await this.persistLicense(lic, null);
-    return { ok: true, licenseId: lic.id, status: lic.status, statusCode: 200 };
+    const requestedAt = new Date().toISOString();
+    const safeReason = String(reason || 'Buyer requested refund').slice(0, 500);
+
+    const db = this.getDb();
+    if (db) {
+      await db.execute({
+        sql: `UPDATE data_licenses
+              SET status = 'refund_requested', refund_requested_at = ?, refund_reason = ?
+              WHERE id = ? AND status IN ('active', 'trialing', 'refund_requested')`,
+        args: [requestedAt, safeReason, lic.id],
+      });
+    } else {
+      lic.status = 'refund_requested';
+      lic.refundRequestedAt = requestedAt;
+      lic.refundReason = safeReason;
+    }
+
+    return { ok: true, licenseId: lic.id, status: 'refund_requested', statusCode: 200 };
   }
 
   async updateLicenseStatusBySubscription(subId: string, status: LicenseStatus): Promise<License | null> {
+    const db = this.getDb();
+    if (db) {
+      await this.ensureSchema(db);
+      const upd = await db.execute({
+        sql: 'UPDATE data_licenses SET status = ? WHERE stripe_subscription_id = ?',
+        args: [status, subId],
+      });
+      if ((upd.rowsAffected || 0) === 0) return null;
+      return this.findBySubscriptionId(subId);
+    }
     const lic = await this.findBySubscriptionId(subId);
     if (!lic) return null;
     lic.status = status;
-    if (status === 'canceled' || status === 'refunded') {
-      memPendingDeliver.delete(lic.stripeSessionId);
-    }
-    await this.persistLicense(lic, null);
     return lic;
   }
 
   async revokeByCustomerId(customerId: string, status: 'refunded' | 'canceled' = 'refunded'): Promise<number> {
-    const list = await this.findByCustomerId(customerId);
-    for (const lic of list) {
-      lic.status = status;
-      memPendingDeliver.delete(lic.stripeSessionId);
-      await this.persistLicense(lic, null);
+    const db = this.getDb();
+    if (db) {
+      await this.ensureSchema(db);
+      const upd = await db.execute({
+        sql: 'UPDATE data_licenses SET status = ? WHERE stripe_customer_id = ?',
+        args: [status, customerId],
+      });
+      return Number(upd.rowsAffected || 0);
     }
-    return list.length;
+    let count = 0;
+    for (const lic of this.memLicenses.values()) {
+      if (lic.stripeCustomerId === customerId) {
+        lic.status = status;
+        count++;
+      }
+    }
+    return count;
   }
 
   async recordEndpointUsage(apiKey: string, endpoint: string): Promise<void> {
@@ -705,8 +723,14 @@ class LicenseManager {
     const lic = await this.findByApiKeyHash(hash);
     if (!lic) return;
     lic.usage.endpoints[endpoint] = (lic.usage.endpoints[endpoint] || 0) + 1;
-    await this.persistLicense(lic, memPendingDeliver.get(lic.stripeSessionId) || null);
+    const db = this.getDb();
+    if (db) {
+      await db.execute({
+        sql: `UPDATE data_licenses SET usage_json = ? WHERE id = ? AND api_key_hash = ?`,
+        args: [JSON.stringify(lic.usage), lic.id, hash],
+      });
+    }
   }
 }
 
-export const licenseManager = new LicenseManager();
+export const licenseManager = new LicenseManager(true);
