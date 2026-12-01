@@ -1,8 +1,9 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "x402Version": 1,
   "name": "Nano Empire AI - RecallGuard & Agent Intelligence",
-  "description": "Autonomous Agent Tooling and x402 Micropayment Ecosystem on Base",
-  "facilitator": "cdp",
+  "description": "Autonomous Agent Tooling and x402 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009)",
+  "facilitator": "https://facilitator.payai.network",
   "network": "base",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01",
@@ -13,8 +14,9 @@
       "full_url": "https://recallguard-api.vercel.app/api/v1/match",
       "method": "POST",
       "price": "0.10",
+      "maxAmountRequired": "100000",
       "currency": "USDC",
-      "description": "Real-time product recall screening against CPSC and FDA enforcement databases",
+      "description": "Real-time product recall screening (1-100 items) against 46,642 US CPSC, FDA & Health Canada records",
       "extensions": {
         "bazaar": {
           "category": "compliance",
@@ -22,28 +24,39 @@
           "input": {
             "type": "object",
             "properties": {
-              "query": {
-                "type": "string",
-                "description": "Product name, UPC, or manufacturer to screen"
+              "items": {
+                "type": "array",
+                "description": "1-100 product objects of {name, brand, upc}"
               }
             },
-            "required": ["query"]
+            "required": ["items"]
           },
           "output": {
             "type": "object",
             "properties": {
-              "status": {"type": "string"},
-              "matches": {"type": "array"}
+              "results": { "type": "array" },
+              "threshold": { "type": "number" },
+              "dataset_built_at": { "type": "string" }
             }
           }
         }
       }
     },
     {
+      "path": "/api/v1/feed",
+      "full_url": "https://recallguard-api.vercel.app/api/v1/feed",
+      "method": "GET",
+      "price": "0.05",
+      "maxAmountRequired": "50000",
+      "currency": "USDC",
+      "description": "Paginated normalized US & Canadian recall feed (CPSC, FDA, Health Canada)"
+    },
+    {
       "path": "/api/vin/decode",
       "full_url": "https://www.nanoempireai.com/api/vin/decode",
       "method": "POST",
       "price": "0.03",
+      "maxAmountRequired": "30000",
       "currency": "USDC",
       "description": "NHTSA vPIC decode and safety campaign defect match",
       "extensions": {

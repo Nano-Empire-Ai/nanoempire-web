@@ -1,12 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
+import {
+  USDC_BASE,
+  resolvePayTo,
+  decodeXPaymentHeader,
+  verifyEip3009Locally,
+  callFacilitatorVerify,
+  callFacilitatorSettle,
+  type X402Requirements,
+} from '@/lib/eip3009';
+import {
+  acquireInFlightLock,
+  releaseInFlightLock,
+  isReceiptConsumed,
+  consumeReceiptAtomically,
+  markReceiptConsumedInMemory,
+  ReplayStorageError,
+} from '@/lib/replay-guard';
 
 // ── Config ──────────────────────────────────────────────────────────
 const VPIC_BASE = 'https://vpic.nhtsa.dot.gov/api/vehicles';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const PRICE_USD = 0.03;
-const TREASURY_WALLET = process.env.EMPIRE_TREASURY_WALLET || 'PAPER_MODE';
+const PRICE_CENTS_USD = 3;
+const PRICE_ATOMIC_USDC = '30000'; // $0.03 USDC (6 decimals)
+const STRIPE_PI_RE = /^pi_[A-Za-z0-9_]+$/;
+const MODELYEAR_RE = /^\d{4}$/;
 
-// ── In-memory cache (Vercel serverless: use KV/Upstash in production) ──
 interface CacheEntry {
   decoded: Record<string, string>;
   campaigns: CampaignMatch[];
@@ -22,15 +41,32 @@ interface CampaignMatch {
 
 const cache = new Map<string, CacheEntry>();
 
-// ── x402 Payment Gate ───────────────────────────────────────────────
-function issue402Challenge() {
+function buildRequirements(): X402Requirements {
+  return {
+    scheme: 'exact',
+    network: 'base',
+    maxAmountRequired: PRICE_ATOMIC_USDC,
+    resource: 'https://www.nanoempireai.com/api/vin/decode',
+    description: 'RecallGuard VIN decode + NHTSA safety campaign lookup ($0.03 USDC)',
+    mimeType: 'application/json',
+    payTo: resolvePayTo(),
+    maxTimeoutSeconds: 60,
+    asset: USDC_BASE,
+    extra: { name: 'USD Coin', version: '2' },
+  };
+}
+
+function issue402Challenge(errorMessage = 'Payment Required') {
+  const reqs = buildRequirements();
   return NextResponse.json(
     {
-      error: 'Payment Required',
+      x402Version: 1,
+      error: errorMessage,
       price_usd: PRICE_USD,
       currency: 'USDC',
       chain: 'base',
-      wallet: TREASURY_WALLET,
+      wallet: reqs.payTo,
+      accepts: [reqs],
       nonce: crypto.randomUUID().slice(0, 12),
       expires_in: 300,
       paper_mode: false,
@@ -42,45 +78,6 @@ function issue402Challenge() {
   );
 }
 
-async function verifyReceipt(req: NextRequest): Promise<boolean> {
-  const receipt = req.headers.get('X-402-Receipt');
-  if (!receipt) return false;
-  
-  try {
-    const parsed = JSON.parse(atob(receipt));
-    
-    // Stripe Fiat Verification
-    if (parsed.provider === 'stripe' && parsed.tx) {
-      const res = await fetch(`https://api.stripe.com/v1/payment_intents/${parsed.tx}`, {
-        headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` }
-      });
-      if (!res.ok) return false;
-      const pi = await res.json();
-      return pi.status === 'succeeded' && pi.amount >= Math.floor(PRICE_USD * 100);
-    }
-
-    // Base Chain USDC Verification
-    if (parsed.chain === 'base' && parsed.tx) {
-      const rpcRes = await fetch('https://mainnet.base.org', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          jsonrpc: '2.0',
-          id: 1,
-          method: 'eth_getTransactionReceipt',
-          params: [parsed.tx]
-        })
-      });
-      const txData = await rpcRes.json();
-      return txData && txData.result && txData.result.status === '0x1';
-    }
-
-    return false;
-  } catch {
-    return false;
-  }
-}
-
 // ── VIN Validation ──────────────────────────────────────────────────
 function isValidVin(vin: string): boolean {
   return /^[A-HJ-NPR-Z0-9]{11,17}$/i.test(vin.replace(/[*]/g, 'X'));
@@ -88,13 +85,13 @@ function isValidVin(vin: string): boolean {
 
 // ── vPIC Decode ─────────────────────────────────────────────────────
 async function decodeVin(vin: string, modelyear?: string) {
-  const url = `${VPIC_BASE}/DecodeVinValues/${encodeURIComponent(vin)}?format=json${
-    modelyear ? `&modelyear=${modelyear}` : ''
-  }`;
+  const safeYear = modelyear && MODELYEAR_RE.test(modelyear) ? `&modelyear=${encodeURIComponent(modelyear)}` : '';
+  const url = `${VPIC_BASE}/DecodeVinValues/${encodeURIComponent(vin)}?format=json${safeYear}`;
 
   const res = await fetch(url, {
     headers: { Accept: 'application/json' },
     next: { revalidate: 86400 },
+    signal: AbortSignal.timeout(12000),
   });
 
   if (!res.ok) {
@@ -104,7 +101,6 @@ async function decodeVin(vin: string, modelyear?: string) {
   const data = await res.json();
   const results = data.Results?.[0] || {};
 
-  // Filter to meaningful fields
   const decoded: Record<string, string> = {};
   const keep = [
     'Make', 'Model', 'ModelYear', 'VehicleType', 'BodyClass',
@@ -121,15 +117,15 @@ async function decodeVin(vin: string, modelyear?: string) {
 
 // ── Campaign Match ──────────────────────────────────────────────────
 async function matchCampaigns(make: string, model: string, modelyear: string) {
-  // NHTSA Safety Recalls API
   const url = `https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(
     make
-  )}&model=${encodeURIComponent(model)}&modelYear=${modelyear}`;
+  )}&model=${encodeURIComponent(model)}&modelYear=${encodeURIComponent(modelyear)}`;
 
   try {
     const res = await fetch(url, {
       headers: { Accept: 'application/json' },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) return [];
     const data = await res.json();
@@ -145,18 +141,16 @@ async function matchCampaigns(make: string, model: string, modelyear: string) {
   }
 }
 
-// ── Route Handler ───────────────────────────────────────────────────
+// ── Route Handler (C4: Validate -> Pre-verify -> Decode -> Settle ONLY on HTTP 200!) ──
 export async function POST(req: NextRequest) {
-  // 1. Payment gate
-  const receiptHeader = req.headers.get('X-402-Receipt');
-  if (!receiptHeader) {
-    return issue402Challenge();
-  }
-  if (!(await verifyReceipt(req))) {
-    return NextResponse.json({ error: 'Invalid receipt' }, { status: 402 });
+  // 1. Check payment header presence first (402 if absent)
+  const xPaymentHeader = req.headers.get('x-payment');
+  const legacyReceiptHeader = req.headers.get('X-402-Receipt');
+  if (!xPaymentHeader && !legacyReceiptHeader) {
+    return issue402Challenge('Payment Required: send X-PAYMENT (x402 EIP-3009 Base USDC)');
   }
 
-  // 2. Parse body
+  // 2. Parse & validate request body BEFORE settling (never charge buyer for 400 bad request!)
   let body: { vin?: string; modelyear?: string };
   try {
     body = await req.json();
@@ -171,74 +165,216 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
-
-  const cacheKey = `${vin.toUpperCase()}|${body.modelyear || ''}`;
-
-  // 3. Cache-first
-  const cached = cache.get(cacheKey);
-  if (cached && Date.now() - cached.cached_at < CACHE_TTL_MS) {
-    return NextResponse.json({
-      decoded: cached.decoded,
-      campaigns: cached.campaigns,
-      cache_hit: true,
-      price_usd: 0, // Cache hits are free
-      manifest: '#07',
-    });
+  const modelyear = body.modelyear != null ? String(body.modelyear).trim() : undefined;
+  if (modelyear && !MODELYEAR_RE.test(modelyear)) {
+    return NextResponse.json({ error: 'Invalid modelyear. Expected 4-digit year (e.g. 2022).' }, { status: 400 });
   }
 
-  // 4. Decode via vPIC
-  let decoded: Record<string, string>;
+  const reqs = buildRequirements();
+  const normalizedVin = vin.toUpperCase();
+  const cacheKey = `${normalizedVin}:${modelyear || ''}`;
+
+  // 3. Pre-verify payment (local EIP-3009 + facilitator /verify OR Stripe PI) BEFORE upstream work,
+  //    but do NOT settle EIP-3009 until upstream vPIC decode succeeds!
+  let lockKey = '';
+  let x402Payload: any = null;
+  let verifiedPayer: string | null = null;
+  let paymentKind: 'x402' | 'stripe' | null = null;
+
+  if (xPaymentHeader) {
+    x402Payload = decodeXPaymentHeader(xPaymentHeader);
+    const localCheck = await verifyEip3009Locally(x402Payload, reqs);
+    if (!localCheck.ok || !localCheck.nonceKey) {
+      return issue402Challenge(`Local EIP-3009 check failed (${localCheck.code}): ${localCheck.reason}`);
+    }
+    lockKey = localCheck.nonceKey;
+    if (!acquireInFlightLock(lockKey)) {
+      return issue402Challenge('Payment nonce already used or currently settling.');
+    }
+    try {
+      if (await isReceiptConsumed(lockKey)) {
+        releaseInFlightLock(lockKey);
+        return issue402Challenge('Payment replay rejected: EIP-3009 nonce already settled.');
+      }
+      const v = await callFacilitatorVerify(x402Payload, reqs);
+      if (!v.ok) {
+        releaseInFlightLock(lockKey);
+        return issue402Challenge(`Payment verification failed: ${v.reason}`);
+      }
+      verifiedPayer = v.payer || localCheck.payer || null;
+      paymentKind = 'x402';
+    } catch (err) {
+      releaseInFlightLock(lockKey);
+      if (err instanceof ReplayStorageError) {
+        return NextResponse.json(
+          { error: 'Replay protection store temporarily unavailable; payment NOT settled.' },
+          { status: 503 }
+        );
+      }
+      return issue402Challenge('Payment verification error.');
+    }
+  } else if (legacyReceiptHeader) {
+    // Only allow verified USD Stripe PaymentIntent bound to vin-decode (raw unauthenticated Base tx_hash removed — C2!)
+    try {
+      const parsed = JSON.parse(Buffer.from(legacyReceiptHeader, 'base64').toString('utf8'));
+      const txId = String(parsed?.tx || '').trim();
+      if (parsed?.provider !== 'stripe' || !STRIPE_PI_RE.test(txId) || !process.env.STRIPE_SECRET_KEY) {
+        return issue402Challenge('Legacy X-402-Receipt requires a valid Stripe PaymentIntent or upgrade to standard x402 X-PAYMENT header.');
+      }
+      lockKey = `stripe:pi:${txId}`;
+      if (!acquireInFlightLock(lockKey)) {
+        return issue402Challenge('Stripe receipt already used or currently processing.');
+      }
+      if (await isReceiptConsumed(lockKey)) {
+        releaseInFlightLock(lockKey);
+        return issue402Challenge('Stripe receipt replay rejected.');
+      }
+      const res = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(txId)}`, {
+        headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` },
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!res.ok) {
+        releaseInFlightLock(lockKey);
+        return issue402Challenge(`Stripe receipt check failed (HTTP ${res.status}).`);
+      }
+      const pi = await res.json();
+      const validPi =
+        pi.status === 'succeeded' &&
+        String(pi.currency || '').toLowerCase() === 'usd' &&
+        Number(pi.amount || 0) >= PRICE_CENTS_USD &&
+        String(pi.metadata?.service || '') === 'vin-decode';
+      if (!validPi) {
+        releaseInFlightLock(lockKey);
+        return issue402Challenge('Stripe PaymentIntent does not match $0.03 USD vin-decode service.');
+      }
+      paymentKind = 'stripe';
+    } catch (err) {
+      if (lockKey) releaseInFlightLock(lockKey);
+      if (err instanceof ReplayStorageError) {
+        return NextResponse.json(
+          { error: 'Replay protection store temporarily unavailable; payment NOT processed.' },
+          { status: 503 }
+        );
+      }
+      return issue402Challenge('Malformed X-402-Receipt header.');
+    }
+  }
+
+  // 4. Execute VIN decode + NHTSA campaign match; settle ONLY if decode succeeds!
   try {
-    const result = await decodeVin(vin, body.modelyear);
-    decoded = result.decoded;
+    const cached = cache.get(cacheKey);
+    let decoded: Record<string, string>;
+    let campaigns: CampaignMatch[];
+    let isCached = false;
+
+    if (cached && Date.now() - cached.cached_at < CACHE_TTL_MS) {
+      decoded = cached.decoded;
+      campaigns = cached.campaigns;
+      isCached = true;
+    } else {
+      const res = await decodeVin(normalizedVin, modelyear);
+      decoded = res.decoded;
+      const make = decoded.Make || '';
+      const model = decoded.Model || '';
+      const year = modelyear || decoded.ModelYear || '';
+      campaigns = make && model && year ? await matchCampaigns(make, model, year) : [];
+      cache.set(cacheKey, { decoded, campaigns, cached_at: Date.now() });
+    }
+
+    // 5. Settle ONLY now that valid 200 payload is guaranteed (and free cache hits skip on-chain settle!)
+    let paymentResponseHeader: string | null = null;
+    let chargedUsd = 0;
+
+    if (!isCached) {
+      if (paymentKind === 'x402' && x402Payload) {
+        const s = await callFacilitatorSettle(x402Payload, reqs);
+        if (!s.ok || !s.transaction) {
+          return issue402Challenge(`Payment settlement failed: ${s.reason}`);
+        }
+        let okConsume = true;
+        try {
+          okConsume = await consumeReceiptAtomically(lockKey, '/api/vin/decode');
+          await consumeReceiptAtomically(`base:tx:${s.transaction.toLowerCase()}`, '/api/vin/decode');
+        } catch (err) {
+          if (err instanceof ReplayStorageError) {
+            // On-chain Base USDC transferWithAuthorization already settled & burned (from, nonce).
+            // Record in local memory and deliver the paid response rather than returning 402/502 after charging!
+            markReceiptConsumedInMemory(lockKey);
+            markReceiptConsumedInMemory(`base:tx:${s.transaction.toLowerCase()}`);
+            console.error('[x402/vin-decode] Post-settlement replay store write failed (in-memory recorded):', err);
+          } else {
+            throw err;
+          }
+        }
+        if (!okConsume) {
+          return issue402Challenge('Duplicate settlement replay rejected.');
+        }
+        chargedUsd = PRICE_USD;
+        paymentResponseHeader = Buffer.from(
+          JSON.stringify({
+            success: true,
+            transaction: s.transaction,
+            network: s.network || 'base',
+            payer: s.payer || verifiedPayer,
+          })
+        ).toString('base64');
+      } else if (paymentKind === 'stripe') {
+        try {
+          if (!(await consumeReceiptAtomically(lockKey, '/api/vin/decode'))) {
+            return issue402Challenge('Stripe receipt replay rejected.');
+          }
+        } catch (err) {
+          if (err instanceof ReplayStorageError) {
+            return NextResponse.json(
+              { error: 'Replay protection store temporarily unavailable; request not processed.' },
+              { status: 503 }
+            );
+          }
+          throw err;
+        }
+        chargedUsd = PRICE_USD;
+      }
+    }
+
+    const response = NextResponse.json({
+      vin: normalizedVin,
+      decoded,
+      recall_campaigns: campaigns,
+      campaign_count: campaigns.length,
+      cached: isCached,
+      price_usd: chargedUsd,
+      decoded_at: new Date().toISOString(),
+    });
+    if (paymentResponseHeader) {
+      response.headers.set('X-PAYMENT-RESPONSE', paymentResponseHeader);
+    }
+    return response;
   } catch (err: any) {
     return NextResponse.json(
-      { error: `vPIC decode failed: ${err.message}` },
+      { error: 'Upstream VIN decode failed (payment NOT settled)', detail: err.message },
       { status: 502 }
     );
+  } finally {
+    if (lockKey) releaseInFlightLock(lockKey);
   }
-
-  // 5. Campaign match (only if Make/Model/Year resolved)
-  let campaigns: CampaignMatch[] = [];
-  const make = decoded['Make'] || '';
-  const model = decoded['Model'] || '';
-  const year = decoded['ModelYear'] || body.modelyear || '';
-
-  if (make && model && year) {
-    campaigns = await matchCampaigns(make, model, year);
-  }
-
-  // 6. Store in cache
-  cache.set(cacheKey, { decoded, campaigns, cached_at: Date.now() });
-
-  // 7. Log receipt (paper mode)
-  console.log(
-    `[VIN-DECODE] vin=${vin.slice(0, 8)}... make=${make} model=${model} year=${year} campaigns=${campaigns.length} price=$${PRICE_USD}`
-  );
-
-  // 8. Respond
-  return NextResponse.json({
-    decoded,
-    campaigns,
-    cache_hit: false,
-    price_usd: PRICE_USD,
-    manifest: '#07',
-    receipt: {
-      vin_prefix: vin.slice(0, 8),
-      timestamp: new Date().toISOString(),
-      paper_mode: false,
-    },
-  });
 }
 
-// ── Health check ────────────────────────────────────────────────────
 export async function GET() {
   return NextResponse.json({
-    status: 'ok',
-    service: 'vin-decode',
-    version: '0.1.0',
+    endpoint: '/api/vin/decode',
+    method: 'POST',
     price_usd: PRICE_USD,
-    cache_size: cache.size,
-    paper_mode: false,
+    currency: 'USDC',
+    chain: 'base',
+    pay_to: resolvePayTo(),
+    body_schema: {
+      vin: 'string (required, 11-17 alphanumeric chars)',
+      modelyear: 'string (optional, 4-digit year)',
+    },
+    headers: {
+      'X-PAYMENT': 'base64-encoded x402 v1 EIP-3009 Base USDC authorization (recommended)',
+      'X-402-Receipt': 'base64-encoded Stripe PaymentIntent receipt (metadata.service = vin-decode)',
+    },
+    response_fields: ['vin', 'decoded', 'recall_campaigns', 'campaign_count', 'cached'],
   });
 }
