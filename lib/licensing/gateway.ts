@@ -32,7 +32,7 @@ export function createLicenseMiddleware() {
     const validation = await licenseManager.validateApiKey(apiKey);
     
     if (!validation.valid) {
-      const statusCode = validation.error?.includes('rate limit') ? 429 : 401;
+      const statusCode = validation.statusCode || (validation.error?.includes('rate limit') ? 429 : 401);
       return NextResponse.json(
         { error: validation.error },
         { 

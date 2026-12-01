@@ -157,7 +157,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
             Products with {cat.name} Hazards in Your Inventory?
           </h3>
           <p className="text-[#8C92A4] mb-6 max-w-2xl mx-auto">
-            Federal law prohibits selling recalled products. Scan your entire manifest against 46,642 federal records in seconds.
+            Federal law prohibits selling recalled products. Scan your entire manifest against 54,544 federal records in seconds.
           </p>
           <Link 
             href="/recall-report"

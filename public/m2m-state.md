@@ -11,7 +11,7 @@
 - **ExO (`SCALE` + `IDEAS`) Surface Mapping:**
   - **Staff on Demand & Algorithms:** `POST /api/mcp` (`jev_causal_entropy_router`) scores candidate agent steps and recommends deterministic verification gates (`/api/skillproof/status`, `/api/bidshield/gate`, `/api/x402/guard`).
   - **Community & Crowd Leaderboard:** Publicly ranked pre-audit leaderboard at `https://www.nanoempireai.com/skillproof/leaderboard.json` (`30` pre-audited repos scored by `skillproof_score` and `optionality_delta_bps`).
-  - **Fail-Closed Honesty Latch:** All canonical locks remain immutable (`46,642` recall records, `853` live CanadaBuys tenders, `$299 / $499 / $999` BidShield, `$499` Zero-PHI HealthShield, `0` outside paying customers, `1` operator self-test on Base block `51961194`).
+  - **Fail-Closed Honesty Latch:** All canonical locks remain immutable (`54,544` recall records, `853` live CanadaBuys tenders, `$299 / $499 / $999` BidShield, `$499` Zero-PHI HealthShield, `0` outside paying customers, `1` operator self-test on Base block `51961194`).
 
 ---
 
@@ -73,7 +73,7 @@
 - **NIST 10 Design Tenets for Agent Identity Management (`SIG-2026-11-14-NIST-TENETS`, Oct 27, 2026):** Establishes 10 core principles: distinct cryptographically verifiable agent IDs, delegation with capability attenuation, zero standing privilege, short-lived revocable authorization, signed mandates, strict separation of deterministic policy from LLM reasoning, and independent audit trails. Directly aligns with SkillProof `RFC 8785 (JCS) + Ed25519` receipts and BidShield deterministic pre-action gates.
 - **Google ADK 2.14 A2A Stable & Agent Card Growth (`SIG-2026-11-15-A2A-STABLE`, Nov 7–10, 2026):** Google ADK 2.14 graduated `A2A` from experimental to stable under the Agentic AI Foundation (`AAIF`, alongside `MCP`, `AGENTS.md`, `goose`, and `agentgateway`). Publicly indexed conformant Agent Cards (`/.well-known/agent-card.json`) reached **~934** (doubling in ~2 weeks), with growing `x402`/USDC skill declarations.
 - **Volume Reality Check (Mid-Nov 2026):** Recent 30-day `x402` production windows reflect `~$3.2M` across `~6.2M` settlements (within the `4–6M` tx/month post-speculation baseline; lifetime `~196M–200M` txs / `>$42M` settled across 12 chains). High transaction counts remain concentrated in sub-dime micropayments (`$0.0001–$0.10`), while high-value enterprise procurement remains gated on deterministic compliance and human/mandate sign-off.
-- **SPAR Attribution Audit:** All five Nov 14–15 signals are classified as `external_noise` (independent industry/protocol developments; zero false `strategy_caused` attribution). Canonical locks remain strictly unchanged (`46,642` recall records, `$299 / $499 / $999` BidShield, `$0.05 / $0.10 USDC` + `$30 / $99 / $2,400` RecallRadar, `30` SkillProof pre-audited repos, `0` outside paying customers, `1` operator self-test on Base block `51961194`).
+- **SPAR Attribution Audit:** All five Nov 14–15 signals are classified as `external_noise` (independent industry/protocol developments; zero false `strategy_caused` attribution). Canonical locks remain strictly unchanged (`54,544` recall records, `$299 / $499 / $999` BidShield, `$0.05 / $0.10 USDC` + `$30 / $99 / $2,400` RecallRadar, `30` SkillProof pre-audited repos, `0` outside paying customers, `1` operator self-test on Base block `51961194`).
 
 ---
 
@@ -127,7 +127,7 @@ No single standard governs autonomous commerce. Open governance has converged on
 
 1. **Zero Hype & Strict Ledger Honesty (`paper_mode` & Self-Test Truth):**
    - Never claim "agents are already paying at scale."
-   - **RecallGuard (`https://recallguard-api.vercel.app`):** Live `x402` on Base (`$0.05` feed / `$0.10` match) across **`46,642` normalized CPSC, FDA & Health Canada recall records**. **1 operator self-test settled on Base block `51961194` (2026-09-29, tx `0xf3919e8c55a4e7163cb10e88baa1d4b183d861ff379a54d0d001d932a6325999`); `0` outside paying customers.**
+   - **RecallGuard (`https://recallguard-api.vercel.app`):** Live `x402` on Base (`$0.05` feed / `$0.10` match) across **`54,544` normalized CPSC, FDA & Health Canada recall records**. **1 operator self-test settled on Base block `51961194` (2026-09-29, tx `0xf3919e8c55a4e7163cb10e88baa1d4b183d861ff379a54d0d001d932a6325999`); `0` outside paying customers.**
    - **BidShield Locked Price Ladder:** `$299` USD (Pilot) · `$499` USD (Standard 19-Column Compliance Matrix) · `$999` USD (Full Proposal Suite).
    - **SkillProof Status:** Public **30-repo** MCP pre-audit registry (`/skillproof`) and `/api/skillproof/status` are live and free; paid commercial audit sprint remains parked pending operator ruling.
 2. **Primary Machine-Readable Surfaces (All Live `HTTP 200 OK`):**
@@ -164,7 +164,7 @@ $$\text{Compute} \longrightarrow \text{Models} \longrightarrow \text{Agents} \lo
 - **`CausalHarness` (`jev_causal_entropy_router` on `POST /api/mcp`):** Extends Jev decision-routing with Wissner-Gross Causal Entropic Force ($\vec{F} = T \nabla S_\tau$). Every candidate step is scored for both **compute routing** (`DETERMINISTIC_CODE_GATE` vs. `FAST_LOCAL_TIER_8B` vs. `FRONTIER_REASONING_PLUS_FIDUCIARY_GATE`) and **optionality delta** (`optionality_delta_bps` in `[-10000, +10000]`).
 
 ### 6.2 Directional Compounding Horizon ($10\times \rightarrow 100,000\times$)
-> **2026 Grounding & Honesty Latch:** Today Nano Empire AI is an early-stage deterministic verification and `x402` settlement layer (`46,642` normalized North American recall records, `882` federal tenders, `30` pre-audited MCP repos, `1` operator self-test settled on Base block `51961194`, `0` outside paying customers).
+> **2026 Grounding & Honesty Latch:** Today Nano Empire AI is an early-stage deterministic verification and `x402` settlement layer (`54,544` normalized North American recall records, `882` federal tenders, `30` pre-audited MCP repos, `1` operator self-test settled on Base block `51961194`, `0` outside paying customers).
 
 | Horizon | Architectural Role | Core Mechanism | Success Metric |
 |---|---|---|---|

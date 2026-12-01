@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
         id: 'recallguard-match',
         name: 'RecallGuard Match API',
         description:
-          'SUPPORTS: Machine-native recall screening across 46,642 normalized US & Canadian (CPSC, FDA & Health Canada) recall records (x402 on Base). DIFFERS FROM BASELINE: Exact entity resolution against a hash-locked 46,642-record corpus rather than hallucinated RAG web search. EXCLUDES: Statutory legal warranties or physical lab testing.',
+          'SUPPORTS: Machine-native recall screening across 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records (x402 on Base). DIFFERS FROM BASELINE: Exact entity resolution against a hash-locked 54,544-record corpus rather than hallucinated RAG web search. EXCLUDES: Statutory legal warranties or physical lab testing.',
         price: '0.10 USDC',
         price_micro_usd: 100000,
         method: 'POST',
@@ -94,7 +94,7 @@ export async function GET(req: NextRequest) {
         id: 'recallguard-feed',
         name: 'RecallGuard Feed API',
         description:
-          'SUPPORTS: Normalized US & Canadian safety recall records stream across 46,642 CPSC, FDA & Health Canada records (x402 on Base).',
+          'SUPPORTS: Normalized US & Canadian safety recall records stream across 54,544 CPSC, FDA & Health Canada records (x402 on Base).',
         price: '0.05 USDC',
         price_micro_usd: 50000,
         method: 'GET',
@@ -149,7 +149,7 @@ export async function GET(req: NextRequest) {
         id: 'recallradar-report',
         name: 'RecallRadar Signed Compliance Report',
         description:
-          'Comprehensive, cryptographically signed inventory compliance audit across 46,642 normalized US & Canadian (CPSC, FDA & Health Canada) recall records.',
+          'Comprehensive, cryptographically signed inventory compliance audit across 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records.',
         price: '$30.00 USD',
         price_micro_usd: 30000000,
         checkout_url: 'https://buy.stripe.com/6oU4gAfis2aP21Z8c0fAc0k',
@@ -159,7 +159,7 @@ export async function GET(req: NextRequest) {
         id: 'sovereign-license',
         name: 'Sovereign Enterprise Data License',
         description:
-          'Full annual enterprise license for 46,642-record normalized US & Canadian (CPSC, FDA & Health Canada) recall corpus, daily delta sync, and compliance engine.',
+          'Full annual enterprise license for 54,544-record normalized US & Canadian (CPSC, FDA & Health Canada) recall corpus, daily delta sync, and compliance engine.',
         price: '$2,400.00 USD / year',
         price_micro_usd: 2400000000,
         checkout_url: 'https://buy.stripe.com/9B6cN69Y86r59ur77WfAc0o',

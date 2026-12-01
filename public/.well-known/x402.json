@@ -16,7 +16,7 @@
       "price": "0.10",
       "maxAmountRequired": "100000",
       "currency": "USDC",
-      "description": "Real-time product recall screening (1-100 items) against 46,642 US CPSC, FDA & Health Canada records",
+      "description": "Real-time product recall screening (1-100 items) against 54,544 US CPSC, FDA & Health Canada records",
       "extensions": {
         "bazaar": {
           "category": "compliance",

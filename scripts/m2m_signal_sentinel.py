@@ -17,7 +17,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FORBIDDEN_PATTERNS = [
-    ("21,812", "Stale September recall snapshot count (must use 46,642)"),
+    ("21,812", "Stale September recall snapshot count (must use 54,544)"),
     ("$149", "Unapproved BidShield $149 price drift (locked ladder is $299 / $499 / $999)"),
     ("$99/$249", "Stale BidShield $99/$249 price drift (locked ladder is $299 / $499 / $999)"),
 ]
@@ -25,7 +25,7 @@ FORBIDDEN_PATTERNS = [
 REQUIRED_M2M_STATE_TOKENS = [
     "51961194",
     "0xf3919e8c55a4e7163cb10e88baa1d4b183d861ff379a54d0d001d932a6325999",
-    "46,642",
+    "54,544",
     "skillproof-2026-10",
 ]
 
@@ -52,8 +52,8 @@ def main() -> int:
     inv = signals_data.get("canonical_invariants", {})
     if inv.get("outside_paying_customers") != 0:
         errors.append("INVARIANT BREACH: outside_paying_customers must match verified ledger (0)")
-    if inv.get("recallradar_corpus_records") != 46642:
-        errors.append("INVARIANT BREACH: recallradar_corpus_records must be 46642")
+    if inv.get("recallradar_corpus_records") != 54544:
+        errors.append("INVARIANT BREACH: recallradar_corpus_records must be 54544")
     if inv.get("bidshield_locked_tiers_usd") != [299, 499, 999]:
         errors.append("INVARIANT BREACH: bidshield_locked_tiers_usd must be [299, 499, 999]")
 

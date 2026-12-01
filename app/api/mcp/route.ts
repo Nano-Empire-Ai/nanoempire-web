@@ -54,7 +54,7 @@ const MCP_TOOLS = [
   {
     name: 'recallradar_check_product',
     description:
-      'SUPPORTS: Deterministic sub-second consumer product screening (by name, brand, or UPC/GTIN) against 46,642 normalized North American (CPSC, FDA & Health Canada) recall records plus CPSC Unilateral Safety Warnings (including manufacturer-refused recalls like the 393,000 Tristar pressure cookers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 46,642-record corpus. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.',
+      'SUPPORTS: Deterministic sub-second consumer product screening (by name, brand, or UPC/GTIN) against 54,544 normalized North American (CPSC, FDA & Health Canada) recall records plus CPSC Unilateral Safety Warnings (including manufacturer-refused recalls like the 393,000 Tristar pressure cookers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,544-record corpus. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -149,7 +149,7 @@ const MCP_TOOLS = [
   {
     name: 'vcil_compliance_graph_verify',
     description:
-      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 46,642 normalized North American CPSC/FDA/Health Canada recall records, (2) 853 federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
+      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,544 normalized North American CPSC/FDA/Health Canada recall records, (2) 853 federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -256,7 +256,7 @@ export async function POST(req: Request) {
                 text: JSON.stringify(
                   {
                     portal: 'https://www.nanoempireai.com/recall-report',
-                    statute: 'Informational Screening vs. 46,642 Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records',
+                    statute: 'Informational Screening vs. 54,544 Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records',
                     pricing: {
                       x402_feed_usd: 0.05,
                       x402_match_usd: 0.10,
@@ -415,7 +415,7 @@ export async function POST(req: Request) {
           TrustManifestCard: `<TrustManifestCard manifestId="SP-84936F02F289AA43" repo="Nano-Empire-Ai/nanoempire-web" commitTreeSha="84936f02f2897af6927264a04e49125fcc9a698e" skillproofScore={86} delegationPolicy="ALLOW_BOUNDED" canonicalization="RFC-8785-JCS" payloadSha256="20ebdf1d8c5ee4a6e214ab1659090227ed158daee7a0b1f4df6510935d773e6b" />`,
           SettlementReceipt: `<SettlementReceipt protocol="x402-v2" network="base (eip155:8453)" amount="0.10" asset="USDC" txOrSessionId="0xf3919e8c55a4e7163cb10e88baa1d4b183d861ff379a54d0d001d932a6325999" blockNumber={51961194} ledgerMode="operator_self_test" endpoint="POST /api/v1/match" />`,
           ComplianceMatrix: `<ComplianceMatrix solicitationId="cb-647-29656224" title="\u00celes de la Madeleine Airport O&M" buyer="Department of Transport (TC)" gateDecision="HALT_FATAL_DISQUALIFIER" ap2MandateRecommendation="REQUIRE_HUMAN_PRESENT_MANDATE_SIGNATURE" jevExposureUsd={72000} findings={[{ id: "SITE_VISIT", severity: "FATAL", clauseType: "Mandatory site visit", evidence: "Mandatory site visit held Oct 15, 2026 @ 10:00 AT" }]} />`,
-          RecallDeltaTable: `<RecallDeltaTable corpusSize={46642} matches={[{ recallId: "CPSC-UNILATERAL-TRISTAR-393K", agency: "CPSC_UNILATERAL", severity: "critical", productTitle: "Tristar Power Quick Pot Electric Pressure Cookers", hazard: "Lid can open prematurely while pressurized", remedy: "Immediate quarantine & stop-sale" }]} />`,
+          RecallDeltaTable: `<RecallDeltaTable corpusSize={54544} matches={[{ recallId: "CPSC-UNILATERAL-TRISTAR-393K", agency: "CPSC_UNILATERAL", severity: "critical", productTitle: "Tristar Power Quick Pot Electric Pressure Cookers", hazard: "Lid can open prematurely while pressurized", remedy: "Immediate quarantine & stop-sale" }]} />`,
         };
         return NextResponse.json({
           jsonrpc,

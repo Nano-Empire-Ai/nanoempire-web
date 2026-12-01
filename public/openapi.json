@@ -203,11 +203,11 @@
     },
     "/api/v1/health": {
       "get": {
-        "summary": "RecallGuard Health & 46,642-Record Corpus Status (recallguard-api.vercel.app)",
+        "summary": "RecallGuard Health & 54,544-Record Corpus Status (recallguard-api.vercel.app)",
         "operationId": "getRecallguardHealth",
         "responses": {
           "200": {
-            "description": "Corpus count (46,642) and status"
+            "description": "Corpus count (54,544) and status"
           }
         }
       }

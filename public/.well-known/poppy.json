@@ -2,7 +2,7 @@
   "$schema": "https://personalagentprotocol.org/schemas/v1/poppy.json",
   "name": "Nano Empire AI",
   "version": "1.7.0",
-  "description": "Autonomous verified data and deterministic verification endpoints: RecallGuard x402 on Base (46,642 normalized North American recalls), SkillProof RFC 8785 JCS Ed25519 Trust Manifests (28 MCP repos indexed), BidShield federal procurement deontic gates ($299/$499/$999 USD), and x402 Pre-Settlement Guard.",
+  "description": "Autonomous verified data and deterministic verification endpoints: RecallGuard x402 on Base (54,544 normalized North American recalls), SkillProof RFC 8785 JCS Ed25519 Trust Manifests (28 MCP repos indexed), BidShield federal procurement deontic gates ($299/$499/$999 USD), and x402 Pre-Settlement Guard.",
   "provider": {
     "organization": "Nano Empire AI",
     "url": "https://www.nanoempireai.com"

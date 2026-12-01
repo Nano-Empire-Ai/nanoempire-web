@@ -19,7 +19,7 @@ curl -s https://www.nanoempireai.com/.well-known/agent-card.json | jq .
 curl -s https://www.nanoempireai.com/.well-known/poppy.json | jq .
 curl -s https://www.nanoempireai.com/.well-known/mcp.json | jq .
 
-# 2. Check RecallGuard API health (46,642 verified CPSC/FDA/Health Canada records)
+# 2. Check RecallGuard API health (54,544 verified CPSC/FDA/Health Canada records)
 curl -s https://recallguard-api.vercel.app/api/v1/health | jq .
 
 # 3. Trigger a live HTTP 402 Payment Required challenge on Base Mainnet
@@ -61,7 +61,7 @@ npm run dev
 
 | Endpoint | Method | Price (USDC) | Base Units (6 dec) | Status |
 |----------|--------|--------------|--------------------|--------|
-| `https://recallguard-api.vercel.app/api/v1/health` | `GET` | **Free** | `0` | **LIVE** (`46,642` records) |
+| `https://recallguard-api.vercel.app/api/v1/health` | `GET` | **Free** | `0` | **LIVE** (`54,544` records) |
 | `https://recallguard-api.vercel.app/api/v1/feed` | `GET` | **$0.05 USDC** | `50000` | **LIVE** (HTTP 402 active) |
 | `https://recallguard-api.vercel.app/api/v1/match` | `POST` | **$0.10 USDC** | `100000` | **LIVE** (HTTP 402 active) |
 

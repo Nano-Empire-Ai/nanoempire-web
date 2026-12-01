@@ -27,7 +27,7 @@ const STRUCTURED_DATA_JSON_LD = {
       operatingSystem: "Web",
       url: "https://www.nanoempireai.com",
       description:
-        "Deterministic US & Canadian product recall screening across 46,642 CPSC, FDA, and Health Canada records, inspection-ready Zero-PHI facility equipment recall binders, and 19-column federal RFP compliance matrices across 853 live tenders. Accessible to humans via Stripe and autonomous agents via Streamable HTTP MCP, A2A Agent Card, and x402.",
+        "Deterministic US & Canadian product recall screening across 54,544 CPSC, FDA, and Health Canada records, inspection-ready Zero-PHI facility equipment recall binders, and 19-column federal RFP compliance matrices across 853 live tenders. Accessible to humans via Stripe and autonomous agents via Streamable HTTP MCP, A2A Agent Card, and x402.",
       offers: {
         "@type": "OfferCatalog",
         name: "Nano Empire AI Fixed-Price Compliance Services",
@@ -64,7 +64,7 @@ const STRUCTURED_DATA_JSON_LD = {
           name: "Why pay $30 when CPSC.gov and Health Canada are free?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Government portals only support manual single-item lookups. Nano Empire cross-references your entire SKU manifest or facility equipment list simultaneously across 46,642 normalized CPSC, FDA, and Health Canada notices—including unilateral CPSC safety warnings—and outputs a signed, audit-ready PDF + Excel report.",
+            text: "Government portals only support manual single-item lookups. Nano Empire cross-references your entire SKU manifest or facility equipment list simultaneously across 54,544 normalized CPSC, FDA, and Health Canada notices—including unilateral CPSC safety warnings—and outputs a signed, audit-ready PDF + Excel report.",
           },
         },
         {
@@ -101,7 +101,7 @@ const COMPARISON_ROWS = [
     lane: "Product Recall & CPSC eFiling Prep",
     enterprise: "Sedgwick / SuperRecall.ai ($450 – $10,000+/mo, sales call)",
     nano: "$30 flat report (or $99/mo)",
-    edge: "46,642 CPSC + FDA + Health Canada notices, instant checkout",
+    edge: "54,544 CPSC + FDA + Health Canada notices, instant checkout",
   },
   {
     lane: "Federal RFP Compliance Matrix",
@@ -193,7 +193,7 @@ export default function HomePage() {
         {/* Hero Section */}
         <section aria-labelledby="hero-heading" className="text-center max-w-4xl mx-auto mb-12">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium mb-6">
-            <span>46,642 US &amp; Canada Safety Recalls</span>
+            <span>54,544 US &amp; Canada Safety Recalls</span>
             <span aria-hidden="true">•</span>
             <span>853 Live Federal Tenders</span>
             <span aria-hidden="true">•</span>
@@ -311,7 +311,7 @@ export default function HomePage() {
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed mb-5">
                   Upload your SKU catalog, baby-gear intake list, or pallet manifest CSV. Screened
-                  against 46,642 normalized CPSC, FDA, and Health Canada notices—including
+                  against 54,544 normalized CPSC, FDA, and Health Canada notices—including
                   unilateral CPSC safety warnings.
                 </p>
 
@@ -476,7 +476,7 @@ export default function HomePage() {
             <div>
               <div className="text-emerald-400 font-mono font-bold mb-1">02. Deterministic Engine + Human QA</div>
               <p className="text-slate-400 leading-relaxed">
-                Our Python parsers check every item against 46,642 recall notices or extract every
+                Our Python parsers check every item against 54,544 recall notices or extract every
                 mandatory RFP clause with exact page and docket citations.
               </p>
             </div>
@@ -641,7 +641,7 @@ export default function HomePage() {
             {[
               {
                 q: "Why pay $30 when CPSC.gov and Health Canada are free?",
-                a: "Government portals only let you search one item at a time. We cross-reference your entire SKU catalog or facility asset list across 46,642 normalized CPSC, FDA, and Health Canada notices simultaneously—including unilateral safety warnings—and produce a signed PDF + Excel audit trail.",
+                a: "Government portals only let you search one item at a time. We cross-reference your entire SKU catalog or facility asset list across 54,544 normalized CPSC, FDA, and Health Canada notices simultaneously—including unilateral safety warnings—and produce a signed PDF + Excel audit trail.",
               },
               {
                 q: "Does your RFP matrix or recall scanner hallucinate like generic ChatGPT?",

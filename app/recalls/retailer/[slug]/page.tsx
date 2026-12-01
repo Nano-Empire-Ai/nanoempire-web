@@ -79,7 +79,7 @@ export default async function RetailerRecallsPage({ params }: Props) {
           <div>
             <h2 className="text-lg font-bold text-white mb-1">Checking a {config.name} Return Pallet?</h2>
             <p className="text-xs text-neutral-400 leading-relaxed">
-              Upload your liquidation manifest or CSV. We instantly match your SKUs and UPCs against 46,642 federal safety bans.
+              Upload your liquidation manifest or CSV. We instantly match your SKUs and UPCs against 54,544 federal safety bans.
             </p>
           </div>
           <Link

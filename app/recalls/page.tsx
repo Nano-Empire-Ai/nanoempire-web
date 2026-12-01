@@ -4,8 +4,8 @@ import { ArrowLeft, AlertTriangle, Building, Globe, Shield, Calendar, Star, Exte
 import { getRetailers, getCategories, getSeverityCounts, getSourceCounts, loadRecalls } from '@/lib/recall-data';
 
 export const metadata: Metadata = {
-  title: 'Federal Safety Recall Index — 46,642 Active Recalls | RecallRadar',
-  description: 'Browse 46,642 active federal safety recalls by retailer, hazard category, and severity. Instant $30 inventory compliance scans.',
+  title: 'Federal Safety Recall Index — 54,544 Active Recalls | RecallRadar',
+  description: 'Browse 54,544 active federal safety recalls by retailer, hazard category, and severity. Instant $30 inventory compliance scans.',
   alternates: { canonical: '/recalls' },
 };
 
@@ -40,7 +40,7 @@ export default function RecallsIndexPage() {
             <AlertTriangle size={14} /> FEDERAL SAFETY RECALL INDEX · 2026
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 font-mono">
-            46,642 Active Safety Recalls
+            54,544 Active Safety Recalls
           </h1>
           <p className="text-xl text-[#8C92A4] max-w-3xl mx-auto mb-8">
             Official CPSC, FDA, Health Canada, and Transport Canada enforcement actions. 
@@ -212,7 +212,7 @@ export default function RecallsIndexPage() {
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-[#00B5E2] mb-3">Data Integrity</h3>
               <ul className="space-y-2 text-[#8C92A4]">
-                <li>46,642 records from official federal APIs</li>
+                <li>54,544 records from official federal APIs</li>
                 <li>Daily automated sync at 08:00 ET</li>
                 <li>SHA-256 verified source integrity</li>
                 <li>Machine-readable JSON + CSV exports</li>

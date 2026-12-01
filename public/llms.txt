@@ -32,7 +32,7 @@ Contact: rob@nanoempireai.com
 
 - RecallGuard Health (free): GET https://recallguard-api.vercel.app/api/v1/health
 - RecallGuard Feed, $0.05 USDC per call (x402 on Base): GET https://recallguard-api.vercel.app/api/v1/feed?limit=50
-  Returns 46,642 normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Unpaid calls return HTTP 402.
+  Returns 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Unpaid calls return HTTP 402.
 - RecallGuard Match, $0.10 USDC per call (x402 on Base): POST https://recallguard-api.vercel.app/api/v1/match
   Input: {"items":[{"name":"string","brand":"string","upc":"string"}]}
   Output: {"matches":[{"recall_id":"string","severity":"string","hazard":"string","remedy":"string"}]}
@@ -40,7 +40,7 @@ Contact: rob@nanoempireai.com
 - Streamable HTTP MCP Server (8 live tools): POST https://www.nanoempireai.com/api/mcp
   Tools: `recallradar_check_product`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`
 - Verified Compliance Intelligence Layer (VCIL Compliance Graph & Delta API): GET / POST https://www.nanoempireai.com/api/vcil
-  Unifies 46,642 recalls, 853 live federal tenders, and 44 pre-audited MCP repos into cryptographically signed Entity -> Obligation -> Risk -> Evidence compliance edges.
+  Unifies 54,544 recalls, 853 live federal tenders, and 44 pre-audited MCP repos into cryptographically signed Entity -> Obligation -> Risk -> Evidence compliance edges.
 - SkillProof Pre-Audit Status & Ed25519 Verification Gate (free JSON): GET https://www.nanoempireai.com/api/skillproof/status?repo=owner/repo
   Returns `skillproof_score`, commit `tree_sha`, line-cited findings, `delegation_recommendation` (`ALLOW_BOUNDED` / `CONDITIONAL_SANDBOX_ONLY` / `HALT_HIGH_RISK`), and Ed25519 public key (`kid: skillproof-2026-10`).
 - SkillProof Live Repository Scanner: POST https://www.nanoempireai.com/api/skillproof/preaudit

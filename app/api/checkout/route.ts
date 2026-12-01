@@ -52,7 +52,7 @@ const ONE_TIME_PACKAGES: Record<string, { id: string; name: string; priceUsd: nu
     id: 'healthshield-499',
     name: 'HealthShield Equipment Recall & Safety Clearance Binder',
     priceUsd: 499,
-    description: 'MOHLTC Inspection-Ready Equipment Recall Binder — 46,642 Health Canada/FDA/CPSC recalls cross-referenced. Signed PDF + Excel + Action Plan. Zero PHI. 24h delivery.',
+    description: 'MOHLTC Inspection-Ready Equipment Recall Binder — 54,544 Health Canada/FDA/CPSC recalls cross-referenced. Signed PDF + Excel + Action Plan. Zero PHI. 24h delivery.',
   },
   'healthshield-rfp-499': {
     id: 'healthshield-rfp-499',

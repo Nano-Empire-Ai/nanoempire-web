@@ -1,18 +1,22 @@
 /**
- * Licensed Data API — RecallRadar Core
- * Serves 46,642 recall records with filtering, pagination, and format options
+ * Licensed Data API — RecallRadar Core ($2,400/yr)
+ * Serves authenticated recall corpus metadata & latest normalized recall records (54,544-record corpus)
+ * with strict Bearer API key validation, revocation enforcement, rate limiting, and JSON/CSV formats.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { readFile } from 'fs/promises';
+import path from 'path';
 import { licenseManager } from '@/lib/licensing/manager';
 import { usageTracker } from '@/lib/licensing/usage';
 import { createLicenseMiddleware, checkProductAccess, getAllowedFormats, getProductForPath } from '@/lib/licensing/gateway';
 
+export const dynamic = 'force-dynamic';
+
 const middleware = createLicenseMiddleware();
 
 export async function GET(request: NextRequest) {
-  // Authenticate and authorize
-  const authResult = await middleware(request);
+  const authResult = await middleware(request, {});
   if (authResult instanceof NextResponse) {
     return authResult;
   }
@@ -21,7 +25,6 @@ export async function GET(request: NextRequest) {
   const license = licensedRequest.license;
   const tier = licensedRequest.tier;
 
-  // Check product access
   const product = getProductForPath(request.nextUrl.pathname) || 'recallradar-core';
   if (!checkProductAccess(tier, product)) {
     return NextResponse.json(
@@ -34,20 +37,16 @@ export async function GET(request: NextRequest) {
   const startTime = Date.now();
 
   try {
-    // Parse query parameters
     const { searchParams } = new URL(request.url);
     const format = searchParams.get('format') || 'json';
-    const limit = Math.min(parseInt(searchParams.get('limit') || '100', 10), 1000);
-    const offset = parseInt(searchParams.get('offset') || '0', 10);
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '50', 10) || 50, 1), 500);
+    const offset = Math.max(parseInt(searchParams.get('offset') || '0', 10) || 0, 0);
     const brand = searchParams.get('brand');
     const hazard = searchParams.get('hazard');
     const severity = searchParams.get('severity');
     const source = searchParams.get('source');
-    const dateFrom = searchParams.get('date_from');
-    const dateTo = searchParams.get('date_to');
     const search = searchParams.get('q');
 
-    // Validate format
     if (!allowedFormats.includes(format as any)) {
       return NextResponse.json(
         { error: `Format '${format}' not allowed for your license. Allowed: ${allowedFormats.join(', ')}` },
@@ -55,20 +54,16 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Load recall data (in production, this would query a database)
-    const recalls = await loadRecallData({
+    const { records, corpusMeta } = await loadRecallData({
       brand,
       hazard,
       severity,
       source,
-      dateFrom,
-      dateTo,
       search,
       limit,
       offset,
     });
 
-    // Record usage
     await licenseManager.recordEndpointUsage(
       request.headers.get('authorization')?.substring(7) || '',
       request.nextUrl.pathname
@@ -87,126 +82,134 @@ export async function GET(request: NextRequest) {
       ip: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || undefined,
     });
 
-    // Return response in requested format
     if (format === 'csv') {
-      return generateCSVResponse(recalls);
+      return generateCSVResponse(records);
     }
 
-    return NextResponse.json({
-      data: recalls,
-      meta: {
-        total: recalls.length,
-        limit,
-        offset,
-        format,
-        license: {
-          tier: license.tierId,
-          licenseId: license.id,
+    return NextResponse.json(
+      {
+        data: records,
+        meta: {
+          returned: records.length,
+          corpus_total_records: corpusMeta.dataset_count,
+          corpus_built_at: corpusMeta.dataset_built_at,
+          limit,
+          offset,
+          format,
+          license: {
+            tier: license.tierId,
+            licenseId: license.id,
+            livemode: license.livemode,
+          },
         },
       },
-    }, {
-      headers: {
-        'X-RateLimit-Limit': tier.rateLimit.requests.toString(),
-        'X-RateLimit-Remaining': Math.max(0, tier.rateLimit.requests - license.usage.requestsToday).toString(),
-        'X-License-Tier': license.tierId,
-        'X-License-ID': license.id,
-      },
-    });
-
+      {
+        headers: {
+          'X-RateLimit-Limit': tier.rateLimit.requests.toString(),
+          'X-RateLimit-Remaining': Math.max(0, tier.rateLimit.requests - license.usage.requestsToday).toString(),
+          'X-License-Tier': license.tierId,
+          'X-License-ID': license.id,
+        },
+      }
+    );
   } catch (error: any) {
     console.error('Recall data API error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 
-async function loadRecallData(filters: any): Promise<any[]> {
-  // In production, this would query a database (PostgreSQL, ClickHouse, etc.)
-  // For now, load from the CSV file or return mock data
-  
-  // Mock data structure matching the 46,642 records
-  const mockRecalls = [
-    {
-      id: 'ca-hc-82739',
-      source: 'health-canada-consumer-product-safety',
-      title: 'S1 Dry Flush Sealing Toilet and S1 Adapter Kit recalled due to fire hazard',
-      brand: 'S1 Dry Flush',
-      firm: 'Compo Closet USA Inc.',
-      hazard: 'Fire hazard',
-      severity: 'serious',
-      recallDate: '2026-10-09',
-      status: 'active',
-      url: 'https://recalls-rappels.canada.ca/en/alert-recall/s1-dry-flush-sealing-toilet-and-s1-adapter-kit-recalled-due-fire-hazard',
-      country: 'CA',
-      category: 'Electronics',
-      upcs: [],
-    },
-    {
-      id: 'ca-hc-82767',
-      source: 'health-canada-cfia',
-      title: "Kevin's Natural Foods brand Turkey Gravy recalled due to undeclared mustard",
-      brand: "Kevin's Natural Foods",
-      firm: 'CFIA',
-      hazard: 'Mustard',
-      severity: 'critical',
-      recallDate: '2026-10-09',
-      status: 'active',
-      url: 'https://recalls-rappels.canada.ca/en/alert-recall/kevin-s-natural-foods-brand-turkey-gravy-recalled-due-undeclared-mustard-0',
-      country: 'CA',
-      category: 'Food',
-      upcs: [],
-    },
-    // ... would include all 46,644 records in production
-  ];
+async function loadRecallData(filters: {
+  brand?: string | null;
+  hazard?: string | null;
+  severity?: string | null;
+  source?: string | null;
+  search?: string | null;
+  limit: number;
+  offset: number;
+}): Promise<{ records: any[]; corpusMeta: { dataset_count: number; dataset_built_at: string } }> {
+  let corpusMeta = { dataset_count: 54544, dataset_built_at: '2026-12-01T19:43:38Z' };
+  let rows: any[] = [];
 
-  // Apply filters
-  let filtered = mockRecalls;
+  try {
+    const filePath = path.join(process.cwd(), 'public', 'recalls', 'latest-cpsc.json');
+    const raw = JSON.parse(await readFile(filePath, 'utf8'));
+    if (Array.isArray(raw.recalls)) rows = raw.recalls;
+    else if (Array.isArray(raw.items)) rows = raw.items;
+    else if (Array.isArray(raw)) rows = raw;
+    if (raw.corpus_total_records) corpusMeta.dataset_count = Number(raw.corpus_total_records);
+  } catch {
+    rows = [];
+  }
 
+  // Enrich live corpus health count from recallguard-api when available
+  try {
+    const hRes = await fetch('https://recallguard-api.vercel.app/api/v1/health', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (hRes.ok) {
+      const h = await hRes.json();
+      if (typeof h.dataset_count === 'number') {
+        corpusMeta = {
+          dataset_count: h.dataset_count,
+          dataset_built_at: h.dataset_built_at || corpusMeta.dataset_built_at,
+        };
+      }
+    }
+  } catch {
+    // fallback to local corpusMeta
+  }
+
+  let filtered = rows;
   if (filters.brand) {
-    filtered = filtered.filter(r => r.brand.toLowerCase().includes(filters.brand.toLowerCase()));
+    const q = filters.brand.toLowerCase();
+    filtered = filtered.filter((r) => String(r.brand || r.firm || r.title || '').toLowerCase().includes(q));
   }
   if (filters.hazard) {
-    filtered = filtered.filter(r => r.hazard.toLowerCase().includes(filters.hazard.toLowerCase()));
+    const q = filters.hazard.toLowerCase();
+    filtered = filtered.filter((r) => String(r.hazard || '').toLowerCase().includes(q));
   }
   if (filters.severity) {
-    filtered = filtered.filter(r => r.severity === filters.severity);
+    filtered = filtered.filter((r) => String(r.severity || '').toLowerCase() === filters.severity!.toLowerCase());
   }
   if (filters.source) {
-    filtered = filtered.filter(r => r.source === filters.source);
+    filtered = filtered.filter((r) => String(r.source || '').toLowerCase() === filters.source!.toLowerCase());
   }
   if (filters.search) {
     const q = filters.search.toLowerCase();
-    filtered = filtered.filter(r => 
-      r.title.toLowerCase().includes(q) ||
-      r.brand.toLowerCase().includes(q) ||
-      r.hazard.toLowerCase().includes(q)
+    filtered = filtered.filter(
+      (r) =>
+        String(r.title || '').toLowerCase().includes(q) ||
+        String(r.brand || '').toLowerCase().includes(q) ||
+        String(r.hazard || '').toLowerCase().includes(q)
     );
   }
 
-  // Pagination
-  const start = filters.offset || 0;
-  const end = start + (filters.limit || 100);
-  return filtered.slice(start, end);
+  return {
+    records: filtered.slice(filters.offset, filters.offset + filters.limit),
+    corpusMeta,
+  };
 }
 
 function generateCSVResponse(data: any[]): NextResponse {
   if (data.length === 0) {
-    return new NextResponse('', { status: 200 });
+    return new NextResponse('', { status: 200, headers: { 'Content-Type': 'text/csv; charset=utf-8' } });
   }
 
   const headers = Object.keys(data[0]);
   const csvRows = [
     headers.join(','),
-    ...data.map(row => 
-      headers.map(h => {
-        const val = row[h];
-        if (val === null || val === undefined) return '';
-        if (typeof val === 'object') return JSON.stringify(val).replace(/"/g, '""');
-        return String(val).replace(/"/g, '""');
-      }).map(v => `"${v}"`).join(',')
-    )
+    ...data.map((row) =>
+      headers
+        .map((h) => {
+          const val = row[h];
+          if (val === null || val === undefined) return '';
+          if (typeof val === 'object') return JSON.stringify(val).replace(/"/g, '""');
+          return String(val).replace(/"/g, '""');
+        })
+        .map((v) => `"${v}"`)
+        .join(',')
+    ),
   ];
 
   return new NextResponse(csvRows.join('\n'), {

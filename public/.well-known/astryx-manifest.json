@@ -83,7 +83,7 @@
     {
       "name": "RecallDeltaTable",
       "import_path": "@/components/astryx/ProofNativePack",
-      "description": "Displays a normalized RecallRadar match schedule across 46,642 CPSC, FDA, and Health Canada safety enforcement records.",
+      "description": "Displays a normalized RecallRadar match schedule across 54,544 CPSC, FDA, and Health Canada safety enforcement records.",
       "required_props": [
         "matches"
       ]

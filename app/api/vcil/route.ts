@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
  * VERIFIED COMPLIANCE INTELLIGENCE LAYER (VCIL v1.0)
  * Unifies Nano Empire AI's 3 isolated data moats into a single cryptographically signed
  * Entity -> Obligation -> Risk -> Evidence Compliance Graph & Live Delta Engine:
- *   1. RecallRadar (46,642 normalized North American CPSC/FDA/Health Canada recall records)
+ *   1. RecallRadar (54,544 normalized North American CPSC/FDA/Health Canada recall records)
  *   2. BidShield (882 federal solicitations + sentence-bounded deontic obligation/trap extraction)
  *   3. SkillProof (30 pre-audited MCP/agent repositories pinned to commit tree_sha)
  * Every response is canonicalized via RFC 8785 (JCS) and signed with Ed25519.
@@ -133,7 +133,7 @@ export async function GET(req: NextRequest) {
 
     const deltaCore = {
       corpus_counts: {
-        normalized_recalls_total: 46642,
+        normalized_recalls_total: 54544,
         federal_tenders_indexed: tenders.length,
         mcp_repos_audited: audits.length,
       },
@@ -168,7 +168,7 @@ export async function GET(req: NextRequest) {
     schema: 'https://www.nanoempireai.com/schemas/vcil-v1.json',
     name: 'Nano Empire AI — Verified Compliance Intelligence Layer (VCIL v1.0)',
     description:
-      'Unified Compliance Graph & Live Delta API linking 46,642 normalized North American recall records, 882 federal solicitations, and 30 pre-audited MCP/agent repositories into cryptographically signed Entity -> Obligation -> Risk -> Evidence edges.',
+      'Unified Compliance Graph & Live Delta API linking 54,544 normalized North American recall records, 882 federal solicitations, and 30 pre-audited MCP/agent repositories into cryptographically signed Entity -> Obligation -> Risk -> Evidence edges.',
     modes: {
       delta_feed: 'GET /api/vcil?mode=delta&since=2026-10-01',
       counterparty_graph_verify:
@@ -205,7 +205,7 @@ export async function POST(req: NextRequest) {
     const solicitationText = String(body.solicitation_text || '').trim();
     const naicsCode = String(body.naics_code || '').trim();
 
-    // 1. Node A: Product / Supplier Recall Graph Resolution (46,642 corpus + latest CPSC delta)
+    // 1. Node A: Product / Supplier Recall Graph Resolution (54,544 corpus + latest CPSC delta)
     const recallMatchResult =
       entityName || productQuery || upc
         ? matchItem({ brand: entityName, name: productQuery || entityName, upc }) || {
@@ -305,7 +305,7 @@ export async function POST(req: NextRequest) {
           },
           obligation_edges: obligations,
           recall_evidence_edges: {
-            corpus_size: 46642,
+            corpus_size: 54544,
             historical_matches: (recallMatchResult.matches || []).slice(0, 5),
             recent_2026_cpsc_deltas: recentDeltaHits.slice(0, 5),
           },

@@ -3,7 +3,7 @@
  * Proactive Catalog Hunter — RecallRadar Autonomous Target Scanner
  * 
  * Ingests product manifests (CSV, JSON) or crawls Shopify stores via /products.json,
- * executes fuzzy/token/UPC matching against the 46,642 recall database,
+ * executes fuzzy/token/UPC matching against the 54,544 recall database,
  * and outputs actionable B2B Dispute Letters & Regulatory Pre-Audit Cards.
  * 
  * Strict Compliance Locks:
@@ -76,7 +76,7 @@ function parseCSVInventory(filePath) {
 }
 
 function runAudit(items, targetName = "Inventory Scan") {
-  console.log(`[*] Matching ${items.length} items against 46,642 recall database...`);
+  console.log(`[*] Matching ${items.length} items against 54,544 recall database...`);
   
   const violations = [];
   const clean = [];

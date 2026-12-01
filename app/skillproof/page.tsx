@@ -20,9 +20,9 @@ const TIERS = [
     status: 'LIVE',
     popular: true,
     stripeUrl: 'https://buy.stripe.com/6oU4gAfis2aP21Z8c0fAc0k',
-    description: 'Instant inventory cross-reference against 46,642 normalized US & Canadian (CPSC, FDA & Health Canada) safety enforcement actions with signed compliance report.',
+    description: 'Instant inventory cross-reference against 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) safety enforcement actions with signed compliance report.',
     features: [
-      'Cross-reference against 46,642 active federal recall records',
+      'Cross-reference against 54,544 active federal recall records',
       'Class I & serious hazard identification',
       'Automated SKU / UPC / title fuzzy matching',
       'Certified PDF & CSV export for marketplace compliance',

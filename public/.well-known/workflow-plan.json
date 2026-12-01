@@ -23,14 +23,14 @@
     "forbidden_drift_invariants": [
       "$149 BidShield price drift",
       "$99 / $249 legacy BidShield ladder",
-      "21,812 stale September recall split (canonical live total is 46,642)",
+      "21,812 stale September recall split (canonical live total is 54,544)",
       "Certificate of Compliance statutory warranty claim",
       "-8/-4/-2 unsourced SkillProof point deductions"
     ],
     "commercial_wedges": [
       {
         "wedge_id": "recall_radar",
-        "corpus_records": 46642,
+        "corpus_records": 54544,
         "corpus_scope": "Normalized North American CPSC, FDA & Health Canada product safety recalls + unilateral CPSC warnings",
         "benchmark_receipt": "996.8ms for 50-SKU batch screen",
         "tiers": [

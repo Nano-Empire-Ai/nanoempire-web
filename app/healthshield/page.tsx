@@ -23,9 +23,9 @@ const OFFERS = [
     price: 499,
     priceLabel: 'Flat per facility',
     icon: Stethoscope,
-    description: 'Send us your equipment list (beds, lifts, fridges, kitchen gear — zero PHI). We cross-reference 46,642 Health Canada/FDA/CPSC recalls and deliver a signed, inspection-ready PDF + Excel binder with fatal gates highlighted and action plan.',
+    description: 'Send us your equipment list (beds, lifts, fridges, kitchen gear — zero PHI). We cross-reference 54,544 Health Canada/FDA/CPSC recalls and deliver a signed, inspection-ready PDF + Excel binder with fatal gates highlighted and action plan.',
     features: [
-      '46,642 recall records (Health Canada, FDA, CPSC)',
+      '54,544 recall records (Health Canada, FDA, CPSC)',
       'Class I/II/III hazard classification',
       'JEV (Judgment Exposure Value) per finding',
       'Signed PDF + Excel + Action Plan template',
@@ -284,7 +284,7 @@ export default function HealthShieldPage() {
         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {[
             { step: '01', icon: Upload, title: 'Send Asset List / Tender ID', desc: 'Email us your equipment spreadsheet (model numbers only) or forward the tender solicitation ID. Zero PHI required.' },
-            { step: '02', icon: Zap, title: 'We Run Automated Analysis', desc: '46,642 recall records cross-referenced OR full deontic parse of tender. Fatal gates flagged, JEV calculated, matrix built.' },
+            { step: '02', icon: Zap, title: 'We Run Automated Analysis', desc: '54,544 recall records cross-referenced OR full deontic parse of tender. Fatal gates flagged, JEV calculated, matrix built.' },
             { step: '03', icon: Download, title: 'Receive Signed Deliverables', desc: 'PDF binder + Excel matrix + action plan — all Ed25519 signed. Pay $499 via corporate card. Ready for inspection/bid.' },
           ].map((step, i) => (
             <div key={i} className="text-center p-6">

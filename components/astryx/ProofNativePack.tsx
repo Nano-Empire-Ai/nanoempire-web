@@ -8,7 +8,7 @@ import { Shield, CheckCircle2, AlertTriangle, AlertOctagon, ExternalLink, Termin
  *   1. <TrustManifestCard />  — SkillProof RFC 8785 (JCS) + Ed25519 Trust Manifest
  *   2. <SettlementReceipt />  — x402 Base USDC / Stripe / AP4M Settlement Receipt
  *   3. <ComplianceMatrix />   — BidShield Deontic Solicitation Gate & JEV Exposure
- *   4. <RecallDeltaTable />   — RecallRadar 46,642-Record Match & Quarantine Schedule
+ *   4. <RecallDeltaTable />   — RecallRadar 54,544-Record Match & Quarantine Schedule
  *
  * Trust-Adaptive Theme Tokens:
  *   - 'sovereign'  (score >= 80 | ALLOW_BOUNDED | PASS_PRELIMINARY): High-contrast Emerald/Cyan
@@ -321,7 +321,7 @@ export interface RecallDeltaTableProps {
   matches: RecallMatchRow[];
 }
 
-export function RecallDeltaTable({ corpusSize = 46642, matches }: RecallDeltaTableProps) {
+export function RecallDeltaTable({ corpusSize = 54544, matches }: RecallDeltaTableProps) {
   return (
     <section
       aria-label="RecallRadar Normalized Match Schedule"
