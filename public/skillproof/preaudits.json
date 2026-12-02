@@ -1,9 +1,9 @@
 {
   "schema": "https://www.nanoempireai.com/skillproof/preaudits.v1.json",
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "quality_gate_policy": "Requires >=1 sampled code entrypoint (sampled_source_files) AND line-cited static/governance findings; stub/list-only repos quarantined.",
-  "total_repos_audited": 61,
+  "total_repos_audited": 63,
   "certification_endpoint": "https://www.nanoempireai.com/skillproof",
   "changelog_url": "https://www.nanoempireai.com/changelog.json",
   "status_url": "https://www.nanoempireai.com/status.json",
@@ -625,6 +625,53 @@
       "preaudit_id": "SP-517AAFCC3B83132B",
       "audited_at": "2026-11-10",
       "surface_summary": "Scanned 4 entrypoints (cli/cli.py, mcpb/build.py); 3 line-cited sinks incl. SHELL_EXEC_SURFACE at harness/__main__.py:L184."
+    },
+    {
+      "repo": "brightdata/brightdata-mcp",
+      "stars": 2770,
+      "branch": "main",
+      "tree_sha": "122c682afc0e",
+      "license": "MIT",
+      "total_files_in_repo": 93,
+      "sampled_source_files": [
+        "server.js",
+        "tool_groups.js",
+        "browser_tools.js",
+        "scraper_tools.js"
+      ],
+      "skillproof_score": 69,
+      "governance_gaps": [
+        "Missing `SECURITY.md` vulnerability disclosure policy"
+      ],
+      "code_surface_findings": [
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "server.js",
+          "line": 30,
+          "snippet": "const api_token = process.env.API_TOKEN;"
+        },
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "browser_tools.js",
+          "line": 33,
+          "snippet": "headers: {authorization: `Bearer ${process.env.API_TOKEN}`},"
+        },
+        {
+          "id": "DYNAMIC_EVAL",
+          "severity": "CRITICAL",
+          "title": "Dynamic Code Evaluation (eval / Function)",
+          "file": "browser_tools.js",
+          "line": 318,
+          "snippet": "return await page.$eval('body', body=>body.innerHTML);"
+        }
+      ],
+      "preaudit_id": "SP-58C75A20844EBA27",
+      "audited_at": "2026-12-02",
+      "surface_summary": "Scanned 4 entrypoints (server.js, tool_groups.js); 3 line-cited sinks incl. ENV_SECRET_EXPOSURE at server.js:L30."
     },
     {
       "repo": "777genius/agent-teams-ai",
@@ -1432,6 +1479,26 @@
       "preaudit_id": "SP-CA5A369693734C2B",
       "audited_at": "2026-11-27",
       "surface_summary": "Scanned 4 entrypoints (control/index.ts, src/control/src/main.ts); 0 static shell/eval sinks; 1 governance gaps flagged."
+    },
+    {
+      "repo": "paiml/paiml-mcp-agent-toolkit",
+      "stars": 171,
+      "branch": "master",
+      "tree_sha": "13c2968f9d11",
+      "license": "MIT",
+      "total_files_in_repo": 6483,
+      "sampled_source_files": [
+        "src/cli/mod.rs",
+        "src/mcp/mod.rs",
+        "src/cli/args.rs",
+        "src/cli_exit.rs"
+      ],
+      "skillproof_score": 98,
+      "governance_gaps": [],
+      "code_surface_findings": [],
+      "preaudit_id": "SP-33884C3CA0BED2FD",
+      "audited_at": "2026-12-02",
+      "surface_summary": "Scanned 4 entrypoints (src/cli/mod.rs, src/mcp/mod.rs); 0 static execution sinks and full governance hygiene verified."
     },
     {
       "repo": "cyanheads/mcp-ts-core",
