@@ -4,7 +4,6 @@ import { FreeRecallSearchWidget } from "@/components/cro/FreeRecallSearchWidget"
 import {
   Shield,
   FileText,
-  Stethoscope,
   CheckCircle2,
   Clock,
   CreditCard,
@@ -27,7 +26,7 @@ const STRUCTURED_DATA_JSON_LD = {
       operatingSystem: "Web",
       url: "https://www.nanoempireai.com",
       description:
-        "Deterministic US & Canadian product recall screening across 54,544 CPSC, FDA, and Health Canada records, inspection-ready Zero-PHI facility equipment recall binders, and 19-column federal RFP compliance matrices across 853 live tenders. Accessible to humans via Stripe and autonomous agents via Streamable HTTP MCP, A2A Agent Card, and x402.",
+        "Deterministic US & Canadian product recall screening across 54,544 CPSC, FDA, and Health Canada records, and 19-column federal RFP compliance matrices across 853 live tenders. Accessible to humans via Stripe and autonomous agents via Streamable HTTP MCP, A2A Agent Card, and x402.",
       offers: {
         "@type": "OfferCatalog",
         name: "Nano Empire AI Fixed-Price Compliance Services",
@@ -46,13 +45,6 @@ const STRUCTURED_DATA_JSON_LD = {
             priceCurrency: "USD",
             url: "https://www.nanoempireai.com/api/checkout?tier=bidshield-299",
           },
-          {
-            "@type": "Offer",
-            name: "RecallRadar Core Enterprise Data License (54,544 Records)",
-            price: "2400.00",
-            priceCurrency: "USD",
-            url: "https://www.nanoempireai.com/licensing",
-          },
         ],
       },
     },
@@ -64,7 +56,7 @@ const STRUCTURED_DATA_JSON_LD = {
           name: "Why pay $30 when CPSC.gov and Health Canada are free?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Government portals only support manual single-item lookups. Nano Empire cross-references your entire SKU manifest or facility equipment list simultaneously across 54,544 normalized CPSC, FDA, and Health Canada notices—including unilateral CPSC safety warnings—and outputs a signed, audit-ready PDF + Excel report.",
+            text: "Government portals only support manual single-item lookups. Nano Empire cross-references your entire SKU manifest simultaneously across 54,544 normalized CPSC, FDA, and Health Canada notices—including unilateral CPSC safety warnings—and outputs a signed, audit-ready PDF + Excel report.",
           },
         },
         {
@@ -73,14 +65,6 @@ const STRUCTURED_DATA_JSON_LD = {
           acceptedAnswer: {
             "@type": "Answer",
             text: "No. Our core recall matching and RFP requirement extraction run deterministic Python parsers with exact source citations, so the same input produces repeatable, verifiable evidence every time.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How does the $2,400/yr RecallRadar Data License work?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Self-serve annual API access to all 54,544 normalized US CPSC, FDA, and Health Canada recall records with instant key provisioning and JSON/CSV export.",
           },
         },
         {
@@ -100,7 +84,7 @@ const COMPARISON_ROWS = [
   {
     lane: "Product Recall & CPSC eFiling Prep",
     enterprise: "Sedgwick / SuperRecall.ai ($450 – $10,000+/mo, sales call)",
-    nano: "$30 flat report (or Merchant Shield $99 CAD/mo)",
+    nano: "$30 flat report",
     edge: "54,544 CPSC + FDA + Health Canada notices, instant checkout",
   },
   {
@@ -108,12 +92,6 @@ const COMPARISON_ROWS = [
     enterprise: "GovDash / VisibleThread ($15,000 – $50,000+/yr)",
     nano: "$299 flat per tender (<24h)",
     edge: "Deterministic 19-col Excel/CSV + 3+ mandatory catches or $0",
-  },
-  {
-    lane: "Enterprise Recall Data API",
-    enterprise: "Legacy Compliance Feeds ($10,000+/yr + sales cycle)",
-    nano: "$2,400/yr self-serve API key",
-    edge: "All 54,544 CPSC, FDA & Health Canada records, JSON/CSV, instant key",
   },
 ];
 
@@ -156,9 +134,6 @@ export default function HomePage() {
             <Link href="/bidshield" className="hover:text-white transition">
               Gov RFPs ($299)
             </Link>
-            <Link href="/licensing" className="hover:text-white transition">
-              Data API ($2,400/yr)
-            </Link>
             <Link href="#partners" className="hover:text-white transition">
               Partners
             </Link>
@@ -197,7 +172,7 @@ export default function HomePage() {
             <span aria-hidden="true">•</span>
             <span>853 Live Federal Tenders</span>
             <span aria-hidden="true">•</span>
-            <span>65 Audited AI/MCP Repos</span>
+            <span>25+ Audited AI/MCP Repos</span>
             <span aria-hidden="true">•</span>
             <span>No Sales Calls</span>
           </div>
@@ -211,7 +186,7 @@ export default function HomePage() {
 
           <p className="text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto mb-7">
             Enterprise compliance vendors charge $10,000–$50,000/yr and hide behind sales demos.
-            Send your SKU list, facility asset sheet, or federal solicitation PDF—get an
+            Send your SKU list or federal solicitation PDF—get an
             audit-ready PDF and Excel report in <strong>under 24 hours</strong> for one flat card
             payment, or connect your AI agent directly over MCP.
           </p>
@@ -230,12 +205,6 @@ export default function HomePage() {
               GovCon Bidders ($299)
             </a>
             <a
-              href="#licensing-offer"
-              className="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-400 text-slate-200 transition"
-            >
-              Enterprise Data API ($2,400/yr)
-            </a>
-            <a
               href="#agent-access"
               className="text-xs font-mono px-3 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 hover:border-cyan-300 text-cyan-300 transition"
             >
@@ -248,7 +217,7 @@ export default function HomePage() {
               href="#offers"
               className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-xl transition text-sm"
             >
-              <span>See Fixed Pricing ($30–$2,400/yr)</span>
+              <span>See Fixed Pricing ($30–$299)</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
@@ -287,15 +256,14 @@ export default function HomePage() {
         <section id="offers" aria-labelledby="offers-heading" className="mb-20">
           <div className="text-center mb-10">
             <h2 id="offers-heading" className="text-2xl sm:text-3xl font-bold text-white mb-2">
-              Three Fixed-Price Offers. Transparent Checkout. Zero Subscriptions Required.
+              Two Fixed-Price Offers. Transparent Checkout. Zero Subscriptions Required.
             </h2>
             <p className="text-sm text-slate-400">
-              Built for importers (pre-Jan 8, 2027 CPSC FTZ eFiling), government bidders, clinics,
-              and care facilities.
+              Built for importers (pre-Jan 8, 2027 CPSC FTZ eFiling) and government bidders.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Offer 1: $30 Recall Report */}
             <article id="recall-offer" className="rounded-2xl border border-slate-800 bg-slate-900/60 p-7 flex flex-col justify-between">
               <div>
@@ -402,60 +370,6 @@ export default function HomePage() {
               </div>
             </article>
 
-            {/* Offer 3: $2,400/yr RecallRadar Core Data License */}
-            <article id="licensing-offer" className="rounded-2xl border border-emerald-500/40 bg-slate-900/70 p-7 flex flex-col justify-between relative">
-              <div className="absolute -top-3 right-6 bg-emerald-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full">
-                Self-Serve API • Instant Key
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                    <Shield className="w-3.5 h-3.5" aria-hidden="true" /> Enterprise &amp; Platforms
-                  </span>
-                  <span className="text-2xl font-extrabold text-white">$2,400/yr</span>
-                </div>
-
-                <h3 className="text-xl font-bold text-white mb-2">
-                  RecallRadar Core Data License
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed mb-5">
-                  Programmatic annual API access to all 54,544 normalized US CPSC, FDA, and Health
-                  Canada recall notices. Ideal for marketplaces, insurers, and compliance pipelines.
-                </p>
-
-                <ul className="space-y-2.5 text-sm text-slate-300 mb-6">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>All 54,544 US &amp; Canadian recall records (JSON + CSV)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>Instant API key provisioning &amp; self-serve key rotation</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>10,000 requests/day • No sales calls required</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-2.5">
-                <a
-                  href="/api/checkout?tier_id=recallradar-core"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition text-sm"
-                >
-                  <span>License Data API ($2,400/yr)</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <Link
-                  href="/licensing"
-                  className="block text-center text-xs text-emerald-300/80 hover:text-emerald-200 transition"
-                >
-                  View API specs &amp; license terms →
-                </Link>
-              </div>
-            </article>
           </div>
         </section>
 
@@ -469,7 +383,7 @@ export default function HomePage() {
               <div className="text-amber-400 font-mono font-bold mb-1">01. Instant Card or Escrow Checkout</div>
               <p className="text-slate-400 leading-relaxed">
                 Pay securely via Stripe or Upwork Escrow—no sales call, no seat contracts—and email
-                your product CSV, facility equipment list, or solicitation PDF.
+                your product CSV or solicitation PDF.
               </p>
             </div>
             <div>
@@ -540,7 +454,7 @@ export default function HomePage() {
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
                 Manage 10–500 client accounts? White-label our recall reports, CPSC eFiling checks,
-                19-column RFP matrices, or Zero-PHI facility binders at wholesale rates with 24-hour
+                19-column RFP matrices at wholesale rates with 24-hour
                 turnaround—no new hires required.
               </p>
             </div>
@@ -640,19 +554,15 @@ export default function HomePage() {
             {[
               {
                 q: "Why pay $30 when CPSC.gov and Health Canada are free?",
-                a: "Government portals only let you search one item at a time. We cross-reference your entire SKU catalog or facility asset list across 54,544 normalized CPSC, FDA, and Health Canada notices simultaneously—including unilateral safety warnings—and produce a signed PDF + Excel audit trail.",
+                a: "Government portals only let you search one item at a time. We cross-reference your entire SKU catalog across 54,544 normalized CPSC, FDA, and Health Canada notices simultaneously—including unilateral safety warnings—and produce a signed PDF + Excel audit trail.",
               },
               {
                 q: "Does your RFP matrix or recall scanner hallucinate like generic ChatGPT?",
                 a: "No. Like VisibleThread in enterprise GovCon, our core extraction and matching run deterministic Python parsers with exact source citations, so you get repeatable, verifiable clauses and docket IDs—not invented obligations.",
               },
               {
-                q: "How does the $2,400/yr RecallRadar Data License work?",
-                a: "Self-serve annual API access to all 54,544 normalized US CPSC, FDA, and Health Canada recall records with instant key provisioning, JSON/CSV export, and 10,000 requests/day.",
-              },
-              {
                 q: "Can we test quality before paying?",
-                a: "Yes. Use the free recall search bar above instantly, browse 853 live federal tenders on /bidshield, inspect 65 public audited repos on /skillproof, or email 5 sample SKUs/models to rob@nanoempireai.com for a free sample check.",
+                a: "Yes. Use the free recall search bar above instantly, browse 853 live federal tenders on /bidshield, inspect 25+ public audited repos on /skillproof, or email 5 sample SKUs/models to rob@nanoempireai.com for a free sample check.",
               },
             ].map((item) => (
               <details
@@ -694,9 +604,6 @@ export default function HomePage() {
             </Link>
             <Link href="/benchmarks/bidshield-decguard-001" className="hover:text-slate-300">
               Build Log #001
-            </Link>
-            <Link href="/licensing" className="hover:text-slate-300">
-              /licensing
             </Link>
             <a href="/llms.txt" className="hover:text-slate-300">
               llms.txt

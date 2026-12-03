@@ -1,16 +1,16 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Shield, Database, Zap, BarChart, Globe, Lock, ArrowRight, Check, ExternalLink, Download, Code, Users, Crown } from 'lucide-react';
+import { Shield, Database, Zap, Globe, ArrowRight, Check, ExternalLink, Download, Code, Users, Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LICENSE_TIERS } from '@/lib/licensing/manager';
 
 export const metadata: Metadata = {
-  title: 'Enterprise Data Licensing — RecallRadar Core ($2,400/yr) | Nano Empire AI',
-  description: 'License 54,544 US & Canadian safety recalls via self-serve API with instant key provisioning. $2,400/yr flat annual license.',
+  title: 'Enterprise Data Licensing — RecallRadar | Nano Empire AI',
+  description: 'License 54,544 safety recalls. Self-serve API access with instant provisioning. $2,400/yr starting.',
   alternates: { canonical: '/licensing' },
   openGraph: {
-    title: 'Enterprise Data Licensing — RecallRadar Core | Nano Empire AI',
-    description: 'Programmatic annual API access to 54,544 normalized CPSC, FDA & Health Canada safety recalls ($2,400/yr).',
+    title: 'Enterprise Data Licensing — Nano Empire AI',
+    description: 'Programmatic access to safety recalls.',
     images: [{ url: 'https://www.nanoempireai.com/api/og/licensing', width: 1200, height: 630 }],
   },
 };
@@ -20,22 +20,24 @@ const TIERS = [
     id: 'recallradar-core',
     name: 'RecallRadar Core',
     tagline: '54,544 Safety Recalls',
-    description: 'Complete CPSC, FDA, and Health Canada recall database with daily automated updates. Built for liquidation buyers, marketplaces, insurers, and compliance teams.',
+    description: 'Complete CPSC, FDA, and Health Canada recall database with daily automated updates. Perfect for liquidation buyers, marketplace compliance, and insurance verification.',
     price: 2400,
     interval: 'year',
-    popular: true,
+    popular: false,
     features: [
       '54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records',
       'Daily automated sync at 08:00 ET',
       'JSON + CSV export formats',
       '10,000 requests/day rate limit',
-      'REST API with OpenAPI 3.0 spec & self-serve key rotation',
+      'REST API with OpenAPI 3.0 spec',
       'Email support (24h response)',
     ],
     products: ['recallradar-core'],
     stripePriceId: 'price_recallradar_core',
   },
 ];
+
+
 
 const USE_CASES = [
   {
@@ -55,24 +57,6 @@ const USE_CASES = [
     description: 'E-commerce platforms auto-scan seller inventory against federal bans. Prevent account suspensions and civil penalties.',
     icon: Globe,
     metrics: 'Real-time • 95% margin • Zero COGS',
-  },
-  {
-    title: 'AI Agent Safety Evaluation',
-    description: 'LangChain/CrewAI/AutoGen agents verify MCP tool safety before execution. Prevent prompt injection and tool poisoning.',
-    icon: Zap,
-    metrics: '65 audited repos • Ed25519 proofs • CI/CD gates',
-  },
-  {
-    title: 'Federal Contractor Pre-Bid',
-    description: 'Contractors screen solicitations for fatal disqualifiers before bidding. JEV exposure quantified in dollars.',
-    icon: BarChart,
-    metrics: '16+ solicitations • 8 NAICS • $48k JEV avg',
-  },
-  {
-    title: 'Vendor Risk Assessment',
-    description: 'Enterprise procurement teams verify third-party AI tool safety. Ed25519-signed Trust Manifests for SOC2 evidence.',
-    icon: Lock,
-    metrics: 'Ed25519 proofs • SOC2 ready • CI/CD gates',
   },
 ];
 
@@ -94,8 +78,8 @@ export default function LicensingPage() {
           </h1>
 
           <p className="text-xl text-[#8C92A4] max-w-2xl mb-10 leading-relaxed">
-            License all 54,544 normalized US CPSC, FDA, and Health Canada safety recalls via self-serve API.
-            Stripe checkout → instant API key → production-ready in minutes.
+            License 54,544 safety recalls.
+            Self-serve Stripe checkout → instant API key → production-ready in minutes.
           </p>
 
           {/* Trust Indicators */}
@@ -119,18 +103,10 @@ export default function LicensingPage() {
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
+          <div className="grid grid-cols-2 gap-4 max-w-xl">
             <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">
               <div className="text-3xl font-extrabold font-mono text-[#A3FF00]">54,544</div>
               <div className="text-xs text-[#8C92A4] font-mono uppercase tracking-wider">Safety Recalls</div>
-            </div>
-            <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">
-              <div className="text-3xl font-extrabold font-mono text-[#00B5E2]">65</div>
-              <div className="text-xs text-[#8C92A4] font-mono uppercase tracking-wider">MCP Audits</div>
-            </div>
-            <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">
-              <div className="text-3xl font-extrabold font-mono text-[#FF7B00]">16+</div>
-              <div className="text-xs text-[#8C92A4] font-mono uppercase tracking-wider">Federal Tenders</div>
             </div>
             <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">
               <div className="text-3xl font-extrabold font-mono text-[#A3FF00]">95%+</div>
@@ -150,22 +126,27 @@ export default function LicensingPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#FF7B00]/30 bg-[#FF7B00]/10 text-xs text-[#FF7B00] font-mono mb-4">
               <Crown size={14} /> TRANSPARENT PRICING • NO CONTRACTS • CANCEL ANYTIME
             </div>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">Choose Your Data License</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">RecallRadar Core — Data License</h2>
             <p className="text-xl text-[#8C92A4] max-w-2xl mx-auto">
-              All licenses include instant API key provisioning, OpenAPI documentation, and email support.
-              Upgrade or downgrade anytime from your dashboard.
+              Instant API key provisioning, OpenAPI documentation, and email support included.
             </p>
           </header>
 
-          <div className="max-w-xl mx-auto">
+          <div className="grid md:grid-cols-1 gap-6 max-w-xl mx-auto">
             {TIERS.map((tier) => (
               <article
                 key={tier.id}
-                className="relative rounded-2xl p-8 border border-[#00B5E2] bg-[#0f1423] shadow-2xl shadow-[#00B5E2]/10 flex flex-col justify-between transition-all"
+                className={`relative rounded-2xl p-8 border flex flex-col justify-between transition-all ${
+                  tier.popular
+                    ? 'border-[#00B5E2] bg-[#0f1423] shadow-2xl shadow-[#00B5E2]/10 relative'
+                    : 'border-[#8C92A4]/20 bg-[#07090D]'
+                }`}
               >
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5E2] text-black font-mono text-xs font-bold py-1 px-3 rounded-full uppercase tracking-wider">
-                  Self-Serve Annual License
-                </span>
+                {tier.popular && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5E2] text-black font-mono text-xs font-bold py-1 px-3 rounded-full uppercase tracking-wider">
+                    Most Popular
+                  </span>
+                )}
 
                 <div>
                   <div className="flex items-center gap-2 mb-2">
@@ -173,7 +154,7 @@ export default function LicensingPage() {
                       {tier.tagline}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{tier.name}</h3>
+                  <h3 className="text-xl font-bold text-white mb-1">{tier.name}</h3>
                   <p className="text-sm text-[#8C92A4] mb-6 leading-relaxed">{tier.description}</p>
 
                   <div className="mb-6">
@@ -193,12 +174,18 @@ export default function LicensingPage() {
 
                 <Link
                   href={`/api/checkout?tier_id=${tier.id}`}
-                  className="w-full py-3.5 rounded-lg font-bold text-center transition-colors bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90"
+                  className={`w-full py-3.5 rounded-lg font-bold text-center transition-colors ${
+                    tier.popular
+                      ? 'bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90'
+                      : 'bg-[#00B5E2]/10 text-[#00B5E2] border border-[#00B5E2]/30 hover:bg-[#00B5E2]/20'
+                  }`}
                 >
-                  License {tier.name} ($2,400/yr) →
+                  License {tier.name} →
                 </Link>
+
               </article>
             ))}
+
           </div>
         </div>
       </section>
@@ -275,9 +262,7 @@ results = client.recalls.search(brand="Drexel")
 report = client.recalls.scan_manifest("inventory.csv")
 report.save_pdf("compliance.pdf")
 
-# Get hourly delta feed (Enterprise)
-for recall in client.recalls.delta_stream():
-    process(recall)`}</code></pre>
+`}</code></pre>
           </div>
         </div>
       </section>
@@ -293,7 +278,7 @@ for recall in client.recalls.delta_stream():
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/api/checkout?tier_id=recallradar-core"
+              href="/api/checkout?price_id=price_recallradar_core"
               className="w-full sm:w-auto inline-flex items-center gap-2 bg-[#00B5E2] text-black font-bold px-8 py-4 rounded-lg text-lg hover:bg-[#00B5E2]/90 transition-colors"
             >
               <Shield size={20} /> Start with RecallRadar Core ($2,400/yr)
@@ -316,9 +301,6 @@ for recall in client.recalls.delta_stream():
               <h4 className="text-xs font-mono uppercase tracking-wider text-[#00B5E2] mb-3">Products</h4>
               <ul className="space-y-2 text-[#8C92A4]">
                 <li><Link href="/licensing" className="hover:text-white">RecallRadar Core</Link></li>
-                <li><Link href="/licensing" className="hover:text-white">SkillProof Index</Link></li>
-                <li><Link href="/licensing" className="hover:text-white">BidShield Tenders</Link></li>
-                <li><Link href="/licensing" className="hover:text-white">Enterprise Bundle</Link></li>
               </ul>
             </div>
             <div>

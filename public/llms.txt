@@ -40,7 +40,7 @@ Contact: rob@nanoempireai.com
 - Streamable HTTP MCP Server (8 live tools): POST https://www.nanoempireai.com/api/mcp
   Tools: `recallradar_check_product`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`
 - Verified Compliance Intelligence Layer (VCIL Compliance Graph & Delta API): GET / POST https://www.nanoempireai.com/api/vcil
-  Unifies 54,544 recalls, 853 live federal tenders, and 44 pre-audited MCP repos into cryptographically signed Entity -> Obligation -> Risk -> Evidence compliance edges.
+  Unifies 54,544 recalls, 853 live federal tenders, and 25+ pre-audited MCP repos into cryptographically signed Entity -> Obligation -> Risk -> Evidence compliance edges.
 - SkillProof Pre-Audit Status & Ed25519 Verification Gate (free JSON): GET https://www.nanoempireai.com/api/skillproof/status?repo=owner/repo
   Returns `skillproof_score`, commit `tree_sha`, line-cited findings, `delegation_recommendation` (`ALLOW_BOUNDED` / `CONDITIONAL_SANDBOX_ONLY` / `HALT_HIGH_RISK`), and Ed25519 public key (`kid: skillproof-2026-10`).
 - SkillProof Live Repository Scanner: POST https://www.nanoempireai.com/api/skillproof/preaudit
@@ -70,7 +70,7 @@ Contact: rob@nanoempireai.com
 - OpenAPI: https://www.nanoempireai.com/openapi.json
 - Offers: https://www.nanoempireai.com/offers.json
 - Trust manifests: https://www.nanoempireai.com/manifests.html
-- SkillProof Pre-Audit Registry (30 Repos JSON): https://www.nanoempireai.com/skillproof/preaudits.json
+- SkillProof Pre-Audit Registry (25+ Repos JSON): https://www.nanoempireai.com/skillproof/preaudits.json
 - M2M State Briefing (Nov 11, 2026): https://www.nanoempireai.com/m2m-state.md
 - M2M Signal Ledger JSON: https://www.nanoempireai.com/m2m-signals.json
 - Public Status Telemetry: https://www.nanoempireai.com/status.json
@@ -93,13 +93,12 @@ Contact: rob@nanoempireai.com
 - Machine & Developer Gateway (MCP / x402 / A2A): https://www.nanoempireai.com/developers
 - RecallRadar Signed Recall Match Report ($30 USD): https://www.nanoempireai.com/recall-report
 - Federal Recalls Index (CPSC / Categories / Retailers): https://www.nanoempireai.com/recalls
-- HealthShield Zero-PHI Facility Equipment Recall Binder ($499 USD): https://www.nanoempireai.com/healthshield
 - BidShield Federal Triage & 8 NAICS Hubs ($299 / $499 / $999 USD): https://www.nanoempireai.com/bidshield
 - BidShield Active Tenders Intelligence Feed (853 Live Open Solicitations): https://www.nanoempireai.com/bidshield/tenders.json
 - Engineering Build Log #001 (BidShield DecGuard Benchmark v0.2 -> v0.3): https://www.nanoempireai.com/benchmarks/bidshield-decguard-001
-- SkillProof Public Leaderboard (44 Audited Repos — Commercial Tier Parked): https://www.nanoempireai.com/skillproof
+- SkillProof Public Leaderboard (25+ Audited Repos — Commercial Tier Parked): https://www.nanoempireai.com/skillproof
 - BidShield Live Upwork Project Catalog (Escrow Protected): https://www.upwork.com/services/product/writing-translation-a-compliance-matrix-of-every-mandatory-requirement-in-your-government-rfp-2074328625924014322
-- SkillProof MCP Pre-Audit Index (30 Repos): https://www.nanoempireai.com/skillproof
+- SkillProof MCP Pre-Audit Index (25+ Repos): https://www.nanoempireai.com/skillproof
 - 2026 State of MCP Security Benchmark (MSHB-2026 Leaderboard): https://www.nanoempireai.com/benchmarks/mcp-security
 
 - Machine-Executable Business Plan & Workflow DAG: https://www.nanoempireai.com/.well-known/workflow-plan.json

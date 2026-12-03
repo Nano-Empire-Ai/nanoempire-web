@@ -147,8 +147,8 @@
     },
     {
       "id": "skillproof-status",
-      "name": "SkillProof 28-Repo MCP Pre-Audit & RFC 8785 JCS Trust Manifest API",
-      "description": "Free machine-readable verification lookup for 28 flagship MCP servers and AI agent repositories, returning skillproof_score, tree_sha, and Ed25519 Trust Manifest verification metadata.",
+      "name": "SkillProof MCP Pre-Audit & RFC 8785 JCS Trust Manifest API",
+      "description": "Free machine-readable verification lookup for 25+ flagship MCP servers and AI agent repositories, returning skillproof_score, tree_sha, and Ed25519 Trust Manifest verification metadata.",
       "price_usd": 0,
       "price_micro_usd": 0,
       "currency": "USD",
@@ -174,7 +174,7 @@
     {
       "id": "skillproof-sprint",
       "name": "SkillProof Adversarial Verification Sprint (Parked Pending Ruling)",
-      "description": "48-hour adversarial battery against an MCP server or agent skill emitting an offline-verifiable RFC 8785 JCS Ed25519 Trust Manifest. Commercial checkout is currently parked pending operator pricing ruling; the 28-repo public pre-audit index is live and free at /skillproof.",
+      "description": "48-hour adversarial battery against an MCP server or agent skill emitting an offline-verifiable RFC 8785 JCS Ed25519 Trust Manifest. Commercial checkout is currently parked pending operator pricing ruling; the 25+ repo public pre-audit index is live and free at /skillproof.",
       "rail": "parked",
       "contact": "mailto:rob@nanoempireai.com?subject=SkillProof%20Verification%20Inquiry",
       "method": "PARKED_PENDING_RULING",
