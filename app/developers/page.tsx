@@ -580,9 +580,9 @@ export default function Home() {
 
                 <div className="p-2.5 rounded bg-black/40 border border-white/5">
 
-                  <div className="text-xl font-bold font-mono text-[#A3FF00]">28</div>
+                  <div className="text-xl font-bold font-mono text-[#A3FF00]">65</div>
 
-                  <div className="text-[10px] text-[#8C92A4]">MCP Repos Pre-Audited (28)</div>
+                  <div className="text-[10px] text-[#8C92A4]">MCP Repos Pre-Audited (65)</div>
 
                 </div>
 
@@ -780,7 +780,7 @@ export default function Home() {
 
                 <div className="flex items-center justify-between mb-3">
 
-                  <span className="text-[10px] uppercase font-bold tracking-wider font-mono text-[#A3FF00] bg-[#A3FF00]/10 px-2 py-0.5 rounded border border-[#A3FF00]/30">LIVE SCOREBOARD · 28 REPOS</span>
+                  <span className="text-[10px] uppercase font-bold tracking-wider font-mono text-[#A3FF00] bg-[#A3FF00]/10 px-2 py-0.5 rounded border border-[#A3FF00]/30">LIVE SCOREBOARD · 65 REPOS</span>
 
                   <ArrowUpRight size={16} className="text-[#A3FF00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
 

@@ -5,12 +5,12 @@ import { Button } from '@/components/ui/button';
 import { LICENSE_TIERS } from '@/lib/licensing/manager';
 
 export const metadata: Metadata = {
-  title: 'Enterprise Data Licensing — RecallRadar, SkillProof, BidShield | Nano Empire AI',
-  description: 'License 54,544 safety recalls, 25+ MCP security audits, and federal tender intelligence. Self-serve API access with instant provisioning. $2,400/yr starting.',
+  title: 'Enterprise Data Licensing — RecallRadar Core ($2,400/yr) | Nano Empire AI',
+  description: 'License 54,544 US & Canadian safety recalls via self-serve API with instant key provisioning. $2,400/yr flat annual license.',
   alternates: { canonical: '/licensing' },
   openGraph: {
-    title: 'Enterprise Data Licensing — Nano Empire AI',
-    description: 'Programmatic access to safety recalls, MCP security audits, and federal tender intelligence.',
+    title: 'Enterprise Data Licensing — RecallRadar Core | Nano Empire AI',
+    description: 'Programmatic annual API access to 54,544 normalized CPSC, FDA & Health Canada safety recalls ($2,400/yr).',
     images: [{ url: 'https://www.nanoempireai.com/api/og/licensing', width: 1200, height: 630 }],
   },
 };
@@ -20,95 +20,20 @@ const TIERS = [
     id: 'recallradar-core',
     name: 'RecallRadar Core',
     tagline: '54,544 Safety Recalls',
-    description: 'Complete CPSC, FDA, and Health Canada recall database with daily automated updates. Perfect for liquidation buyers, marketplace compliance, and insurance verification.',
+    description: 'Complete CPSC, FDA, and Health Canada recall database with daily automated updates. Built for liquidation buyers, marketplaces, insurers, and compliance teams.',
     price: 2400,
     interval: 'year',
-    popular: false,
+    popular: true,
     features: [
       '54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records',
       'Daily automated sync at 08:00 ET',
       'JSON + CSV export formats',
       '10,000 requests/day rate limit',
-      'REST API with OpenAPI 3.0 spec',
+      'REST API with OpenAPI 3.0 spec & self-serve key rotation',
       'Email support (24h response)',
     ],
     products: ['recallradar-core'],
     stripePriceId: 'price_recallradar_core',
-  },
-  {
-    id: 'skillproof-index',
-    name: 'SkillProof MCP Index',
-    tagline: '25+ MCP Security Audits',
-    description: 'Pre-audited Model Context Protocol servers with line-cited security findings. Governance gaps, execution sinks, and supply chain risk.',
-    price: 1200,
-    interval: 'year',
-    popular: false,
-    features: [
-      '25+ pre-audited MCP repositories',
-      'Line-cited execution sinks (shell, env, fs, network)',
-      'Governance gaps (SECURITY.md, lockfiles, tests)',
-      'JSON format with Ed25519 verification',
-      '5,000 requests/day rate limit',
-      'Email support (24h response)',
-    ],
-    products: ['skillproof-index'],
-    stripePriceId: 'price_skillproof_index',
-  },
-  {
-    id: 'bidshield-tenders',
-    name: 'BidShield Tender Intelligence',
-    tagline: '16+ Federal Solicitations',
-    description: 'Live federal procurement opportunities with disqualifier analysis. Missing annexes, fatal clauses, and JEV exposure quantification.',
-    price: 1200,
-    interval: 'year',
-    popular: false,
-    features: [
-      '16+ active federal solicitations across 8 NAICS codes',
-      'Missing annexes & fatal disqualifier gates',
-      'Judgment Exposure Value (JEV) quantification',
-      'Upwork Project Catalog integration',
-      '5,000 requests/day rate limit',
-      'Email support (24h response)',
-    ],
-    products: ['bidshield-tenders'],
-    stripePriceId: 'price_bidshield_tenders',
-  },
-  {
-    id: 'enterprise-bundle',
-    name: 'Enterprise Data Bundle',
-    tagline: 'All Products + Priority',
-    description: 'Complete data suite: RecallRadar Core + Delta + SkillProof + BidShield. Maximum rate limits, priority support, and dedicated Slack channel.',
-    price: 5000,
-    interval: 'year',
-    popular: true,
-    features: [
-      'ALL products: RecallRadar Core + Delta + SkillProof + BidShield',
-      'RecallRadar Delta Feed (hourly updates)',
-      '100,000 requests/day rate limit',
-      'JSON + CSV + Parquet export formats',
-      'Priority email support (4h response)',
-      'Dedicated Slack channel + SLA',
-      'Custom webhook endpoints',
-      'Custom data extracts on request',
-    ],
-    products: ['recallradar-core', 'recallradar-delta', 'skillproof-index', 'bidshield-tenders'],
-    stripePriceId: 'price_enterprise_bundle',
-  },
-];
-
-const ADDONS = [
-  {
-    id: 'recallradar-delta-addon',
-    name: 'RecallRadar Delta Feed',
-    description: 'Hourly recall updates for real-time compliance monitoring. Add to any Core license.',
-    price: 500,
-    interval: 'month',
-    features: [
-      'Hourly recall delta feed',
-      'New/updated/removed recall detection',
-      'JSON format, 50,000 requests/day',
-      'Webhook notifications available',
-    ],
   },
 ];
 
@@ -135,7 +60,7 @@ const USE_CASES = [
     title: 'AI Agent Safety Evaluation',
     description: 'LangChain/CrewAI/AutoGen agents verify MCP tool safety before execution. Prevent prompt injection and tool poisoning.',
     icon: Zap,
-    metrics: '25+ audited repos • Ed25519 proofs • CI/CD gates',
+    metrics: '65 audited repos • Ed25519 proofs • CI/CD gates',
   },
   {
     title: 'Federal Contractor Pre-Bid',
@@ -169,8 +94,8 @@ export default function LicensingPage() {
           </h1>
 
           <p className="text-xl text-[#8C92A4] max-w-2xl mb-10 leading-relaxed">
-            License 54,544 safety recalls, 25+ MCP security audits, and 16+ federal tender intelligence feeds.
-            Self-serve Stripe checkout → instant API key → production-ready in minutes.
+            License all 54,544 normalized US CPSC, FDA, and Health Canada safety recalls via self-serve API.
+            Stripe checkout → instant API key → production-ready in minutes.
           </p>
 
           {/* Trust Indicators */}
@@ -200,7 +125,7 @@ export default function LicensingPage() {
               <div className="text-xs text-[#8C92A4] font-mono uppercase tracking-wider">Safety Recalls</div>
             </div>
             <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">
-              <div className="text-3xl font-extrabold font-mono text-[#00B5E2]">25+</div>
+              <div className="text-3xl font-extrabold font-mono text-[#00B5E2]">65</div>
               <div className="text-xs text-[#8C92A4] font-mono uppercase tracking-wider">MCP Audits</div>
             </div>
             <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">
@@ -232,21 +157,15 @@ export default function LicensingPage() {
             </p>
           </header>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="max-w-xl mx-auto">
             {TIERS.map((tier) => (
               <article
                 key={tier.id}
-                className={`relative rounded-2xl p-8 border flex flex-col justify-between transition-all ${
-                  tier.popular
-                    ? 'border-[#00B5E2] bg-[#0f1423] shadow-2xl shadow-[#00B5E2]/10 relative'
-                    : 'border-[#8C92A4]/20 bg-[#07090D]'
-                }`}
+                className="relative rounded-2xl p-8 border border-[#00B5E2] bg-[#0f1423] shadow-2xl shadow-[#00B5E2]/10 flex flex-col justify-between transition-all"
               >
-                {tier.popular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5E2] text-black font-mono text-xs font-bold py-1 px-3 rounded-full uppercase tracking-wider">
-                    Most Popular
-                  </span>
-                )}
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00B5E2] text-black font-mono text-xs font-bold py-1 px-3 rounded-full uppercase tracking-wider">
+                  Self-Serve Annual License
+                </span>
 
                 <div>
                   <div className="flex items-center gap-2 mb-2">
@@ -254,7 +173,7 @@ export default function LicensingPage() {
                       {tier.tagline}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-1">{tier.name}</h3>
+                  <h3 className="text-2xl font-bold text-white mb-2">{tier.name}</h3>
                   <p className="text-sm text-[#8C92A4] mb-6 leading-relaxed">{tier.description}</p>
 
                   <div className="mb-6">
@@ -274,51 +193,12 @@ export default function LicensingPage() {
 
                 <Link
                   href={`/api/checkout?tier_id=${tier.id}`}
-                  className={`w-full py-3.5 rounded-lg font-bold text-center transition-colors ${
-                    tier.popular
-                      ? 'bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90'
-                      : 'bg-[#00B5E2]/10 text-[#00B5E2] border border-[#00B5E2]/30 hover:bg-[#00B5E2]/20'
-                  }`}
+                  className="w-full py-3.5 rounded-lg font-bold text-center transition-colors bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90"
                 >
-                  License {tier.name} →
+                  License {tier.name} ($2,400/yr) →
                 </Link>
-
-                {tier.id === 'enterprise-bundle' && (
-                  <p className="text-center text-xs text-[#8C92A4] mt-4 pt-4 border-t border-white/10">
-                    Includes: RecallRadar Core + Delta + SkillProof + BidShield
-                  </p>
-                )}
               </article>
             ))}
-
-            {/* Add-ons */}
-            <article className="rounded-2xl p-8 border border-[#8C92A4]/20 bg-[#07090D] flex flex-col">
-              <h3 className="text-lg font-bold text-white mb-2">Add-ons</h3>
-              <p className="text-sm text-[#8C92A4] mb-6">Extend any license with real-time data feeds</p>
-              {ADDONS.map((addon) => (
-                <div key={addon.id} className="mb-4 p-4 bg-black/40 border border-white/5 rounded-lg">
-                  <div className="flex items-baseline justify-between mb-2">
-                    <h4 className="font-bold text-white">{addon.name}</h4>
-                    <span className="text-2xl font-extrabold text-white font-mono">${addon.price}</span>
-                    <span className="text-xs text-[#8C92A4] font-mono"> / {addon.interval}</span>
-                  </div>
-                  <p className="text-xs text-[#8C92A4] mb-2">{addon.description}</p>
-                  <ul className="space-y-1 text-xs text-[#8C92A4]">
-                    {addon.features.map((f, i) => (
-                      <li key={i} className="flex items-center gap-1.5">
-                        <span className="text-[#A3FF00]">•</span> {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={`/api/checkout?tier_id=${addon.id}`}
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-mono text-[#00B5E2] hover:underline"
-                  >
-                    Add to License →
-                  </Link>
-                </div>
-              ))}
-            </article>
           </div>
         </div>
       </section>
@@ -413,7 +293,7 @@ for recall in client.recalls.delta_stream():
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/api/checkout?price_id=price_recallradar_core"
+              href="/api/checkout?tier_id=recallradar-core"
               className="w-full sm:w-auto inline-flex items-center gap-2 bg-[#00B5E2] text-black font-bold px-8 py-4 rounded-lg text-lg hover:bg-[#00B5E2]/90 transition-colors"
             >
               <Shield size={20} /> Start with RecallRadar Core ($2,400/yr)

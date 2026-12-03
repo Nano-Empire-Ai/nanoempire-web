@@ -19,21 +19,21 @@ export const metadata: Metadata = {
   },
   title: "Nano Empire AI | Product Recall Screening & Federal RFP Compliance",
   description:
-    "Deterministic US & Canadian product recall screening (54,544 CPSC, FDA & Health Canada records), Zero-PHI clinic equipment binders ($499), and 19-column federal RFP compliance matrices ($299).",
+    "Deterministic US & Canadian product recall screening (54,544 CPSC, FDA & Health Canada records, $30 report / $2,400/yr API) and 19-column federal RFP compliance matrices ($299).",
   keywords: [
     "Product Recall Screening",
     "CPSC eFiling Compliance",
     "Health Canada Recalls",
-    "Healthcare Equipment Recall Binder",
+    "RecallRadar Data License",
     "Federal RFP Compliance Matrix",
     "CanadaBuys BidShield",
     "MCP Server",
     "Nano Empire AI",
   ],
   openGraph: {
-    title: "Nano Empire AI — Deterministic Compliance Reports ($30–$499)",
+    title: "Nano Empire AI — Deterministic Compliance Reports ($30–$299) & Data API",
     description:
-      "Flat-price recall reports ($30), federal RFP compliance matrices ($299), and Zero-PHI clinic equipment recall binders ($499) in under 24 hours. Built for humans and AI agents (MCP / x402).",
+      "Flat-price recall reports ($30), federal RFP compliance matrices ($299), and annual recall data licensing ($2,400/yr). Built for humans and AI agents (MCP / x402).",
     url: "https://www.nanoempireai.com",
     siteName: "Nano Empire AI",
     images: [
