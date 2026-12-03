@@ -1,11 +1,11 @@
-# 📡 Overnight Market & Safety Delta — 2026-12-02
+# 📡 Overnight Market & Safety Delta — 2026-12-03
 
-> **Autonomous Sync:** Generated at `12:30:08 UTC`. Verified by deterministic quality gate; 0 unreviewed outbound actions.
+> **Autonomous Sync:** Generated at `12:30:07 UTC`. Verified by deterministic quality gate; 0 unreviewed outbound actions.
 
 ## 1. High-Exposure Consumer Recalls (CPSC 2026)
 
 - **Total Active 2026 Recalls in Public Registry:** `25`
-- **New / Updated in Last 7 Days:** `7`
+- **New / Updated in Last 7 Days:** `0`
 
 ### High-Unit Exposure Alerts (>=50,000 Units)
 - **CPSC #27109 · Zenara Recalls 4-in-1 Plug in Steadfast Haven Carbon Monoxide (CO) and Natural Gas Detectors Due to Risk of Serious Injury or Death from Failure to Alert Consumers to Hazardous Levels of Gas and CO**
@@ -25,7 +25,7 @@ Amazon.com from April 2025 through August 2026 for between t $9 and $18.`
 
 ## 2. Model Context Protocol (MCP) & Agent Pre-Audit Index
 
-- **Total Validated MCP Repositories in Public Index:** `63`
+- **Total Validated MCP Repositories in Public Index:** `65`
 - **Quality Gate Filtered/Quarantined:** `2` non-code / empty stub repositories
 
 | Repository | Stars | Score | Key Surface Finding / Summary |

@@ -1,9 +1,9 @@
 {
   "schema": "https://www.nanoempireai.com/skillproof/preaudits.v1.json",
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "quality_gate_policy": "Requires >=1 sampled code entrypoint (sampled_source_files) AND line-cited static/governance findings; stub/list-only repos quarantined.",
-  "total_repos_audited": 63,
+  "total_repos_audited": 65,
   "certification_endpoint": "https://www.nanoempireai.com/skillproof",
   "changelog_url": "https://www.nanoempireai.com/changelog.json",
   "status_url": "https://www.nanoempireai.com/status.json",
@@ -1666,6 +1666,26 @@
       "surface_summary": "Scanned 4 entrypoints (crates/omnimem/src/main.rs, crates/omnimem-mcp/src/lib.rs); 0 static execution sinks and full governance hygiene verified."
     },
     {
+      "repo": "okieselbach/AutopilotMonitor",
+      "stars": 101,
+      "branch": "main",
+      "tree_sha": "8db1ef7606fd",
+      "license": "AGPL-3.0",
+      "total_files_in_repo": 3936,
+      "sampled_source_files": [
+        "src/Web/autopilot-monitor-web/hooks/index.ts",
+        "src/Web/autopilot-monitor-web/types/index.ts",
+        "src/Web/autopilot-monitor-web/lib/apiClient.ts",
+        "src/McpServer/autopilot-monitor-mcp/src/auth.ts"
+      ],
+      "skillproof_score": 98,
+      "governance_gaps": [],
+      "code_surface_findings": [],
+      "preaudit_id": "SP-96AA2F6B912C0718",
+      "audited_at": "2026-12-03",
+      "surface_summary": "Scanned 4 entrypoints (src/Web/autopilot-monitor-web/hooks/index.ts, src/Web/autopilot-monitor-web/types/index.ts); 0 static execution sinks and full governance hygiene verified."
+    },
+    {
       "repo": "bardesss/arr-mcp",
       "stars": 100,
       "branch": "main",
@@ -1684,6 +1704,35 @@
       "preaudit_id": "SP-70FE4AB7B1CAC9A1",
       "audited_at": "2026-11-05",
       "surface_summary": "Scanned 4 entrypoints (src/index.ts, src/api/index.ts); 0 static execution sinks and full governance hygiene verified."
+    },
+    {
+      "repo": "cloudmail-hq/cloudmail",
+      "stars": 95,
+      "branch": "main",
+      "tree_sha": "a65cd97353e3",
+      "license": "NOASSERTION",
+      "total_files_in_repo": 1191,
+      "sampled_source_files": [
+        "cli/main.go",
+        "workers/index.ts",
+        "app/types/index.ts",
+        "shared/domains-ui.ts"
+      ],
+      "skillproof_score": 98,
+      "governance_gaps": [],
+      "code_surface_findings": [
+        {
+          "id": "OUTBOUND_NETWORK_EGRESS",
+          "severity": "LOW",
+          "title": "External Network Egress Call",
+          "file": "workers/index.ts",
+          "line": 4801,
+          "snippet": "ctx.waitUntil(agentStub.fetch(new Request(\"https://agents/onNewEmail\", {"
+        }
+      ],
+      "preaudit_id": "SP-3A994BD47762F69F",
+      "audited_at": "2026-12-03",
+      "surface_summary": "Scanned 4 entrypoints (cli/main.go, workers/index.ts); 1 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at workers/index.ts:L4801."
     },
     {
       "repo": "keboola/mcp-server",

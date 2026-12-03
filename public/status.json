@@ -1,24 +1,24 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "system_status": "OPERATIONAL",
   "loop_version": "ExO 3.2",
   "current_state": {
-    "date": "2026-12-02",
-    "timestamp_utc": "2026-12-02T12:30:08.728707+00:00",
+    "date": "2026-12-03",
+    "timestamp_utc": "2026-12-03T12:30:07.992038+00:00",
     "total_recalls_live": 25,
-    "total_repos_audited_live": 63,
+    "total_repos_audited_live": 65,
     "unique_retailers_touched": 63,
     "quarantined_records": 2,
-    "pipeline_duration_ms": 6820,
+    "pipeline_duration_ms": 5902,
     "quality_gate_passed": true
   },
   "rolling_30_day_summary": {
-    "active_monitored_days": 23,
+    "active_monitored_days": 24,
     "current_total_recalls": 25,
-    "current_total_repos_audited": 63,
+    "current_total_repos_audited": 65,
     "unique_retailers_monitored": 63,
-    "average_pipeline_sync_ms": 10213,
+    "average_pipeline_sync_ms": 10033,
     "gate_compliance_rate": "100%"
   },
   "endpoints": {
