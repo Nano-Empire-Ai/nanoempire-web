@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-04",
   "rolling_window_days": 7,
   "summary": {
     "total_recalls_indexed": 25,
     "recent_recalls_count": 0,
-    "total_mcp_repos_audited": 65,
+    "total_mcp_repos_audited": 67,
     "recent_audits_count": 14,
     "quarantined_records_count": 2
   },
@@ -84,6 +84,16 @@
   ],
   "recent_mcp_audits": [
     {
+      "repo": "pascalorg/editor",
+      "stars": 25984,
+      "score": 93,
+      "tree_sha": "dd4399169e22",
+      "preaudit_id": "SP-7CE764DDC299BE00",
+      "surface_summary": "Scanned 4 entrypoints (packages/cli/src/tar.ts, packages/cli/src/index.ts); 0 static shell/eval sinks; 1 governance gaps flagged.",
+      "findings_count": 0,
+      "governance_gaps_count": 1
+    },
+    {
       "repo": "qybaihe/bla",
       "stars": 7319,
       "score": 84,
@@ -124,16 +134,6 @@
       "governance_gaps_count": 0
     },
     {
-      "repo": "ClickHouse/loom",
-      "stars": 231,
-      "score": 84,
-      "tree_sha": "3e5d651f757d",
-      "preaudit_id": "SP-07FF6DEF1E927DA6",
-      "surface_summary": "Scanned 4 entrypoints (server/boot.py, server/main.py); 3 line-cited sinks incl. ENV_SECRET_EXPOSURE at sdk/go/client.go:L75.",
-      "findings_count": 3,
-      "governance_gaps_count": 0
-    },
-    {
       "repo": "metorial/metorial-platform",
       "stars": 221,
       "score": 92,
@@ -152,16 +152,6 @@
       "surface_summary": "Scanned 4 entrypoints (src/cli/mod.rs, src/mcp/mod.rs); 0 static execution sinks and full governance hygiene verified.",
       "findings_count": 0,
       "governance_gaps_count": 0
-    },
-    {
-      "repo": "cyanheads/mcp-ts-core",
-      "stars": 155,
-      "score": 93,
-      "tree_sha": "9e499e865a36",
-      "preaudit_id": "SP-7EB3177E9B278391",
-      "surface_summary": "Scanned 4 entrypoints (src/index.ts, src/cli/init.ts); 0 static shell/eval sinks; 1 governance gaps flagged.",
-      "findings_count": 0,
-      "governance_gaps_count": 1
     },
     {
       "repo": "richarvey/OmniMem",
@@ -192,6 +182,16 @@
       "surface_summary": "Scanned 4 entrypoints (cli/main.go, workers/index.ts); 1 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at workers/index.ts:L4801.",
       "findings_count": 1,
       "governance_gaps_count": 0
+    },
+    {
+      "repo": "JinPen-G/Zelo",
+      "stars": 43,
+      "score": 84,
+      "tree_sha": "2420a25d7300",
+      "preaudit_id": "SP-A3C7A7D3192C6D83",
+      "surface_summary": "Scanned 4 entrypoints (apps/crm-api/src/main.ts, apps/rental-api/src/main.ts); 2 line-cited sinks incl. ENV_SECRET_EXPOSURE at apps/crm-api/src/main.ts:L12.",
+      "findings_count": 2,
+      "governance_gaps_count": 1
     },
     {
       "repo": "echelongraph/echelongraph-mcp",
