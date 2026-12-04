@@ -1,66 +1,29 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md — `nanoempire-web` (Swarm & Multi-Agent Operating Contract)
 
-# This is NOT the Next.js you know
+## Project
+Next.js 16 (`App Router`, Turbopack) production storefront & API hub for **Nano Empire AI** (`https://www.nanoempireai.com`), paired with `recallguard-api` (`https://recallguard.nanoempireai.com`, `54,544` US CPSC+FDA & Health Canada recalls). Separate storefront `heirloomandco.shop` lives in `C:\Users\robla\heirloom-pages` (DO NOT edit here).
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Commands (Safe to Run Without Asking)
+- Build: `npm run build` *(revert `public/podcast/episodes.json` if touched by `prebuild`)*
+- Live security/endpoint sweep (`35/35` must pass): `node scripts/t5_live_endpoint_verification.mjs`
+- Licensing unit tests: `node --test lib/licensing/__tests__/*.test.ts`
+- Storefront drift guard (`0` unapproved prices): `python C:\Users\robla\empire\ops\tools\storefront_drift_guard.py --locked-prices C:\Users\robla\Downloads\antigravity-gauntlet-2026-12-01\your_files\antigravity-gauntlet-2026-12-01\refs\locked-prices.md`
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Ownership & Forbidden Paths
+- `app/` & `components/` -> UI & locked-price pages ONLY
+- `app/api/licensing/` & `lib/licensing/` -> T6 `$2,400/yr` licensing (requires `@verifier` sign-off)
+- `app/api/webhooks/stripe/route.ts` -> **LOCKED** (never overwrite without explicit owner approval)
+- `.env*` -> **FORBIDDEN** (never read/print/commit secrets)
 
-<!-- END:nextjs-agent-rules -->
+## Locked Prices & Counts (`refs/locked-prices.md`)
+- RecallRadar report: `$30` flat | Merchant Shield: `$99 CAD/mo` | Data License: `$2,400/yr` (ONLY licensing tier) | x402: `$0.05` feed / `$0.10` match / `$0.03` VIN | BidShield: `$299` pilot / `$499` matrix / `$999/mo`
+- Corpus count: `54,544` (never `46,642`) | MCP tools: `8` | SkillProof pre-audited repos: `65`
+- Respect `C:\Users\robla\empire\ops\FROZEN_UNTIL_2K_MRR.md` before building any new feature.
 
-# Nano Empire AI (`nanoempireai.com`) — Agent Engineering & Astryx Design System Rules
+## Shell Tooling (`gemini-api`)
+If `gemini-api` is installed and authenticated in the user's keychain, agents may invoke it for stateless media/PDF analysis (`--dry-run` first; `--stream=false --output-format json` for structured output). Never print API keys.
 
-## 1. The Deterministic Verification Layer (Architectural Invariant)
-
-> **Deterministic verification layer: SkillProof and BidShield return rule-based, reproducible outcomes—not probabilistic LLM judgments. Identity proves who; settlement moves money; SkillProof and BidShield prove whether the action is safe and compliant before spend or delegation occurs.**
-
-```text
-Identity (ERC-8004 / A2A Agent Card)  →  WHO is calling
-         ↓
-Deterministic Verification Layer      →  MAY THEY PROCEED? (Reproducible, rule-based, non-LLM)
-  • SkillProof (/api/skillproof/status) : Static + behavioral analysis pinned to Git tree_sha + Ed25519 signature over RFC 8785 (JCS)
-  • BidShield  (/api/bidshield/gate)    : Bidirectional deontic rule engine on fatal clauses + quantified Decision Exposure (JEV)
-         ↓
-Settlement (x402 / AP4M / AP2 / Stripe) →  Payment & authorization under verified boundaries
-```
-
-| Property | `SkillProof` | `BidShield` | `RecallRadar` |
-| :--- | :--- | :--- | :--- |
-| **Input** | Repo URL / Git commit (`owner/repo`) | Solicitation text + NAICS + contract value | Product UPC, brand, model, or 50-SKU CSV |
-| **Process** | 6-vector AST + governance scan pinned to `tree_sha` | Deterministic deontic regex/negation kernel | Normalized multi-agency lookup across **`54,544`** CPSC, FDA & Health Canada records |
-| **Output** | Fixed score + `ALLOW_BOUNDED` / `CONDITIONAL_SANDBOX_ONLY` / `HALT_HIGH_RISK` + signed Trust Manifest | Fixed `PASS_PRELIMINARY` / `CONDITIONAL_HUMAN_REVIEW` / `HALT_FATAL_DISQUALIFIER` + quantified JEV | Deterministic match schedule + Ed25519-Signed Recall Match Report |
-| **Non-Repudiation** | Ed25519 (`kid: skillproof-2026-10`) over RFC 8785 (JCS) canonical JSON | Machine-readable JSON gate + REA SHA-256 commitment | Stateless HMAC-SHA256 / Ed25519 signed receipt |
-
----
-
-## 2. Astryx Proof-Native Component Pack (`@/components/astryx/ProofNativePack`)
-
-Coding agents MUST NOT invent raw-div compliance tables, fake cryptographic badges, or unstyled settlement receipts. Always import from [`components/astryx/ProofNativePack.tsx`](file:///C:/Users/robla/empire/nanoempire-web/components/astryx/ProofNativePack.tsx) or query the MCP tool `astryx_compose_proof_ui` (`POST /api/mcp`, manifest at [`public/.well-known/astryx-manifest.json`](file:///C:/Users/robla/empire/nanoempire-web/public/.well-known/astryx-manifest.json)):
-
-1. **`<TrustManifestCard />`**: Renders a commit-pinned `SkillProof` Trust Manifest (`manifestId`, `repo`, `commitTreeSha`, `skillproofScore`, `delegationPolicy`, `payloadSha256`, `canonicalization="RFC-8785-JCS"`).
-2. **`<SettlementReceipt />`**: Renders an `x402-v2`, `stripe-checkout`, or `ap4m-voucher` receipt with mandatory `ledgerMode` honesty (`"operator_self_test"` vs `"production_settled"`).
-3. **`<ComplianceMatrix />`**: Renders a deterministic `BidShield` gate (`PASS_PRELIMINARY` / `CONDITIONAL_HUMAN_REVIEW` / `HALT_FATAL_DISQUALIFIER`), `ap2MandateRecommendation`, and `jevExposureUsd`.
-4. **`<RecallDeltaTable />`**: Renders matched safety enforcement notices across the `54,544` CPSC, FDA, and Health Canada records.
-
-### Trust-Adaptive Theme Tokens (`resolveTrustTheme`)
-- **`sovereign`** (`score >= 75` / `ALLOW_BOUNDED` / `PASS_PRELIMINARY`): Border `#3ddc97`, Accent `#00B5E2`, Surface `#07090D`.
-- **`sandbox`** (`score 60..74` / `CONDITIONAL_SANDBOX_ONLY` / `CONDITIONAL_HUMAN_REVIEW`): Border `#FF7B00`, Accent `#FF7B00`, Surface `#0b0d13`.
-- **`quarantine`** (`score < 60` / `HALT_HIGH_RISK` / `HALT_FATAL_DISQUALIFIER`): Border `#f43f5e`, Accent `#fb7185`, Surface `#12080c`.
-
----
-
-## 3. Canonical Data, Pricing & Ledger Locks (Zero Drift Allowed)
-
-1. **RecallRadar Corpus Count:** Always cite **`54,544 normalized CPSC, FDA & Health Canada recall records`**. Never re-introduce the stale `21,812` September snapshot split.
-2. **RecallRadar Locked Pricing:**
-   - Machine `x402` on Base (`eip155:8453`): `$0.05` USDC (feed) / `$0.10` USDC (match)
-   - Self-Serve Signed Recall Match Report: `$30` USD (Stripe)
-   - RecallGuard Shield (Continuous Monitoring): `$99/mo`
-   - Enterprise Data License: `$2,400/yr` USD
-3. **BidShield Locked Price Ladder:**
-   - **`$299` USD** (Pilot) · **`$499` USD** (Standard 19-Column Compliance Matrix) · **`$999` USD** (Full Multi-Volume Proposal Audit). Never quote `$149` or `$99/$249`.
-4. **SkillProof Status:** Pre-audit index (`28` repositories) and `/api/skillproof/status` are live and free for A2A/MCP verification; commercial paid audit tier remains parked pending operator ruling.
-5. **Ledger Honesty:** `0` outside paying customers; `1` operator self-test settled on Base block `51961194` (`tx: 0xf3919e8c55a4e7163cb10e88baa1d4b183d861ff379a54d0d001d932a6325999`).
-
-- **Machine-Executable Business Plan & 5-Stage Workflow DAG**: https://www.nanoempireai.com/.well-known/workflow-plan.json
-- **System Manifesto Surface**: https://www.nanoempireai.com/manifesto
+## Done Means
+- Build & relevant tests pass (`exit 0`)
+- Live deploy verified by content-grep (never bare HTTP `200`)
+- `@verifier` posts `[ACCEPTED]` with exact file:line & command output.
