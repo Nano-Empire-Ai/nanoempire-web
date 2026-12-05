@@ -1,87 +1,16 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-05",
   "rolling_window_days": 7,
   "summary": {
-    "total_recalls_indexed": 25,
+    "total_recalls_indexed": 0,
     "recent_recalls_count": 0,
-    "total_mcp_repos_audited": 67,
+    "total_mcp_repos_audited": 69,
     "recent_audits_count": 14,
     "quarantined_records_count": 2
   },
   "recent_recalls": [],
-  "high_exposure_recalls": [
-    {
-      "recall_id": 11074,
-      "recall_number": "27109",
-      "recall_date": "2026-11-25",
-      "title": "Zenara Recalls 4-in-1 Plug in Steadfast Haven Carbon Monoxide (CO) and Natural Gas Detectors Due to Risk of Serious Injury or Death from Failure to Alert Consumers to Hazardous Levels of Gas and CO",
-      "product_name": "4-in-1 Plug in Steadfast Haven CO and natural gas detectors",
-      "units_affected": "About 210,410",
-      "hazard_summary": "The detectors can fail to alert consumers to the presence of hazardous levels of CO posing a risk of serious injury or death.",
-      "injuries_reported": "The firm has received one report of the detector failing to alarm in the presence of carbon monoxide leak. No injuries have been reported.",
-      "retailers": "Sold Online At:\ntruststeadfast.com from February 2026 through September 2026 for between $48 and $70.",
-      "remedy": "Consumers should contact Zenara immediately for a free replacement and continue to use the recalled detectors until they install the replacement. Consumers will be asked to register at www.truststeadfast.com/pages/recall, write in permanent marker the word \u201cRECALLED\u201d and their initials on the product and upload a photograph of the marked product to the registration page. Once registration is confirmed, consumers should dispose of the product in their household trash.",
-      "cpsc_url": "https://cpsc.gov/Recalls/2027/Zenara-Recalls-4-in-1-Plug-in-Steadfast-Haven-Carbon-Monoxide-CO-and-Natural-Gas-Detectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Hazardous-Levels-of-Gas-and-CO",
-      "scanner_cta_url": "https://www.nanoempireai.com/recall-report"
-    },
-    {
-      "recall_id": 11068,
-      "recall_number": "27096",
-      "recall_date": "2026-11-19",
-      "title": "CHE-US Recalls Magnetic Robot Toys Due to Risk of Serious Injury or Death from Magnet Ingestion; Violate Mandatory Standard for Toys",
-      "product_name": "CHE-US Magnetic Robot Toys",
-      "units_affected": "About 101,282",
-      "hazard_summary": "The recalled magnetic stick figures violate the mandatory standard for toys because when pulled apart, the figures\u2019 arms and legs liberate high-powered magnets posing an ingestion hazard to children. When high-powered magnets are swallowed, the ingested magnets can attract each other, or other metal objects, and become lodged in the digestive system. This can result in perforations, twisting, and/or blockage of the intestines, blood poisoning and death.",
-      "injuries_reported": "None reported.",
-      "retailers": "Sold Online At:\nAmazon.com from April 2025 through August 2026 for between t $9 and $18.",
-      "remedy": "Consumers should stop using the stick figures immediately, take them away from children and contact CHE-US for a full refund. Consumers will be asked to send a photo of the toys in the trash to CHE-USMagneticRobotToysRecall@outlook.com. Consumers should then dispose of the recalled product.",
-      "cpsc_url": "https://cpsc.gov/Recalls/2027/CHE-US-Recalls-Magnetic-Robot-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Magnet-Ingestion-Violate-Mandatory-Standard-for-Toys",
-      "scanner_cta_url": "https://www.nanoempireai.com/recall-report"
-    },
-    {
-      "recall_id": 11066,
-      "recall_number": "27090",
-      "recall_date": "2026-11-19",
-      "title": "Hultafors Group North America Recalls Lighted Portfolios, Angle Locators, Calipers and Calculators Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Mandatory Standard for Consumer Products with Button Cell Batteries",
-      "product_name": "Custom Leather Craft (CLC) Lighted Portfolio, Johnson Level & Tool (Johnson Level) Digital Angle Locator, Digital Caliper and Building Calculator",
-      "units_affected": "About 229,430",
-      "hazard_summary": "The various trade tools violate the mandatory safety standard for consumer products with button cell and coin batteries because the button batteries can be accessed easily by children, posing an ingestion hazard. Additionally, the packaging and product do not have the warnings required under\u202fReese\u2019s Law. When button cell or coin batteries are swallowed, the ingested batteries can cause serious injuries, internal chemical burns and death.",
-      "injuries_reported": "None reported",
-      "retailers": "The Johnson Level Digital Angle Locator, Digital Caliper and Building Calculator were sold at Lowe\u2019s Home Improvement, Menards, W.W. Grainger, True Value Hardware and other hardware stores nationwide and online at Amazon.com from February 2023 through November 2026 between $64 and $400. The CLC Lighted Portfolio and Johnson Level 7\u201d Digital Angle Locator and Ruler were sold at Lowe\u2019s Home Improvement, Menards, W.W. Grainger, True Value Hardware and other hardware stores nationwide and online at Amazon.com from March 2024 through November 2026 between $45 and $55.",
-      "remedy": "Consumers should stop using the recalled trade tools immediately, place them in an area inaccessible to children and contact Hultafors Group North America. To obtain a refund, consumers will be asked to upload a photograph of the product at  www.HG2026.expertinquiry.com and certify that the product has been disposed of and will no longer be used. Upon verification, consumers will receive the retail price, as shown in table below in the form of a virtual Visa gift card. The virtual Visa gift card may be redeemed at any establishment that accepts Visa.\n\nNote: Button cell batteries are hazardous. Batteries should be disposed of or recycled by following local hazardous waste procedures.",
-      "cpsc_url": "https://cpsc.gov/Recalls/2027/Hultafors-Group-North-America-Recalls-Lighted-Portfolios-Angle-Locators-Calipers-and-Calculators-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Mandatory-Standard-for-Consumer-Products-with-Button-Cell-Batteries",
-      "scanner_cta_url": "https://www.nanoempireai.com/recall-report"
-    },
-    {
-      "recall_id": 11060,
-      "recall_number": "27082",
-      "recall_date": "2026-11-12",
-      "title": "Allstar Recalls Sharper Image Tabletop and Infinity Fire Pits Due to Risk of Serious Injury from Burn and Fire Hazards",
-      "product_name": "Sharper Image Tabletop Fire Pits and Sharper Image Tabletop Infinity Fire Pits",
-      "units_affected": "About 265,000",
-      "hazard_summary": "Ignited flammable liquid can escape from the recalled fire pits or trigger flame jetting from the fuel containers, posing a risk of serious injury from burn and fire hazards.",
-      "injuries_reported": "The firm has received four reports of ignited fuel escaping from the unit during use, resulting in four injuries including third and fourth degree burns to multiple body parts.",
-      "retailers": "Ace Hardware, Burlington, Home Depot, Lowe\u2019s, Kohl\u2019s, Marshalls, Nordstrom, Rite Aid, Target, TJ Maxx, Walgreens, Walmart and other retailers nationwide, and online, including Amazon.com and Hsn.com from January 2023 through June 2026 for between $30 and $50.",
-      "remedy": "Consumers should stop using the recalled fire pits immediately and contact Allstar for a full refund. Consumers will be asked to register at www.firepitrecall.expertinquiry.com, write \u201cRECALLED \u2013 DO NOT USE\u201d in permanent marker, and submit three photographs following the instructions on Allstar\u2019s recall page. After registration is confirmed, consumers should dispose of any remaining fuel in accordance with local hazardous-waste requirements and discard the recalled fire pits safely.",
-      "cpsc_url": "https://www.cpsc.gov/Recalls/2027/Allstar-Recalls-Sharper-Image-Tabletop-and-Infinity-Fire-Pits-Due-to-Risk-of-Serious-Injury-from-Burn-and-Fire-Hazards",
-      "scanner_cta_url": "https://www.nanoempireai.com/recall-report"
-    },
-    {
-      "recall_id": 11054,
-      "recall_number": "27072",
-      "recall_date": "2026-11-05",
-      "title": "Baby Brezza Enterprises Recalls SuperFast Sterilizer Dryers Due to Overheating and Burn Hazards",
-      "product_name": "SuperFast Sterilizer Dryers",
-      "units_affected": "About 29,000 (In addition, about 4,500 were sold in Canada)",
-      "hazard_summary": "The recalled sterilizer dryers can overheat when plugged in and operating, posing a risk of injury from a burn hazard if the surface is handled.",
-      "injuries_reported": "The firm has received 32 reports of the sterilizer dryers overheating or the plastic housing melting. No injuries have been reported.",
-      "retailers": "TJ Maxx and Marshall\u2019s storesnationwide and online at babybrezza.com, target.com and babylist.com from January 2024 through October 2026 for between $160 and $180.",
-      "remedy": "Consumers should stop using the recalled sterilizer dryers immediately and contact Baby Brezza Enterprises for a free replacement sterilizer dryer, including shipping at no cost to the consumer. Consumers will be asked to register at https://babybrezza.com/pages/about?view=v3-recalls, complete the recall form, unplug the product, cut the power cord to destroy the sterilizer dryer and upload photos. Send photos of the model number on the label of the dryer the destroyed appliance and the return authorization number to recall@babybrezza.com. After uploading the photos, consumers should dispose of the recalled sterilizer dryers in accordance with local and state ordinances.",
-      "cpsc_url": "https://www.cpsc.gov/Recalls/2027/Baby-Brezza-Enterprises-Recalls-SuperFast-Sterilizer-Dryers-Due-to-Overheating-and-Burn-Hazards",
-      "scanner_cta_url": "https://www.nanoempireai.com/recall-report"
-    }
-  ],
+  "high_exposure_recalls": [],
   "recent_mcp_audits": [
     {
       "repo": "pascalorg/editor",
@@ -104,6 +33,16 @@
       "governance_gaps_count": 0
     },
     {
+      "repo": "chrisryugj/kordoc",
+      "stars": 3235,
+      "score": 98,
+      "tree_sha": "cb5a371d962b",
+      "preaudit_id": "SP-64A2520336B8BBA7",
+      "surface_summary": "Scanned 4 entrypoints (src/cli.ts, src/mcp.ts); 0 static execution sinks and full governance hygiene verified.",
+      "findings_count": 0,
+      "governance_gaps_count": 0
+    },
+    {
       "repo": "brightdata/brightdata-mcp",
       "stars": 2770,
       "score": 69,
@@ -122,26 +61,6 @@
       "surface_summary": "Scanned 4 entrypoints (src/main/index.ts, src/main/sentry.ts); 2 line-cited sinks incl. SHELL_EXEC_SURFACE at src/main/index.ts:L758.",
       "findings_count": 2,
       "governance_gaps_count": 0
-    },
-    {
-      "repo": "IncarnaMind/IncarnaMind",
-      "stars": 861,
-      "score": 98,
-      "tree_sha": "658728267082",
-      "preaudit_id": "SP-8BBFE24D3ADB09A3",
-      "surface_summary": "Scanned 4 entrypoints (src/main/ipc.ts, src/main/log.ts); 0 static execution sinks and full governance hygiene verified.",
-      "findings_count": 0,
-      "governance_gaps_count": 0
-    },
-    {
-      "repo": "metorial/metorial-platform",
-      "stars": 221,
-      "score": 92,
-      "tree_sha": "81c3a5dfb518",
-      "preaudit_id": "SP-CA5A369693734C2B",
-      "surface_summary": "Scanned 4 entrypoints (control/index.ts, src/control/src/main.ts); 0 static shell/eval sinks; 1 governance gaps flagged.",
-      "findings_count": 0,
-      "governance_gaps_count": 1
     },
     {
       "repo": "paiml/paiml-mcp-agent-toolkit",
@@ -192,6 +111,16 @@
       "surface_summary": "Scanned 4 entrypoints (apps/crm-api/src/main.ts, apps/rental-api/src/main.ts); 2 line-cited sinks incl. ENV_SECRET_EXPOSURE at apps/crm-api/src/main.ts:L12.",
       "findings_count": 2,
       "governance_gaps_count": 1
+    },
+    {
+      "repo": "haymon-ai/dbmcp",
+      "stars": 33,
+      "score": 98,
+      "tree_sha": "81b78c67c894",
+      "preaudit_id": "SP-523318D00DAFAFA8",
+      "surface_summary": "Scanned 4 entrypoints (src/main.rs, crates/cli/src/cli.rs); 0 static execution sinks and full governance hygiene verified.",
+      "findings_count": 0,
+      "governance_gaps_count": 0
     },
     {
       "repo": "echelongraph/echelongraph-mcp",

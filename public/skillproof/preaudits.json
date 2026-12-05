@@ -1,9 +1,9 @@
 {
   "schema": "https://www.nanoempireai.com/skillproof/preaudits.v1.json",
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "quality_gate_policy": "Requires >=1 sampled code entrypoint (sampled_source_files) AND line-cited static/governance findings; stub/list-only repos quarantined.",
-  "total_repos_audited": 67,
+  "total_repos_audited": 69,
   "certification_endpoint": "https://www.nanoempireai.com/skillproof",
   "changelog_url": "https://www.nanoempireai.com/changelog.json",
   "status_url": "https://www.nanoempireai.com/status.json",
@@ -602,6 +602,26 @@
       "preaudit_id": "SP-153DE7CFFE92C09A",
       "audited_at": "2026-11-03",
       "surface_summary": "Scanned 4 entrypoints (src/FastMCP.ts, src/auth/index.ts); 4 line-cited sinks incl. SHELL_EXEC_SURFACE at src/FastMCP.ts:L119."
+    },
+    {
+      "repo": "chrisryugj/kordoc",
+      "stars": 3235,
+      "branch": "main",
+      "tree_sha": "cb5a371d962b",
+      "license": "MIT",
+      "total_files_in_repo": 1465,
+      "sampled_source_files": [
+        "src/cli.ts",
+        "src/mcp.ts",
+        "src/index.ts",
+        "src/cli/batch.ts"
+      ],
+      "skillproof_score": 98,
+      "governance_gaps": [],
+      "code_surface_findings": [],
+      "preaudit_id": "SP-64A2520336B8BBA7",
+      "audited_at": "2026-12-05",
+      "surface_summary": "Scanned 4 entrypoints (src/cli.ts, src/mcp.ts); 0 static execution sinks and full governance hygiene verified."
     },
     {
       "repo": "jgravelle/jcodemunch-mcp",
@@ -1904,6 +1924,26 @@
       "preaudit_id": "SP-A3C7A7D3192C6D83",
       "audited_at": "2026-12-04",
       "surface_summary": "Scanned 4 entrypoints (apps/crm-api/src/main.ts, apps/rental-api/src/main.ts); 2 line-cited sinks incl. ENV_SECRET_EXPOSURE at apps/crm-api/src/main.ts:L12."
+    },
+    {
+      "repo": "haymon-ai/dbmcp",
+      "stars": 33,
+      "branch": "master",
+      "tree_sha": "81b78c67c894",
+      "license": "MIT",
+      "total_files_in_repo": 667,
+      "sampled_source_files": [
+        "src/main.rs",
+        "crates/cli/src/cli.rs",
+        "crates/cli/src/lib.rs",
+        "crates/cli/src/args.rs"
+      ],
+      "skillproof_score": 98,
+      "governance_gaps": [],
+      "code_surface_findings": [],
+      "preaudit_id": "SP-523318D00DAFAFA8",
+      "audited_at": "2026-12-05",
+      "surface_summary": "Scanned 4 entrypoints (src/main.rs, crates/cli/src/cli.rs); 0 static execution sinks and full governance hygiene verified."
     },
     {
       "repo": "xuzhougeng/WispStudy",
