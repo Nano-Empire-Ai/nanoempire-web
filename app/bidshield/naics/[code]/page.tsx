@@ -72,11 +72,11 @@ export async function generateMetadata({ params }: NAICSPageProps): Promise<Meta
 
   return {
     title: `NAICS ${code} — ${data.title} | BidShield Compliance Triage`,
-    description: `${data.description} Instant $99 pre-bid risk audit. Identify disqualifying clauses before you bid.`,
+    description: `${data.description} Pre-bid compliance pilot ($299 USD) and full 19-column matrix ($499 USD). Identify disqualifying clauses before you bid.`,
     alternates: { canonical: `/bidshield/naics/${code}` },
     openGraph: {
       title: `BidShield — NAICS ${code} Compliance Triage`,
-      description: `Pre-bid risk audit for ${data.title}. $99/$249/$499 tiers.`,
+      description: `Pre-bid risk audit for ${data.title}. $299 Pilot / $499 Full Matrix / $999/mo Retainer.`,
     },
   };
 }
@@ -97,8 +97,8 @@ export default async function NAICSDetailPage({ params }: NAICSPageProps) {
           <Link href="/bidshield" className="flex items-center gap-2 text-[#8C92A4] hover:text-white transition-colors text-sm font-mono">
             <ArrowLeft size={16} /> BidShield Index
           </Link>
-          <Link href="/bidshield/triage" className="text-xs font-mono font-bold bg-[#00B5E2] text-black px-3 py-1.5 rounded hover:bg-[#00B5E2]/90">
-            Run Triage ($99)
+          <Link href="/api/checkout?tier_id=bidshield-299" className="text-xs font-mono font-bold bg-[#00B5E2] text-black px-3 py-1.5 rounded hover:bg-[#00B5E2]/90">
+            Start Pilot ($299)
           </Link>
         </div>
       </nav>
@@ -180,9 +180,9 @@ export default async function NAICSDetailPage({ params }: NAICSPageProps) {
           <h2 className="text-lg font-bold text-white mb-6">Pre-Bid Triage Tiers</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: 'Tier 1 — Urgent Triage', price: '$99 USD', timing: '< 72 Hours', features: ['Disqualifier clause scan', 'Pass/fail matrix', 'Risk heatmap', 'Go/No-Go recommendation'], popular: false },
-              { name: 'Tier 2 — Full Compliance Matrix', price: '$249 USD', timing: '5 Business Days', features: ['All Tier 1 +', 'Clause-by-clause response guide', 'Past performance mapping', 'Cost realism analysis', 'Technical compliance checklist'], popular: true },
-              { name: 'Tier 3 — Multi-Doc Suite', price: '$499 USD', timing: '10 Business Days', features: ['All Tier 2 +', 'Addenda & amendment tracking', 'Subcontractor flow-down', 'Protest risk assessment', 'Debrief preparation kit'], popular: false },
+              { name: 'Tier 1 — Pre-Bid Pilot', price: '$299 USD', timing: '< 72 Hours', href: '/api/checkout?tier_id=bidshield-299', features: ['Disqualifier clause scan', 'Pass/fail matrix', 'Risk heatmap', 'Go/No-Go recommendation'], popular: false },
+              { name: 'Tier 2 — Full 19-Column Matrix', price: '$499 USD', timing: '5 Business Days', href: '/api/checkout?tier_id=bidshield-499', features: ['All Tier 1 +', 'Clause-by-clause response guide', 'Past performance mapping', 'Cost realism analysis', 'Technical compliance checklist'], popular: true },
+              { name: 'Tier 3 — Proposal Retainer', price: '$999/mo', timing: 'Ongoing Support', href: '/api/checkout?tier_id=bidshield-999', features: ['All Tier 2 +', 'Addenda & amendment tracking', 'Subcontractor flow-down', 'Protest risk assessment', 'Debrief preparation kit'], popular: false },
             ].map((tier, idx) => (
               <div key={idx} className={`rounded-2xl p-6 border flex flex-col justify-between transition-all ${tier.popular ? 'border-[#00B5E2] bg-[#0f1423] shadow-2xl shadow-[#00B5E2]/10 relative' : 'border-[#8C92A4]/20 bg-[#07090D]'}`}>
                 {tier.popular && (
@@ -206,7 +206,7 @@ export default async function NAICSDetailPage({ params }: NAICSPageProps) {
                   </ul>
                 </div>
                 <Link
-                  href="/bidshield/triage"
+                  href={tier.href}
                   className={`w-full py-3 rounded font-bold text-center transition-colors ${tier.popular ? 'bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90' : 'bg-[#00B5E2]/10 text-[#00B5E2] border border-[#00B5E2]/30 hover:bg-[#00B5E2]/20'}`}
                 >
                   Start {tier.name.split('—')[0].trim()} →
@@ -225,10 +225,10 @@ export default async function NAICSDetailPage({ params }: NAICSPageProps) {
             Don't let a missed clause cost you the contract. Run BidShield triage before you submit.
           </p>
           <Link 
-            href="/bidshield/triage"
+            href="/api/checkout?tier_id=bidshield-299"
             className="inline-flex items-center gap-2 bg-[#00B5E2] text-black font-bold px-8 py-4 rounded-lg text-lg hover:bg-[#00B5E2]/90 transition-colors"
           >
-            <Shield size={20} /> Run Triage Now — $99 USD
+            <Shield size={20} /> Start Pre-Bid Pilot — $299 USD
           </Link>
         </section>
       </div>

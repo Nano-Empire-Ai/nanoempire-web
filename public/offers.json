@@ -7,9 +7,9 @@
   "paper_mode": false,
   "corpus_version": "2026.11.09-v1",
   "records_indexed": 54544,
-  "tenders_indexed": 882,
-  "mcp_repos_indexed": 28,
-  "updated": "2026-11-09T15:00:00Z",
+  "tenders_indexed": 875,
+  "mcp_repos_indexed": 65,
+  "updated": "2026-12-04T23:40:48Z",
   "next_refresh": "2026-11-10T08:00:00Z",
   "honest_ledger_status": {
     "outside_paying_customers": 0,
@@ -47,11 +47,10 @@
     },
     {
       "id": "recallradar-monitoring",
-      "name": "RecallRadar Continuous Monitoring (RecallGuard Shield)",
-      "description": "SUPPORTS: Monthly re-scan + webhook/email expansion alerts across 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) safety recall records.",
-      "price_usd": 99,
-      "price_micro_usd": 99000000,
-      "currency": "USD",
+      "name": "RecallRadar Continuous Monitoring (Merchant Shield)",
+      "description": "SUPPORTS: Monthly re-scan + webhook/email expansion alerts across 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) safety recall records ($99 CAD/mo).",
+      "price_cad": 99,
+      "currency": "CAD",
       "interval": "monthly",
       "rail": "stripe",
       "payment_link": "https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e",
@@ -105,7 +104,7 @@
     {
       "id": "bidshield-pilot",
       "name": "BidShield Pre-Bid Compliance Pilot (Upwork / Stripe)",
-      "description": "SUPPORTS: 5-gate fatal disqualifier scan, missing annexes checklist, Stop/Go recommendation, and preliminary JSON gate at POST /api/bidshield/gate across 882 federal solicitations.",
+      "description": "SUPPORTS: 5-gate fatal disqualifier scan, missing annexes checklist, Stop/Go recommendation, and preliminary JSON gate at POST /api/bidshield/gate across 875 federal solicitations.",
       "price_usd": 299,
       "price_micro_usd": 299000000,
       "currency": "USD",
@@ -194,19 +193,6 @@
       "payment_link": "https://buy.stripe.com/9B6cN69Y86r59ur77WfAc0o",
       "method": "STRIPE_CHECKOUT",
       "capability": "enterprise-data-license",
-      "status": "live"
-    },
-    {
-      "id": "recallradar-kids-dataset",
-      "name": "RecallRadar Kids & Infant Safety Dataset",
-      "description": "Curated, normalized high-severity recall dataset covering children's products, cribs, strollers, toys, and infant pharmaceuticals.",
-      "price_usd": 49,
-      "price_micro_usd": 49000000,
-      "currency": "USD",
-      "rail": "stripe",
-      "payment_link": "https://buy.stripe.com/6oU14o6LW8zd5ebgIwfAc0p",
-      "method": "STRIPE_CHECKOUT",
-      "capability": "data-service",
       "status": "live"
     }
   ]

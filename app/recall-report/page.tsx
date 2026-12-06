@@ -286,7 +286,7 @@ export default function RecallReportPage() {
                     <ShieldAlert className="w-6 h-6 text-rose-400 mb-3" />
                     <h3 className="text-lg font-semibold mb-1 text-rose-100">RecallGuard Shield</h3>
                     <p className="text-neutral-400 text-xs mb-4">Daily automated sync across US & Canada safety registries. Instant alert webhooks on new bans.</p>
-                    <div className="text-2xl font-bold mb-4 text-white">$99 <span className="text-xs text-neutral-500 font-normal">USD /mo</span></div>
+                    <div className="text-2xl font-bold mb-4 text-white">$99 <span className="text-xs text-neutral-500 font-normal">CAD /mo</span></div>
                   </div>
                   <a 
                     href="https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e"
@@ -307,10 +307,10 @@ export default function RecallReportPage() {
                     <div className="text-2xl font-bold mb-4">$2,400 <span className="text-xs text-neutral-500 font-normal">USD /yr</span></div>
                   </div>
                   <a 
-                    href="mailto:licensing@nanoempireai.com?subject=RecallRadar%20Enterprise%20Data%20License%20Inquiry"
+                    href="/api/checkout?tier_id=recallradar-core"
                     className="w-full border border-neutral-700 hover:border-neutral-500 text-white py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 text-center"
                   >
-                    Contact Licensing ($2,400/yr)
+                    Subscribe Data License ($2,400/yr)
                   </a>
                 </div>
               </div>

@@ -185,9 +185,9 @@ export default function BidShieldIndexPage() {
           <h2 className="text-2xl font-bold text-white mb-8 text-center">Triage Tiers</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: 'Tier 1 — Urgent Triage', price: '$99 USD', timing: '24-Hour Turnaround', features: ['Disqualifier clause scan', 'Pass/fail matrix', 'Risk heatmap', 'Go/No-Go recommendation'], cta: 'Start Urgent Triage ($99)', popular: false },
-              { name: 'Tier 2 — Full Compliance Matrix', price: '$249 USD', timing: '48-Hour Turnaround', features: ['All Tier 1 +', 'Clause-by-clause response guide', 'Past performance mapping', 'Cost realism analysis', 'Technical compliance checklist'], cta: 'Start Full Matrix ($249)', popular: true },
-              { name: 'Tier 3 — Multi-Doc Suite', price: '$499 USD', timing: '72-Hour Turnaround', features: ['All Tier 2 +', 'Addenda & amendment tracking', 'Subcontractor flow-down', 'Protest risk assessment', 'Debrief preparation kit'], cta: 'Start Multi-Doc ($499)', popular: false },
+              { name: 'Tier 1 — Compliance Pilot', price: '$299 USD', timing: '<24-Hour Turnaround', features: ['Disqualifier clause scan', 'Pass/fail matrix', 'Risk heatmap', 'Go/No-Go recommendation'], cta: 'Start Pilot ($299)', href: '/api/checkout?tier_id=bidshield-299', popular: false },
+              { name: 'Tier 2 — 19-Column Matrix', price: '$499 USD', timing: '<24-Hour Turnaround', features: ['All Tier 1 +', 'Full 19-column compliance matrix', 'SOW & Basis of Payment cross-check', 'Clause-by-clause response guide', 'Technical compliance checklist'], cta: 'Order 19-Column Matrix ($499)', href: '/api/checkout?tier_id=bidshield-499', popular: true },
+              { name: 'Tier 3 — Proposal Retainer', price: '$999/mo', timing: 'Multi-Amendment & Red-Team', features: ['All Tier 2 +', 'Addenda & amendment tracking', 'Subcontractor flow-down', 'Executive red-team audit', 'Remediation & debrief kit'], cta: 'Start Retainer ($999/mo)', href: '/api/checkout?tier_id=bidshield-999', popular: false },
             ].map((tier, idx) => (
               <div key={idx} className={`rounded-2xl p-6 border flex flex-col justify-between transition-all ${tier.popular ? 'border-[#00B5E2] bg-[#0f1423] shadow-2xl shadow-[#00B5E2]/10 relative' : 'border-[#8C92A4]/20 bg-[#07090D]'}`}>
                 {tier.popular && (
@@ -210,12 +210,12 @@ export default function BidShieldIndexPage() {
                     ))}
                   </ul>
                 </div>
-                <Link
-                  href="/bidshield/triage"
+                <a
+                  href={tier.href}
                   className={`w-full py-3 rounded font-bold text-center transition-colors ${tier.popular ? 'bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90' : 'bg-[#00B5E2]/10 text-[#00B5E2] border border-[#00B5E2]/30 hover:bg-[#00B5E2]/20'}`}
                 >
                   {tier.cta} →
-                </Link>
+                </a>
               </div>
             ))}
           </div>

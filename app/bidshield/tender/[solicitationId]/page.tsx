@@ -396,10 +396,10 @@ export default async function TenderDetailPage({ params }: TenderPageProps) {
                 </a>
 
                 <a
-                  href={`/api/checkout?tier_id=bidshield-jv-1500&solicitation_id=${encodeURIComponent(tender.solicitation_id)}`}
+                  href={`/api/checkout?tier_id=bidshield-499&solicitation_id=${encodeURIComponent(tender.solicitation_id)}`}
                   className="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-mono py-2 px-3 rounded-xl transition text-[11px]"
                 >
-                  <span>IFR / PSIB Joint-Venture Compliance Pack ($1,500) →</span>
+                  <span>Full 19-Column Compliance Matrix + SOW ($499) →</span>
                 </a>
               </div>
 
