@@ -11,7 +11,15 @@
 - **ExO (`SCALE` + `IDEAS`) Surface Mapping:**
   - **Staff on Demand & Algorithms:** `POST /api/mcp` (`jev_causal_entropy_router`) scores candidate agent steps and recommends deterministic verification gates (`/api/skillproof/status`, `/api/bidshield/gate`, `/api/x402/guard`).
   - **Community & Crowd Leaderboard:** Publicly ranked pre-audit leaderboard at `https://www.nanoempireai.com/skillproof/leaderboard.json` (`30` pre-audited repos scored by `skillproof_score` and `optionality_delta_bps`).
-  - **Fail-Closed Honesty Latch:** All canonical locks remain immutable (`54,544` recall records, `853` live CanadaBuys tenders, `$299 / $499 / $999` BidShield, `$499` Zero-PHI HealthShield, `0` outside paying customers, `1` operator self-test on Base block `51961194`).
+  - **Fail-Closed Honesty Latch:** All canonical locks remain immutable (`54,544` recall records, `875` live CanadaBuys tenders, `$299 / $499 / $999` BidShield, `0` outside paying customers, `1` operator self-test on Base block `51961194`).
+
+---
+
+## Update: December 4, 2026 — High-Volume Micro-Traffic Confirmed; MPP Identity Primitives Expand
+
+- **x402 Micro-Traffic Reality Check (`SIG-2026-12-04-X402-MICRO`):** BeInCrypto's State of AI Agent Payments 2026 (sample of ~35 days) recorded nearly 6.5 million transactions on the x402 protocol moving less than $120,000 total (average payment ~1.9 cents; more than 90% worth less than one cent). Dominant uses include paid web searches, airline reward seat availability checks, token data, and small software tasks. Report flags safety risks, limited evidence of institutional adoption, and concentration patterns (e.g., bursts from limited addresses). Confirms high transaction counts continue to reflect sub-cent micro-traffic rather than scaled commercial value (`optionality_delta_bps: +95`, `SPAR: external_noise`).
+- **MPP Expanded Identity Primitives (`SIG-2026-12-04-MPP-IDENTITY`, November 11, 2026):** Machine Payments Protocol (MPP, Stripe + Tempo) expanded identity support in mppx. Any identity protocol can run alongside the core payment flow (verified email OTP, World ID, API keys, or custom verifiers). Callers are checked before price terms are shown; unauthenticated requests receive a standard response without payment details. Payments remain unchanged with or without identity. Strengthens the identity layer for agent callers prior to settlement (`optionality_delta_bps: +340`, `SPAR: external_noise`).
+- **Protocol Continuity & Binding Constraints:** No material new volume, governance, or major-player announcements alter the prior baseline (x402 Foundation under Linux Foundation; A2A under AAIF; Visa Intelligent Commerce / Agentic Ready; Mastercard AP4M pilots; AP2/Gemini Tasks). Identity-to-trust translation, non-repudiable pre-payment verification, and deterministic pre-action compliance remain the binding constraints to higher-value autonomous activity. Canonical locks unchanged.
 
 ---
 
