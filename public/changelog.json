@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-07",
   "rolling_window_days": 7,
   "summary": {
     "total_recalls_indexed": 25,
     "recent_recalls_count": 6,
-    "total_mcp_repos_audited": 71,
+    "total_mcp_repos_audited": 73,
     "recent_audits_count": 16,
     "quarantined_records_count": 2
   },
@@ -253,6 +253,16 @@
       "governance_gaps_count": 0
     },
     {
+      "repo": "ZIZKA-AI-SL/ZizkaDB",
+      "stars": 167,
+      "score": 90,
+      "tree_sha": "1b3329a529f1",
+      "preaudit_id": "SP-CAB5969C68889492",
+      "surface_summary": "Scanned 4 entrypoints (core/main.py, mcp/zizkadb_mcp/proxy.py); 3 line-cited sinks incl. ENV_SECRET_EXPOSURE at core/main.py:L121.",
+      "findings_count": 3,
+      "governance_gaps_count": 0
+    },
+    {
       "repo": "richarvey/OmniMem",
       "stars": 105,
       "score": 98,
@@ -321,16 +331,6 @@
       "surface_summary": "Scanned 4 entrypoints (src/index.ts, src/tools/get_cwe.ts); 3 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at src/index.ts:L282.",
       "findings_count": 3,
       "governance_gaps_count": 0
-    },
-    {
-      "repo": "ahpio/ahpd",
-      "stars": 22,
-      "score": 92,
-      "tree_sha": "5f61b2ed6c8b",
-      "preaudit_id": "SP-C15D65420A878CA5",
-      "surface_summary": "Scanned 4 entrypoints (tools/git.ts, tools/wait.ts); 0 static shell/eval sinks; 1 governance gaps flagged.",
-      "findings_count": 0,
-      "governance_gaps_count": 1
     }
   ]
 }

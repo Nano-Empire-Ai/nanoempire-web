@@ -1,9 +1,9 @@
 {
   "schema": "https://www.nanoempireai.com/skillproof/preaudits.v1.json",
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "quality_gate_policy": "Requires >=1 sampled code entrypoint (sampled_source_files) AND line-cited static/governance findings; stub/list-only repos quarantined.",
-  "total_repos_audited": 71,
+  "total_repos_audited": 73,
   "certification_endpoint": "https://www.nanoempireai.com/skillproof",
   "changelog_url": "https://www.nanoempireai.com/changelog.json",
   "status_url": "https://www.nanoempireai.com/status.json",
@@ -1580,6 +1580,51 @@
       "surface_summary": "Scanned 4 entrypoints (src/cli/mod.rs, src/mcp/mod.rs); 0 static execution sinks and full governance hygiene verified."
     },
     {
+      "repo": "ZIZKA-AI-SL/ZizkaDB",
+      "stars": 167,
+      "branch": "main",
+      "tree_sha": "1b3329a529f1",
+      "license": "AGPL-3.0",
+      "total_files_in_repo": 706,
+      "sampled_source_files": [
+        "core/main.py",
+        "mcp/zizkadb_mcp/proxy.py",
+        "mcp/zizkadb_mcp/server.py",
+        "scripts/reindex-events.py"
+      ],
+      "skillproof_score": 90,
+      "governance_gaps": [],
+      "code_surface_findings": [
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "core/main.py",
+          "line": 121,
+          "snippet": "os.getenv(\"DEV_API_KEY\", \"\"),"
+        },
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "mcp/zizkadb_mcp/server.py",
+          "line": 54,
+          "snippet": "_KEY = os.getenv(\"ZIZKADB_API_KEY\") or os.getenv(\"AGENTDB_API_KEY\") or \"\""
+        },
+        {
+          "id": "OUTBOUND_NETWORK_EGRESS",
+          "severity": "LOW",
+          "title": "External Network Egress Call",
+          "file": "mcp/zizkadb_mcp/server.py",
+          "line": 148,
+          "snippet": "urllib.request.urlopen(req, timeout=3)"
+        }
+      ],
+      "preaudit_id": "SP-CAB5969C68889492",
+      "audited_at": "2026-12-07",
+      "surface_summary": "Scanned 4 entrypoints (core/main.py, mcp/zizkadb_mcp/proxy.py); 3 line-cited sinks incl. ENV_SECRET_EXPOSURE at core/main.py:L121."
+    },
+    {
       "repo": "cyanheads/mcp-ts-core",
       "stars": 155,
       "branch": "main",
@@ -2181,6 +2226,59 @@
       "preaudit_id": "SP-32CD4FED10D82EAE",
       "audited_at": "2026-11-30",
       "surface_summary": "Scanned 4 entrypoints (src/index.ts, src/tools/get_cwe.ts); 3 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at src/index.ts:L282."
+    },
+    {
+      "repo": "tum-gis/3dcitydb-mcp-server",
+      "stars": 23,
+      "branch": "main",
+      "tree_sha": "3e9912850aa7",
+      "license": "Apache-2.0",
+      "total_files_in_repo": 133,
+      "sampled_source_files": [
+        "src/citydb_mcp/db.py",
+        "production/webui/cli.py",
+        "src/citydb_mcp/agent.py",
+        "src/citydb_mcp/doctor.py"
+      ],
+      "skillproof_score": 84,
+      "governance_gaps": [],
+      "code_surface_findings": [
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "src/citydb_mcp/db.py",
+          "line": 49,
+          "snippet": "\"password\": password if user else os.getenv(\"CITYDB_PASSWORD\"),"
+        },
+        {
+          "id": "UNBOUNDED_FS_WRITE",
+          "severity": "MEDIUM",
+          "title": "Filesystem Mutation / Deletion Sink",
+          "file": "production/webui/cli.py",
+          "line": 769,
+          "snippet": "stderr = open(os.devnull, \"w\", encoding=\"utf-8\")"
+        },
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "src/citydb_mcp/agent.py",
+          "line": 54,
+          "snippet": "api_key=os.getenv(\"OPENAI_API_KEY\"),"
+        },
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "src/citydb_mcp/doctor.py",
+          "line": 116,
+          "snippet": "password = os.environ.get(\"CITYDB_PASSWORD\")"
+        }
+      ],
+      "preaudit_id": "SP-8E57DD324BD5CD1F",
+      "audited_at": "2026-12-07",
+      "surface_summary": "Scanned 4 entrypoints (src/citydb_mcp/db.py, production/webui/cli.py); 4 line-cited sinks incl. ENV_SECRET_EXPOSURE at src/citydb_mcp/db.py:L49."
     },
     {
       "repo": "ahpio/ahpd",
