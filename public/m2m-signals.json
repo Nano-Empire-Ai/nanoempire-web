@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.nanoempireai.com/schemas/m2m-signals-v1.json",
   "title": "Nano Empire AI — Compounding M2M & Agent-Economy Signal Ledger",
-  "updated_at": "2026-12-06T15:45:00Z",
+  "updated_at": "2026-12-08T14:44:00Z",
   "canonical_invariants": {
     "outside_paying_customers": 0,
     "settled_self_tests": 1,
@@ -13,6 +13,76 @@
     "skillproof_commercial_status": "parked_pending_ruling"
   },
   "signals": [
+    {
+      "id": "SIG-2026-12-08-A2A-DOTNET-RC",
+      "date": "2026-12-08",
+      "protocol": "A2A (Agent2Agent)",
+      "category": "Developer Tooling & Interoperability",
+      "volume_or_metric": ".NET A2A client package reaches Release Candidate (feature-complete); hosting remains preview; gRPC binding added; security host validation",
+      "trust_identity_signal": "Strengthens cross-framework discovery and task delegation with RC-level security refinements under AAIF",
+      "skillproof_relevance": "Agent Cards can reference portable Ed25519 Trust Manifests for behavioral pre-delegation verification as tooling matures",
+      "bidshield_relevance": "Pre-action compliance gates remain essential before high-stakes A2A task delegation",
+      "optionality_delta_bps": 220,
+      "action_taken": "Indexed in Dec 8 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Microsoft Agent Framework blog (Dec 8, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-08-AWS-X402-MARKETPLACE",
+      "date": "2026-12-08",
+      "protocol": "x402 + AWS Bedrock AgentCore",
+      "category": "Cloud Marketplace Settlement Integration",
+      "volume_or_metric": "AgentCore Payments enables per-request x402 payments for eligible AWS Marketplace products via AWS Billing connector and scoped permissions (Nov 19 announcement)",
+      "trust_identity_signal": "Combines IAM agent/workload identity preview with payment; operator-set limits enforced",
+      "skillproof_relevance": "Increases demand for offline-verifiable Ed25519 manifests on Marketplace endpoints before autonomous spend",
+      "bidshield_relevance": "Deterministic pre-payment guards critical for cloud-billed agent purchases",
+      "optionality_delta_bps": 280,
+      "action_taken": "Indexed in Dec 8 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "TokenPost / AWS (Dec 8, 2026 coverage of Nov 19 announcement)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-07-XRPL-HUB",
+      "date": "2026-12-07",
+      "protocol": "x402 on XRPL",
+      "category": "Cross-Chain Volume Expansion",
+      "volume_or_metric": "17,061,331 tracked settlements; 211 merchants; 5,612 live services; ~$150k settled in XRP/RLUSD; ~$0.014 per 1k calls dominant",
+      "trust_identity_signal": "Multi-asset micropayments expand beyond primary EVM/Solana chains; still sub-dollar scale",
+      "skillproof_relevance": "New chain surfaces require commit-pinned Ed25519 behavioral verification before trust or payment",
+      "bidshield_relevance": "Resource-binding and pre-action checks apply across chains",
+      "optionality_delta_bps": 150,
+      "action_taken": "Indexed in Dec 8 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Wisevoter / TokenPost XRPL AI Hub snapshot (Dec 7, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-05-HEYOPEN-X402",
+      "date": "2026-12-05",
+      "protocol": "x402",
+      "category": "API Access Monetization",
+      "volume_or_metric": "HeyOpen developer API supports x402 for agents accessing 100+ models pay-per-request",
+      "trust_identity_signal": "Keyless pay-per-inference pattern; no traditional account required",
+      "skillproof_relevance": "High-frequency model endpoints amplify need for pre-payment SkillProof gates",
+      "bidshield_relevance": "Spend and resource controls before autonomous model requests",
+      "optionality_delta_bps": 190,
+      "action_taken": "Indexed in Dec 8 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "BitcoinWorld / Crypto.news (Dec 4-5, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-07-HACKEN-REPORT",
+      "date": "2026-12-07",
+      "protocol": "Multi-protocol (x402, MPP, AP2, ACP, TAP, Agent Pay)",
+      "category": "Security & Standards Landscape",
+      "volume_or_metric": "Hacken 2026 report details protocols, attack categories (binding, replay, overpayment), governance status, and missing shared spend-cap standard",
+      "trust_identity_signal": "Persistent identity and verification gaps; no universal spend limit field across providers",
+      "skillproof_relevance": "Reinforces necessity of non-repudiable Ed25519 Trust Manifests for pre-payment verification",
+      "bidshield_relevance": "Supports external deterministic compliance and spend gates outside the LLM",
+      "optionality_delta_bps": 310,
+      "action_taken": "Indexed in Dec 8 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Hacken State of Agentic Payments 2026 (Dec 7, 2026)",
+      "spar": "external_noise"
+    },
     {
       "id": "SIG-2026-12-04-X402-MICRO",
       "date": "2026-12-04",
