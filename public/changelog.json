@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-08",
   "rolling_window_days": 7,
   "summary": {
     "total_recalls_indexed": 25,
     "recent_recalls_count": 6,
-    "total_mcp_repos_audited": 73,
+    "total_mcp_repos_audited": 75,
     "recent_audits_count": 16,
     "quarantined_records_count": 2
   },
@@ -193,16 +193,6 @@
       "governance_gaps_count": 1
     },
     {
-      "repo": "qybaihe/bla",
-      "stars": 7319,
-      "score": 84,
-      "tree_sha": "37dddd421091",
-      "preaudit_id": "SP-B5517E3926740B54",
-      "surface_summary": "Scanned 4 entrypoints (src/cli.ts, src/index.ts); 2 line-cited sinks incl. SHELL_EXEC_SURFACE at src/mcp/server.ts:L1525.",
-      "findings_count": 2,
-      "governance_gaps_count": 0
-    },
-    {
       "repo": "chrisryugj/kordoc",
       "stars": 3235,
       "score": 98,
@@ -323,13 +313,23 @@
       "governance_gaps_count": 0
     },
     {
-      "repo": "echelongraph/echelongraph-mcp",
-      "stars": 26,
-      "score": 82,
-      "tree_sha": "b60efff7c19b",
-      "preaudit_id": "SP-32CD4FED10D82EAE",
-      "surface_summary": "Scanned 4 entrypoints (src/index.ts, src/tools/get_cwe.ts); 3 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at src/index.ts:L282.",
+      "repo": "gologinapp/gologin-mcp",
+      "stars": 24,
+      "score": 84,
+      "tree_sha": "14015f48b97e",
+      "preaudit_id": "SP-69E26C3B71D75606",
+      "surface_summary": "Scanned 2 entrypoints (src/index.ts, src/android.ts); 3 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at src/index.ts:L192.",
       "findings_count": 3,
+      "governance_gaps_count": 1
+    },
+    {
+      "repo": "tum-gis/3dcitydb-mcp-server",
+      "stars": 23,
+      "score": 84,
+      "tree_sha": "3e9912850aa7",
+      "preaudit_id": "SP-8E57DD324BD5CD1F",
+      "surface_summary": "Scanned 4 entrypoints (src/citydb_mcp/db.py, production/webui/cli.py); 4 line-cited sinks incl. ENV_SECRET_EXPOSURE at src/citydb_mcp/db.py:L49.",
+      "findings_count": 4,
       "governance_gaps_count": 0
     }
   ]

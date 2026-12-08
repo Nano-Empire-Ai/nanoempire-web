@@ -1,9 +1,9 @@
 {
   "schema": "https://www.nanoempireai.com/skillproof/preaudits.v1.json",
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "quality_gate_policy": "Requires >=1 sampled code entrypoint (sampled_source_files) AND line-cited static/governance findings; stub/list-only repos quarantined.",
-  "total_repos_audited": 73,
+  "total_repos_audited": 75,
   "certification_endpoint": "https://www.nanoempireai.com/skillproof",
   "changelog_url": "https://www.nanoempireai.com/changelog.json",
   "status_url": "https://www.nanoempireai.com/status.json",
@@ -2228,6 +2228,51 @@
       "surface_summary": "Scanned 4 entrypoints (src/index.ts, src/tools/get_cwe.ts); 3 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at src/index.ts:L282."
     },
     {
+      "repo": "gologinapp/gologin-mcp",
+      "stars": 24,
+      "branch": "main",
+      "tree_sha": "14015f48b97e",
+      "license": "MIT",
+      "total_files_in_repo": 15,
+      "sampled_source_files": [
+        "src/index.ts",
+        "src/android.ts"
+      ],
+      "skillproof_score": 84,
+      "governance_gaps": [
+        "Missing `SECURITY.md` vulnerability disclosure policy"
+      ],
+      "code_surface_findings": [
+        {
+          "id": "OUTBOUND_NETWORK_EGRESS",
+          "severity": "LOW",
+          "title": "External Network Egress Call",
+          "file": "src/index.ts",
+          "line": 192,
+          "snippet": "const response = await fetch(url);"
+        },
+        {
+          "id": "ENV_SECRET_EXPOSURE",
+          "severity": "MEDIUM",
+          "title": "Sensitive Credential / Full-Env Access",
+          "file": "src/index.ts",
+          "line": 599,
+          "snippet": "const token = process.env.API_TOKEN || '';"
+        },
+        {
+          "id": "OUTBOUND_NETWORK_EGRESS",
+          "severity": "LOW",
+          "title": "External Network Egress Call",
+          "file": "src/android.ts",
+          "line": 405,
+          "snippet": "const response = await fetch(url, init);"
+        }
+      ],
+      "preaudit_id": "SP-69E26C3B71D75606",
+      "audited_at": "2026-12-08",
+      "surface_summary": "Scanned 2 entrypoints (src/index.ts, src/android.ts); 3 line-cited sinks incl. OUTBOUND_NETWORK_EGRESS at src/index.ts:L192."
+    },
+    {
       "repo": "tum-gis/3dcitydb-mcp-server",
       "stars": 23,
       "branch": "main",
@@ -2352,6 +2397,35 @@
       "preaudit_id": "SP-2844CFEAEBC07C82",
       "audited_at": "2026-11-29",
       "surface_summary": "Scanned 4 entrypoints (pkg/server/mcp/mcp.go, pkg/toolset/client.go); 0 static shell/eval sinks; 1 governance gaps flagged."
+    },
+    {
+      "repo": "RaptorTwentyOne/Anabolic",
+      "stars": 21,
+      "branch": "master",
+      "tree_sha": "f84e222c5cda",
+      "license": "Apache-2.0",
+      "total_files_in_repo": 392,
+      "sampled_source_files": [
+        "crates/anabolic/src/cli.rs",
+        "crates/anabolic/src/main.rs",
+        "crates/anabolic/src/app/mcp.rs",
+        "crates/anabolic/src/mcp/mod.rs"
+      ],
+      "skillproof_score": 92,
+      "governance_gaps": [],
+      "code_surface_findings": [
+        {
+          "id": "SHELL_EXEC_SURFACE",
+          "severity": "HIGH",
+          "title": "Subprocess / Shell Execution Sink",
+          "file": "crates/anabolic/src/cli.rs",
+          "line": 1160,
+          "snippet": "let server = tokio::spawn(AnabolicMcp::new(shared).serve(server_end));"
+        }
+      ],
+      "preaudit_id": "SP-86147D3554321658",
+      "audited_at": "2026-12-08",
+      "surface_summary": "Scanned 4 entrypoints (crates/anabolic/src/cli.rs, crates/anabolic/src/main.rs); 1 line-cited sinks incl. SHELL_EXEC_SURFACE at crates/anabolic/src/cli.rs:L1160."
     },
     {
       "repo": "Nano-Empire-Ai/nanoempire-web",
