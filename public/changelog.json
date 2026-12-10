@@ -1,13 +1,13 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "rolling_window_days": 7,
   "summary": {
     "total_recalls_indexed": 0,
     "recent_recalls_count": 0,
-    "total_mcp_repos_audited": 75,
-    "recent_audits_count": 14,
-    "quarantined_records_count": 2
+    "total_mcp_repos_audited": 76,
+    "recent_audits_count": 13,
+    "quarantined_records_count": 3
   },
   "recent_recalls": [],
   "high_exposure_recalls": [],
@@ -33,16 +33,6 @@
       "governance_gaps_count": 0
     },
     {
-      "repo": "brightdata/brightdata-mcp",
-      "stars": 2770,
-      "score": 69,
-      "tree_sha": "122c682afc0e",
-      "preaudit_id": "SP-58C75A20844EBA27",
-      "surface_summary": "Scanned 4 entrypoints (server.js, tool_groups.js); 3 line-cited sinks incl. ENV_SECRET_EXPOSURE at server.js:L30.",
-      "findings_count": 3,
-      "governance_gaps_count": 1
-    },
-    {
       "repo": "clipy-recorder/clipy",
       "stars": 2015,
       "score": 84,
@@ -50,16 +40,6 @@
       "preaudit_id": "SP-62E874507E101DBE",
       "surface_summary": "Scanned 4 entrypoints (desktop/src/lib/clipKind.ts, packages/config/src/index.ts); 2 line-cited sinks incl. SHELL_EXEC_SURFACE at desktop/src/lib/clipKind.ts:L44.",
       "findings_count": 2,
-      "governance_gaps_count": 0
-    },
-    {
-      "repo": "paiml/paiml-mcp-agent-toolkit",
-      "stars": 171,
-      "score": 98,
-      "tree_sha": "13c2968f9d11",
-      "preaudit_id": "SP-33884C3CA0BED2FD",
-      "surface_summary": "Scanned 4 entrypoints (src/cli/mod.rs, src/mcp/mod.rs); 0 static execution sinks and full governance hygiene verified.",
-      "findings_count": 0,
       "governance_gaps_count": 0
     },
     {
@@ -100,6 +80,16 @@
       "preaudit_id": "SP-A3C7A7D3192C6D83",
       "surface_summary": "Scanned 4 entrypoints (apps/crm-api/src/main.ts, apps/rental-api/src/main.ts); 2 line-cited sinks incl. ENV_SECRET_EXPOSURE at apps/crm-api/src/main.ts:L12.",
       "findings_count": 2,
+      "governance_gaps_count": 1
+    },
+    {
+      "repo": "Sakura-0311/open-computeruse",
+      "stars": 43,
+      "score": 84,
+      "tree_sha": "be3b0e5b3bc2",
+      "preaudit_id": "SP-1F4DC4A2DC146F7E",
+      "surface_summary": "Scanned 4 entrypoints (clipboard_smoke.py, client_identity_smoke.py); 1 line-cited sinks incl. SHELL_EXEC_SURFACE at src/gemini_computer_use/server.py:L2615.",
+      "findings_count": 1,
       "governance_gaps_count": 1
     },
     {
