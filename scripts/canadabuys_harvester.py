@@ -14,6 +14,8 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -124,8 +126,40 @@ def get_original_premier_tenders() -> list:
         return []
 
 
+def fetch_source() -> bytes:
+    """Download the CanadaBuys CSV with retries.
+
+    The scheduled GitHub Actions job has died in seconds with exit 1
+    every day since mid-November while the same script and file work
+    fine elsewhere, so a single failed request from the runner must
+    not kill the whole harvest. Retry transient failures, log the
+    HTTP status of each attempt, and fail loudly (exit 1) only after
+    all attempts so the next failure's log shows the exact error.
+    The previous tenders.json stays in git either way — there is no
+    silent fallback to stale data.
+    """
+    last_error = None
+    for attempt, wait in ((1, 0), (2, 5), (3, 15)):
+        if wait:
+            print(f"Download attempt {attempt} after {wait}s backoff...")
+            time.sleep(wait)
+        try:
+            req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                data = resp.read()
+            print(f"Downloaded {len(data)} bytes from CanadaBuys (attempt {attempt}).")
+            return data
+        except urllib.error.HTTPError as e:
+            last_error = e
+            print(f"Download attempt {attempt} failed: HTTP {e.code} {e.reason} for {SOURCE_URL}")
+        except urllib.error.URLError as e:
+            last_error = e
+            print(f"Download attempt {attempt} failed: {e.reason} for {SOURCE_URL}")
+    raise SystemExit(f"ERROR: Could not download CanadaBuys CSV after 3 attempts: {last_error}")
+
+
 def harvest() -> dict:
-    raw = urllib.request.urlopen(urllib.request.Request(SOURCE_URL, headers={"User-Agent": UA}), timeout=120).read()
+    raw = fetch_source()
     rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
     now = datetime.now()
     
