@@ -49,6 +49,7 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01",
           "facilitator": "https://facilitator.payai.network",
+          "supported_facilitators": ["https://facilitator.payai.network", "coinbase-x402-facilitator"],
           "free_guard_endpoint": "https://recallguard-api.vercel.app/api/v1/guard",
           "sdk_npm": "nanoempire-sdk@1.1.4",
           "x402_discovery": "https://recallguard-api.vercel.app/.well-known/x402",
