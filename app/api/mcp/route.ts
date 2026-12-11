@@ -163,7 +163,36 @@ const MCP_TOOLS = [
   },
 ];
 
-export async function GET() {
+const FLEET_UA_RE = /(antigravity|hermes|nanoempire|vercel-cron|github-actions)/i;
+
+function logMcpCaller(req: Request, httpMethod: 'GET' | 'POST', rpcMethod: string, toolName: string | null = null) {
+  try {
+    const xff = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown';
+    const firstIp = xff.split(',')[0].trim() || 'unknown';
+    const ua = (req.headers.get('user-agent') || '').slice(0, 160);
+    const origin = (req.headers.get('origin') || req.headers.get('referer') || '').slice(0, 160) || null;
+    const originHash = crypto.createHash('sha256').update(`${firstIp}|${ua}`).digest('hex').slice(0, 16);
+    const isFleet = FLEET_UA_RE.test(ua);
+    console.log(
+      JSON.stringify({
+        event: 'mcp_caller',
+        ts: new Date().toISOString(),
+        http_method: httpMethod,
+        rpc_method: rpcMethod,
+        tool: toolName,
+        origin_hash: originHash,
+        origin,
+        user_agent: ua || null,
+        is_fleet: isFleet,
+      })
+    );
+  } catch {
+    // Non-fatal telemetry guard
+  }
+}
+
+export async function GET(req: Request) {
+  logMcpCaller(req, 'GET', 'manifest');
   return NextResponse.json({
     name: 'recallradar-mcp',
     version: '1.1.0',
@@ -184,6 +213,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const { jsonrpc = '2.0', id = null, method, params = {} } = body;
+    logMcpCaller(req, 'POST', String(method || 'unknown'), method === 'tools/call' ? String(params?.name || '') || null : null);
 
     if (method === 'initialize') {
       return NextResponse.json({

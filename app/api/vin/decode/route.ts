@@ -57,7 +57,21 @@ function buildRequirements(): X402Requirements {
 }
 
 function issue402Challenge(errorMessage = 'Payment Required') {
-  const reqs = buildRequirements();
+  const reqs = {
+    ...buildRequirements(),
+    extensions: {
+      bazaar: {
+        listing: {
+          id: 'recallguard-vin-decode',
+          name: 'RecallGuard VIN Decode & Safety Campaigns',
+          description: 'NHTSA vPIC 17-character VIN decode and safety campaign defect match ($0.03 USDC on Base)',
+          price_usdc: PRICE_ATOMIC_USDC,
+          category: 'automotive',
+          tags: ['vin', 'recall', 'safety', 'nhtsa', 'automotive', 'recallguard'],
+        },
+      },
+    },
+  };
   return NextResponse.json(
     {
       x402Version: 1,
