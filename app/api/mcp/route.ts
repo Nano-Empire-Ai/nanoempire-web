@@ -92,7 +92,7 @@ const MCP_TOOLS = [
   {
     name: 'bidshield_triage_info',
     description:
-      'SUPPORTS: Pre-bid compliance triage discovery across 853 live federal solicitations (CanadaBuys, SAM.gov) and locked human-verified audit tiers ($299 USD Pilot, $499 USD Standard 19-Column Matrix, $999/mo Full Retainer). DIFFERS FROM BASELINE: Unlike generic proposal-writing bots that generate unverified prose, BidShield focuses strictly on fatal disqualifier detection before bid preparation spend. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
+      'SUPPORTS: Pre-bid compliance triage discovery across 800+ live federal solicitations (CanadaBuys, SAM.gov) and locked human-verified audit tiers ($299 USD Pilot, $499 USD Standard 19-Column Matrix, $999/mo Full Retainer). DIFFERS FROM BASELINE: Unlike generic proposal-writing bots that generate unverified prose, BidShield focuses strictly on fatal disqualifier detection before bid preparation spend. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -156,7 +156,7 @@ const MCP_TOOLS = [
   {
     name: 'vcil_compliance_graph_verify',
     description:
-      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,000+ normalized North American CPSC/FDA/Health Canada recall records, (2) 853 federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
+      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,000+ normalized North American CPSC/FDA/Health Canada recall records, (2) 800+ federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
     inputSchema: {
       type: 'object',
       properties: {
