@@ -57,6 +57,26 @@ const nextConfig: NextConfig = {
         source: "/verified-directory.html",
         destination: "/manifests.html",
       },
+      {
+        source: "/api/v1/feed",
+        destination: "https://recallguard-api.vercel.app/api/v1/feed",
+      },
+      {
+        source: "/api/v1/match",
+        destination: "https://recallguard-api.vercel.app/api/v1/match",
+      },
+      {
+        source: "/api/v1/guard",
+        destination: "https://recallguard-api.vercel.app/api/v1/guard",
+      },
+      {
+        source: "/recallguard/v1/feed",
+        destination: "https://recallguard-api.vercel.app/api/v1/feed",
+      },
+      {
+        source: "/recallguard/v1/match",
+        destination: "https://recallguard-api.vercel.app/api/v1/match",
+      },
     ];
   },
   async redirects() {
