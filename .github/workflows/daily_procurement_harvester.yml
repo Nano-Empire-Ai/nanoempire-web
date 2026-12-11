@@ -18,6 +18,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -43,6 +44,6 @@ jobs:
             echo "No procurement updates or closing clock changes detected today."
           else
             git commit -m "chore(bidshield): daily automated procurement harvest & sitemap refresh [skip ci]"
+            git pull --rebase origin main
             git push origin main
-            git push origin main:master --force
           fi

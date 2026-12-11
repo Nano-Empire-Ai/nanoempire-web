@@ -14,7 +14,8 @@
     "x-verified-self-tests": 1,
     "x-m2m-state-briefing": "https://www.nanoempireai.com/m2m-state.md",
     "x-workflow-plan": "https://www.nanoempireai.com/.well-known/workflow-plan.json",
-    "x-agent-card": "https://www.nanoempireai.com/.well-known/agent-card.json"
+    "x-agent-card": "https://www.nanoempireai.com/.well-known/agent-card.json",
+    "x-network": "eip155:8453"
   },
   "servers": [
     {
@@ -44,6 +45,17 @@
           "200": {
             "description": "MCP server metadata and tool schemas"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       },
       "post": {
@@ -88,6 +100,17 @@
           "200": {
             "description": "JSON-RPC 2.0 result"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -110,6 +133,17 @@
           "200": {
             "description": "Deterministic SkillProof score, tree_sha, line-cited findings, and delegation gate"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -121,6 +155,17 @@
           "200": {
             "description": "BidShield gate capabilities and locked pricing ladder"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       },
       "post": {
@@ -154,6 +199,17 @@
           "200": {
             "description": "PASS_PRELIMINARY / CONDITIONAL_HUMAN_REVIEW / HALT_FATAL_DISQUALIFIER + JEV + Ed25519 attestation"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -165,6 +221,17 @@
           "200": {
             "description": "x402 guard specification"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       },
       "post": {
@@ -198,6 +265,17 @@
           "200": {
             "description": "ALLOW_SETTLEMENT / CONDITIONAL_STEP_UP_AUTH / HALT_OVERPAYMENT_OR_SPOOF + Ed25519 signature"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -209,6 +287,17 @@
           "200": {
             "description": "Corpus count (54,544) and status"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -233,6 +322,16 @@
           "402": {
             "description": "x402 Payment Required (50,000 micro_usd)"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": true,
+        "x-price": "0.05",
+        "x-x402": {
+          "paid": true,
+          "price": 0.05,
+          "amount": "50000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
         }
       }
     },
@@ -257,6 +356,16 @@
           "402": {
             "description": "x402 Payment Required (100,000 micro_usd)"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": true,
+        "x-price": "0.10",
+        "x-x402": {
+          "paid": true,
+          "price": 0.1,
+          "amount": "100000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
         }
       }
     },
@@ -284,6 +393,17 @@
               }
             }
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -311,6 +431,17 @@
               }
             }
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       },
       "post": {
@@ -336,6 +467,17 @@
               }
             }
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -361,6 +503,17 @@
               }
             }
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -388,6 +541,17 @@
               }
             }
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       },
       "post": {
@@ -413,6 +577,17 @@
               }
             }
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -459,6 +634,16 @@
           "402": {
             "description": "Payment required"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": true,
+        "x-price": "0.05",
+        "x-x402": {
+          "paid": true,
+          "price": 0.05,
+          "amount": "50000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
         }
       },
       "post": {
@@ -487,6 +672,16 @@
           "402": {
             "description": "Payment required"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": true,
+        "x-price": "0.05",
+        "x-x402": {
+          "paid": true,
+          "price": 0.05,
+          "amount": "50000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
         }
       }
     },
@@ -525,6 +720,16 @@
           "402": {
             "description": "Payment required"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": true,
+        "x-price": "0.10",
+        "x-x402": {
+          "paid": true,
+          "price": 0.1,
+          "amount": "100000",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
         }
       }
     },
@@ -541,6 +746,17 @@
               }
             }
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     },
@@ -573,6 +789,17 @@
           "200": {
             "description": "VCIL metadata or signed CPSC/SkillProof/BidShield delta feed"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       },
       "post": {
@@ -612,6 +839,17 @@
           "200": {
             "description": "Ed25519-signed VCIL Compliance Graph receipt"
           }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "x-x402": {
+          "paid": false,
+          "free": true,
+          "price": 0,
+          "amount": "0",
+          "network": "eip155:8453"
         }
       }
     }
