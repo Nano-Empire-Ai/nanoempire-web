@@ -48,7 +48,7 @@ export default function BuildLog001Page() {
           className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-white mb-6"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          Back to BidShield (853 Live Federal Tenders)
+          Back to BidShield (800+ Live Federal Tenders)
         </Link>
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono mb-4">

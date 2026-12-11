@@ -26,7 +26,7 @@ const STRUCTURED_DATA_JSON_LD = {
       operatingSystem: "Web",
       url: "https://www.nanoempireai.com",
       description:
-        "Deterministic US & Canadian product recall screening across 54,000+ CPSC, FDA, and Health Canada records, and 19-column federal RFP compliance matrices across 853 live tenders. Accessible to humans via Stripe and autonomous agents via Streamable HTTP MCP, A2A Agent Card, and x402.",
+        "Deterministic US & Canadian product recall screening across 54,000+ CPSC, FDA, and Health Canada records, and 19-column federal RFP compliance matrices across 800+ live tenders. Accessible to humans via Stripe and autonomous agents via Streamable HTTP MCP, A2A Agent Card, and x402.",
       offers: {
         "@type": "OfferCatalog",
         name: "Nano Empire AI Fixed-Price Compliance Services",
@@ -170,9 +170,9 @@ export default function HomePage() {
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium mb-6">
             <span>54,000+ US &amp; Canada Safety Recalls</span>
             <span aria-hidden="true">•</span>
-            <span>853 Live Federal Tenders</span>
+            <span>800+ Live Federal Tenders</span>
             <span aria-hidden="true">•</span>
-            <span>25+ Audited AI/MCP Repos</span>
+            <span>70+ Audited AI/MCP Repos</span>
             <span aria-hidden="true">•</span>
             <span>No Sales Calls</span>
           </div>
@@ -365,7 +365,7 @@ export default function HomePage() {
                   href="/bidshield"
                   className="block text-center text-xs text-amber-300/80 hover:text-amber-200 transition"
                 >
-                  Browse 853 live federal tenders →
+                  Browse 800+ live federal tenders →
                 </Link>
               </div>
             </article>
@@ -562,7 +562,7 @@ export default function HomePage() {
               },
               {
                 q: "Can we test quality before paying?",
-                a: "Yes. Use the free recall search bar above instantly, browse 853 live federal tenders on /bidshield, inspect 25+ public audited repos on /skillproof, or email 5 sample SKUs/models to rob@nanoempireai.com for a free sample check.",
+                a: "Yes. Use the free recall search bar above instantly, browse 800+ live federal tenders on /bidshield, inspect 70+ public audited repos on /skillproof, or email 5 sample SKUs/models to rob@nanoempireai.com for a free sample check.",
               },
             ].map((item) => (
               <details

@@ -79,7 +79,7 @@ const MCP_TOOLS = [
   {
     name: 'skillproof_verify_repo',
     description:
-      'SUPPORTS: Sub-200ms pre-execution verification of MCP servers and AI agent GitHub repositories across 44 pre-audited flagship repos, returning skillproof_score (0-100), commit tree_sha, line-cited code surface findings, delegation recommendation (ALLOW_BOUNDED / CONDITIONAL_SANDBOX_ONLY / HALT_HIGH_RISK), and RFC 8785 JCS Ed25519 Trust Manifest verification metadata. DIFFERS FROM BASELINE: Unlike post-hoc observability loggers that only record failures after treasury drain or policy breach, SkillProof intercepts delegation before execution and prevents upstream shortcut contamination (Stanford Collaborative Intelligence hand-off decay). EXCLUDES: Does not modify underlying agent model weights or take custody of external private keys.',
+      'SUPPORTS: Sub-200ms pre-execution verification of MCP servers and AI agent GitHub repositories across 70+ pre-audited flagship repos, returning skillproof_score (0-100), commit tree_sha, line-cited code surface findings, delegation recommendation (ALLOW_BOUNDED / CONDITIONAL_SANDBOX_ONLY / HALT_HIGH_RISK), and RFC 8785 JCS Ed25519 Trust Manifest verification metadata. DIFFERS FROM BASELINE: Unlike post-hoc observability loggers that only record failures after treasury drain or policy breach, SkillProof intercepts delegation before execution and prevents upstream shortcut contamination (Stanford Collaborative Intelligence hand-off decay). EXCLUDES: Does not modify underlying agent model weights or take custody of external private keys.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -156,7 +156,7 @@ const MCP_TOOLS = [
   {
     name: 'vcil_compliance_graph_verify',
     description:
-      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,000+ normalized North American CPSC/FDA/Health Canada recall records, (2) 800+ federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
+      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,000+ normalized North American CPSC/FDA/Health Canada recall records, (2) 800+ federal solicitations + sentence-bounded deontic obligation extraction, and (3) 70+ SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
     inputSchema: {
       type: 'object',
       properties: {

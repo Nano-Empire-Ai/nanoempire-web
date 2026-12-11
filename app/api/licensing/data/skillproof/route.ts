@@ -1,6 +1,6 @@
 /**
  * Licensed Data API — SkillProof MCP Index
- * Serves 25+ pre-audited MCP repository security findings
+ * Serves 70+ pre-audited MCP repository security findings
  */
 
 import { NextRequest, NextResponse } from 'next/server';

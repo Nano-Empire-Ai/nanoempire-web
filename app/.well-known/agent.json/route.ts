@@ -105,7 +105,7 @@ export async function GET(req: NextRequest) {
         id: 'skillproof-status',
         name: 'SkillProof Pre-Audit & Trust Manifest Status Gate',
         description:
-          'SUPPORTS: Sub-200ms lookup of deterministic code-surface findings, commit tree_sha, skillproof_score (30 flagship MCP repos indexed), and RFC 8785 JCS Ed25519 verification metadata before delegating tasks or spend.',
+          'SUPPORTS: Sub-200ms lookup of deterministic code-surface findings, commit tree_sha, skillproof_score (70+ flagship MCP repos indexed), and RFC 8785 JCS Ed25519 verification metadata before delegating tasks or spend.',
         price: 'FREE (JSON)',
         price_micro_usd: 0,
         method: 'GET',
@@ -116,7 +116,7 @@ export async function GET(req: NextRequest) {
         id: 'bidshield-preaction-gate',
         name: 'BidShield Pre-Action & Pre-Bid Compliance Gate',
         description:
-          'SUPPORTS: Sentence-bounded deontic compliance gate across 882 federal solicitations (CanadaBuys / SAM.gov) and AP2 Human-Not-Present mandates. Returns PASS_PRELIMINARY / CONDITIONAL_HUMAN_REVIEW / HALT_FATAL_DISQUALIFIER, quantified Decision Exposure (JEV), and Ed25519-signed REA commitment hashes. Locked human-verified ladder: $299 / $499 / $999 USD.',
+          'SUPPORTS: Sentence-bounded deontic compliance gate across 800+ federal solicitations (CanadaBuys / SAM.gov) and AP2 Human-Not-Present mandates. Returns PASS_PRELIMINARY / CONDITIONAL_HUMAN_REVIEW / HALT_FATAL_DISQUALIFIER, quantified Decision Exposure (JEV), and Ed25519-signed REA commitment hashes. Locked human-verified ladder: $299 / $499 / $999 USD.',
         price: 'FREE (Preliminary JSON Gate) / $299, $499, $999 USD (Human-Verified Triage)',
         price_micro_usd: 299000000,
         method: 'POST',

@@ -8,7 +8,7 @@
 - **Separate Storefront Repo (DO NOT edit here):** `heirloomandco.shop` lives in `C:\Users\robla\heirloom-pages` (Vercel project `bobbys-projects-695dec4d/website`).
 - **Recall Corpus Headline (ruled Dec 11, 2026):** **`54,000+` records, rebuilt daily** — rounded so it never goes stale. Exact count lives on the health endpoint (54,657 on Dec 11, 2026: 23,162 US CPSC+FDA + 31,495 Health Canada). Never quote `46,642` or other exact counts in copy.
 - **Live MCP Tools (`POST /api/mcp`):** **`8`** tools.
-- **Canonical Pre-Audited SkillProof Repos (`public/skillproof/preaudits.json`):** **`65`** repos.
+- **SkillProof Pre-Audited Repos (ruled Dec 11, 2026):** headline **`70+`** repos — rounded floor so copy never goes stale. Exact count in `public/skillproof/preaudits.json` (77 on Dec 11, 2026); quote exact only with a date. Same rule for live tenders: headline **`800+`** (898 open Dec 11, 2026). Never quote `25+`/`30`/`44`/`65` repos or `853`/`875`/`882` tenders in copy.
 
 ## Locked Prices ONLY (`refs/locked-prices.md` — Drift Guard Enforced)
 - RecallRadar signed report: **`$30` flat USD**

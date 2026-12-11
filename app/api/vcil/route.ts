@@ -14,8 +14,8 @@ export const dynamic = 'force-dynamic';
  * Unifies Nano Empire AI's 3 isolated data moats into a single cryptographically signed
  * Entity -> Obligation -> Risk -> Evidence Compliance Graph & Live Delta Engine:
  *   1. RecallRadar (54,000+ normalized North American CPSC/FDA/Health Canada recall records)
- *   2. BidShield (882 federal solicitations + sentence-bounded deontic obligation/trap extraction)
- *   3. SkillProof (30 pre-audited MCP/agent repositories pinned to commit tree_sha)
+ *   2. BidShield (800+ federal solicitations + sentence-bounded deontic obligation/trap extraction)
+ *   3. SkillProof (70+ pre-audited MCP/agent repositories pinned to commit tree_sha)
  * Every response is canonicalized via RFC 8785 (JCS) and signed with Ed25519.
  */
 
@@ -168,7 +168,7 @@ export async function GET(req: NextRequest) {
     schema: 'https://www.nanoempireai.com/schemas/vcil-v1.json',
     name: 'Nano Empire AI — Verified Compliance Intelligence Layer (VCIL v1.0)',
     description:
-      'Unified Compliance Graph & Live Delta API linking 54,000+ normalized North American recall records, 882 federal solicitations, and 30 pre-audited MCP/agent repositories into cryptographically signed Entity -> Obligation -> Risk -> Evidence edges.',
+      'Unified Compliance Graph & Live Delta API linking 54,000+ normalized North American recall records, 800+ federal solicitations, and 70+ pre-audited MCP/agent repositories into cryptographically signed Entity -> Obligation -> Risk -> Evidence edges.',
     modes: {
       delta_feed: 'GET /api/vcil?mode=delta&since=2026-10-01',
       counterparty_graph_verify:
@@ -222,7 +222,7 @@ export async function POST(req: NextRequest) {
         )
       : [];
 
-    // 2. Node B: SkillProof Software / Agent Supply-Chain Gate (30 indexed repos)
+    // 2. Node B: SkillProof Software / Agent Supply-Chain Gate (70+ indexed repos)
     const audits: any[] = (preauditsData as any).audits || [];
     const repoAudit = supplierRepo
       ? audits.find((a) => a.repo.toLowerCase() === supplierRepo.toLowerCase()) || null

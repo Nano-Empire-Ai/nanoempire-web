@@ -867,7 +867,7 @@ curl -si https://recallguard-api.vercel.app/api/v1/feed?limit=1
             From Jev Decision Routing to Thermodynamic Future-Freedom Maximization (F = T ∇S_τ)
           </h2>
           <p className="text-sm text-[#8C92A4] font-sans leading-relaxed max-w-4xl">
-            <strong>2026 Honesty Latch:</strong> Today Nano Empire AI is an early-stage deterministic verification and machine-settlement layer (54,000+ normalized North American recall records, 882 federal tenders, 65 pre-audited MCP repositories, 1 operator self-test settled on Base block 51961194, 0 outside paying customers). Tool #7 on <code className="text-[#F4F1EA]">POST /api/mcp</code> (<code className="text-[#3ddc97]">jev_causal_entropy_router</code>) combines Jev-style routine-vs-hard model routing with Wissner-Gross Causal Entropy scoring (<code className="text-[#F4F1EA]">optionality_delta_bps</code>) and Ed25519 REA commitments.
+            <strong>2026 Honesty Latch:</strong> Today Nano Empire AI is an early-stage deterministic verification and machine-settlement layer (54,000+ normalized North American recall records, 800+ federal tenders, 70+ pre-audited MCP repositories, 1 operator self-test settled on Base block 51961194, 0 outside paying customers). Tool #7 on <code className="text-[#F4F1EA]">POST /api/mcp</code> (<code className="text-[#3ddc97]">jev_causal_entropy_router</code>) combines Jev-style routine-vs-hard model routing with Wissner-Gross Causal Entropy scoring (<code className="text-[#F4F1EA]">optionality_delta_bps</code>) and Ed25519 REA commitments.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4 pt-2">
             <div className="p-4 rounded-lg border border-[#8C92A4]/30 bg-[#0b101b] space-y-2">

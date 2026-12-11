@@ -17,7 +17,7 @@ Next.js 16 (`App Router`, Turbopack) production storefront & API hub for **Nano 
 
 ## Locked Prices & Counts (`refs/locked-prices.md`)
 - RecallRadar report: `$30` flat | Merchant Shield: `$99 CAD/mo` | Data License: `$2,400/yr` (ONLY licensing tier) | x402: `$0.05` feed / `$0.10` match / `$0.03` VIN | BidShield: `$299` pilot / `$499` matrix / `$999/mo`
-- Corpus count: `54,000+` (never `46,642`) | MCP tools: `8` | SkillProof pre-audited repos: `65`
+- Corpus count: `54,000+` (never `46,642`) | MCP tools: `8` | SkillProof pre-audited repos: `70+` | Live tenders: `800+` — rounded floors ruled Dec 11, 2026, so copy never goes stale; exact counts only with a date (77 pre-audited repos, 898 tenders, both Dec 11, 2026). Never quote `25+`/`30`/`44`/`65` repos or `853`/`875`/`882` tenders in copy.
 - Respect `C:\Users\robla\empire\ops\FROZEN_UNTIL_2K_MRR.md` before building any new feature.
 
 ## Shell Tooling (`gemini-api`)

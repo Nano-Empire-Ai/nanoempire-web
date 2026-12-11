@@ -187,7 +187,7 @@ export default function CaseStudiesPage() {
         <div className="text-center py-12 px-6 rounded-2xl border border-[#FF7B00]/30 bg-gradient-to-b from-[#0f1423] to-[#07090D]">
           <h2 className="text-3xl font-bold text-white mb-4">BidShield: Federal RFP Fatal-Gate Triage</h2>
           <p className="text-[#8C92A4] max-w-xl mx-auto mb-8 text-sm">
-            882 live CanadaBuys tenders scanned daily. 129 with fatal disqualification gates.
+            800+ live CanadaBuys tenders scanned daily. 129 with fatal disqualification gates.
             19-column compliance matrix in {"<24h"} for $299 (Upwork Escrow Protected).
           </p>
           <div className="flex flex-wrap gap-4 justify-center">

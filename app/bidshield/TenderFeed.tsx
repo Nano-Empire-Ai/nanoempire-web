@@ -171,7 +171,7 @@ export default function TenderFeed({ initialTenders, totalCount, premierCount = 
       {displayed.length === 0 ? (
         <div className="text-center py-12 border border-dashed border-slate-800 rounded-2xl p-8">
           <p className="text-sm font-mono text-slate-400">
-            {loadingFull ? 'Loading full 882-tender corpus...' : 'No solicitations match your search filter.'}
+            {loadingFull ? 'Loading full 800+-tender corpus...' : 'No solicitations match your search filter.'}
           </p>
           <button
             onClick={() => {
