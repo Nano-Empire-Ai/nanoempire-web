@@ -42,7 +42,7 @@ export async function GET() {
       type: 'CORPUS_INDEX',
       tier: 'SYSTEM_UPTIME_PROOF',
       agent_id: 'exo_preaudit_v3',
-      payload: '54,544 CPSC/FDA/Health Canada Recalls + 14 MCP Pre-Audits Indexed',
+      payload: '54,000+ CPSC/FDA/Health Canada Recalls + 14 MCP Pre-Audits Indexed',
       amount_usd: 0.00,
       signature: 'sha256:2026.11.03-v1',
       verified_onchain: false

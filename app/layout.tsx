@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   title: "Nano Empire AI | Product Recall Screening & Federal RFP Compliance",
   description:
-    "Deterministic US & Canadian product recall screening (54,544 CPSC, FDA & Health Canada records) and 19-column federal RFP compliance matrices ($299).",
+    "Deterministic US & Canadian product recall screening (54,000+ CPSC, FDA & Health Canada records) and 19-column federal RFP compliance matrices ($299).",
   keywords: [
     "Product Recall Screening",
     "CPSC eFiling Compliance",

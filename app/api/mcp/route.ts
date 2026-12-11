@@ -54,7 +54,7 @@ const MCP_TOOLS = [
   {
     name: 'recallradar_check_product',
     description:
-      'SUPPORTS: Deterministic sub-second consumer product screening (by name, brand, or UPC/GTIN) against 54,544 normalized North American (CPSC, FDA & Health Canada) recall records plus CPSC Unilateral Safety Warnings (including manufacturer-refused recalls like the 393,000 Tristar pressure cookers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,544-record corpus. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.',
+      'SUPPORTS: Deterministic sub-second consumer product screening (by name, brand, or UPC/GTIN) against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records plus CPSC Unilateral Safety Warnings (including manufacturer-refused recalls like the 393,000 Tristar pressure cookers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,000+ record corpus. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -156,7 +156,7 @@ const MCP_TOOLS = [
   {
     name: 'vcil_compliance_graph_verify',
     description:
-      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,544 normalized North American CPSC/FDA/Health Canada recall records, (2) 853 federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
+      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,000+ normalized North American CPSC/FDA/Health Canada recall records, (2) 853 federal solicitations + sentence-bounded deontic obligation extraction, and (3) 44 SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -294,7 +294,7 @@ export async function POST(req: Request) {
                 text: JSON.stringify(
                   {
                     portal: 'https://www.nanoempireai.com/recall-report',
-                    statute: 'Informational Screening vs. 54,544 Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records',
+                    statute: 'Informational Screening vs. 54,000+ Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records',
                     pricing: {
                       x402_feed_usd: 0.05,
                       x402_match_usd: 0.10,

@@ -6,7 +6,7 @@ import { LICENSE_TIERS } from '@/lib/licensing/manager';
 
 export const metadata: Metadata = {
   title: 'Enterprise Data Licensing — RecallRadar | Nano Empire AI',
-  description: 'License 54,544 safety recalls. Self-serve API access with instant provisioning. $2,400/yr starting.',
+  description: 'License 54,000+ safety recalls. Self-serve API access with instant provisioning. $2,400/yr starting.',
   alternates: { canonical: '/licensing' },
   openGraph: {
     title: 'Enterprise Data Licensing — Nano Empire AI',
@@ -19,13 +19,13 @@ const TIERS = [
   {
     id: 'recallradar-core',
     name: 'RecallRadar Core',
-    tagline: '54,544 Safety Recalls',
+    tagline: '54,000+ Safety Recalls',
     description: 'Complete CPSC, FDA, and Health Canada recall database with daily automated updates. Perfect for liquidation buyers, marketplace compliance, and insurance verification.',
     price: 2400,
     interval: 'year',
     popular: false,
     features: [
-      '54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records',
+      '54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records',
       'Daily automated sync at 08:00 ET',
       'JSON + CSV export formats',
       '10,000 requests/day rate limit',
@@ -44,7 +44,7 @@ const USE_CASES = [
     title: 'Liquidation Pallet Compliance',
     description: 'Amazon FBA sellers, Target/Walmart liquidation buyers scan 500-SKU manifests in seconds before purchase.',
     icon: Database,
-    metrics: '54,544 recalls • 10s scan • $30/report',
+    metrics: '54,000+ recalls • 10s scan • $30/report',
   },
   {
     title: 'Insurance Risk Verification',
@@ -78,7 +78,7 @@ export default function LicensingPage() {
           </h1>
 
           <p className="text-xl text-[#8C92A4] max-w-2xl mb-10 leading-relaxed">
-            License 54,544 safety recalls.
+            License 54,000+ safety recalls.
             Self-serve Stripe checkout → instant API key → production-ready in minutes.
           </p>
 
@@ -90,7 +90,7 @@ export default function LicensingPage() {
             </div>
             <div className="flex items-center gap-2">
               <Database size={16} className="text-[#00B5E2]" />
-              <span>54,544 Records</span>
+              <span>54,000+ Records</span>
             </div>
             <div className="flex items-center gap-2">
               <Zap size={16} className="text-[#FF7B00]" />
@@ -105,7 +105,7 @@ export default function LicensingPage() {
           {/* Quick Stats */}
           <div className="grid grid-cols-2 gap-4 max-w-xl">
             <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">
-              <div className="text-3xl font-extrabold font-mono text-[#A3FF00]">54,544</div>
+              <div className="text-3xl font-extrabold font-mono text-[#A3FF00]">54,000+</div>
               <div className="text-xs text-[#8C92A4] font-mono uppercase tracking-wider">Safety Recalls</div>
             </div>
             <div className="bg-[#0f1423] border border-[#8C92A4]/20 rounded-xl p-5 text-center">

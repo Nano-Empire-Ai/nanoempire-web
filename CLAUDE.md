@@ -6,7 +6,7 @@
 ## Live Production Truth (Verified 2026-12-03)
 - **Live Domains:** `https://www.nanoempireai.com` (Vercel prod) · Recall API: `https://recallguard.nanoempireai.com` & `https://recallguard-api.vercel.app`
 - **Separate Storefront Repo (DO NOT edit here):** `heirloomandco.shop` lives in `C:\Users\robla\heirloom-pages` (Vercel project `bobbys-projects-695dec4d/website`).
-- **One True Recall Corpus Count:** **`54,544`** (`23,049` US CPSC+FDA + `31,495` dated Health Canada). Never quote `46,642`.
+- **Recall Corpus Headline (ruled Dec 11, 2026):** **`54,000+` records, rebuilt daily** — rounded so it never goes stale. Exact count lives on the health endpoint (54,657 on Dec 11, 2026: 23,162 US CPSC+FDA + 31,495 Health Canada). Never quote `46,642` or other exact counts in copy.
 - **Live MCP Tools (`POST /api/mcp`):** **`8`** tools.
 - **Canonical Pre-Audited SkillProof Repos (`public/skillproof/preaudits.json`):** **`65`** repos.
 

@@ -128,7 +128,7 @@
     {
       "id": "recallguard-feed",
       "name": "RecallGuard feed",
-      "description": "SUPPORTS: Continuous machine-payable feed of 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records settled via HTTP 402 (0.05 USDC per call on Base). DIFFERS FROM BASELINE: Unlike fragmented agency RSS feeds or HTML scrapers, emits a single schema-normalized JSON feed with unilateral CPSC safety warnings included. EXCLUDES: Does not issue statutory legal warranties or physical lab certifications.",
+      "description": "SUPPORTS: Continuous machine-payable feed of 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records settled via HTTP 402 (0.05 USDC per call on Base). DIFFERS FROM BASELINE: Unlike fragmented agency RSS feeds or HTML scrapers, emits a single schema-normalized JSON feed with unilateral CPSC safety warnings included. EXCLUDES: Does not issue statutory legal warranties or physical lab certifications.",
       "tags": [
         "recalls",
         "cpsc",
@@ -150,7 +150,7 @@
     {
       "id": "recallguard-match",
       "name": "RecallGuard match",
-      "description": "SUPPORTS: Deterministic sub-second SKU/UPC/GTIN and brand/model matching against 54,544 normalized North American (CPSC, FDA & Health Canada) recall records via HTTP 402 (0.10 USDC per call on Base; 1 operator self-test settled on Base block 51961194, 0 outside paying customers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,544-record corpus and emits verifiable receipts. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
+      "description": "SUPPORTS: Deterministic sub-second SKU/UPC/GTIN and brand/model matching against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records via HTTP 402 (0.10 USDC per call on Base; 1 operator self-test settled on Base block 51961194, 0 outside paying customers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,000+ record corpus and emits verifiable receipts. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
       "tags": [
         "recalls",
         "inventory",
@@ -246,7 +246,7 @@
     {
       "id": "recallradar-report",
       "name": "RecallRadar Compliance Report",
-      "description": "SUPPORTS: Deterministic SKU/UPC/GTIN catalog screening against 54,544 normalized North American (CPSC, FDA & Health Canada) recall records with 15 U.S.C. \u00a7 2068 supplier-reimbursement evidence packets and Ed25519 cryptographic receipts ( USD one-time report, /mo continuous RecallGuard Shield, ,400/yr Enterprise Data License). DIFFERS FROM BASELINE: Unlike manual agency portal searches, delivers a batch CSV/PDF audit with exact recall IDs and hazard citations in under 1 second for 50 SKUs. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
+      "description": "SUPPORTS: Deterministic SKU/UPC/GTIN catalog screening against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records with 15 U.S.C. \u00a7 2068 supplier-reimbursement evidence packets and Ed25519 cryptographic receipts ( USD one-time report, /mo continuous RecallGuard Shield, ,400/yr Enterprise Data License). DIFFERS FROM BASELINE: Unlike manual agency portal searches, delivers a batch CSV/PDF audit with exact recall IDs and hazard citations in under 1 second for 50 SKUs. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
       "tags": [
         "compliance",
         "recalls",

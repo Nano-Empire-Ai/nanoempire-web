@@ -36,7 +36,7 @@ const STRUCTURED_DATA_JSON_LD = {
   operatingSystem: "Web, REST API, Base Mainnet (x402)",
   url: "https://www.nanoempireai.com",
   description:
-    "Cryptographic compliance and verification infrastructure: RecallRadar x402 API across 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records, SkillProof Ed25519 Trust Manifests, and BidShield RFP compliance audits.",
+    "Cryptographic compliance and verification infrastructure: RecallRadar x402 API across 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records, SkillProof Ed25519 Trust Manifests, and BidShield RFP compliance audits.",
   offers: [
     { "@type": "Offer", name: "Signed Recall Match Report", price: "30.00", priceCurrency: "USD", url: "https://buy.stripe.com/6oU4gAfis2aP21Z8c0fAc0k" },
     { "@type": "Offer", name: "RecallRadar Continuous Monitoring", price: "99.00", priceCurrency: "USD", url: "https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e" }
@@ -54,11 +54,11 @@ const VERIFICATION_MENU_HTML = `<section id="verification-menu" style="max-width
   <div style="display: grid; gap: 1rem; margin: 2rem 0;">
     <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem;">
       <h3 style="margin-top: 0;">RecallRadar Match API — $0.10 / call</h3>
-      <p>Machine-to-machine x402 screening across 54,544 normalized CPSC, FDA & Health Canada recall records. Settle via Base USDC.</p>
+      <p>Machine-to-machine x402 screening across 54,000+ normalized CPSC, FDA & Health Canada recall records. Settle via Base USDC.</p>
     </div>
     <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem;">
       <h3 style="margin-top: 0;">Signed Recall Match Report — $30 USD</h3>
-      <p>Instant inventory cross-reference against 54,544 US & Canadian safety enforcement records. Signed PDF and CSV audit report.</p>
+      <p>Instant inventory cross-reference against 54,000+ US & Canadian safety enforcement records. Signed PDF and CSV audit report.</p>
     </div>
     <div style="border: 2px solid #111; border-radius: 8px; padding: 1.25rem;">
       <h3 style="margin-top: 0;">Sovereign Data License — $2,400 / yr</h3>
@@ -80,7 +80,7 @@ const SKUS = [
 
   // RecallGuard (Human & Merchant)
 
-  { id: "recallguard-report", price: "$30 USD", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "One-time scan of inventory against 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Signed Recall Match Report (PDF + CSV)." },
+  { id: "recallguard-report", price: "$30 USD", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "One-time scan of inventory against 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Signed Recall Match Report (PDF + CSV)." },
 
   { id: "recallguard-monitoring", price: "$99 USD/mo", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "Monthly inventory re-scan + immediate recall expansion alerts." },
 
@@ -107,7 +107,7 @@ const SKUS = [
 
 const ENDPOINTS = [
 
-  { method: "GET", path: "/api/v1/health", auth: "None", price: "Free", desc: "54,544 normalized CPSC, FDA & Health Canada recall records. Host: recallguard-api.vercel.app" },
+  { method: "GET", path: "/api/v1/health", auth: "None", price: "Free", desc: "54,000+ normalized CPSC, FDA & Health Canada recall records. Host: recallguard-api.vercel.app" },
 
   { method: "GET", path: "/openapi.json", auth: "None", price: "Free", desc: "Spec on recallguard-api.vercel.app. Docs: recallguard-docs.vercel.app" },
 
@@ -272,7 +272,7 @@ export default function Home() {
 
                 </span>
 
-                54,544 NORMALIZED CPSC, FDA &amp; HEALTH CANADA RECALL RECORDS · INSTANT $30 COMPLIANCE REPORT · BASE x402 API
+                54,000+ NORMALIZED CPSC, FDA &amp; HEALTH CANADA RECALL RECORDS · INSTANT $30 COMPLIANCE REPORT · BASE x402 API
 
               </div>
 
@@ -294,7 +294,7 @@ export default function Home() {
 
               <p className="text-[#8C92A4] text-lg sm:text-xl max-w-xl font-sans leading-relaxed border-l-2 border-[#00B5E2] pl-4">
 
-                Screen your inventory CSV against 54,544 normalized CPSC, FDA & Health Canada recall records with an instant Signed Recall Match Report (PDF + CSV) ($30 USD), or query machine-to-machine via HTTP 402 on Base ($0.10 USDC).
+                Screen your inventory CSV against 54,000+ normalized CPSC, FDA & Health Canada recall records with an instant Signed Recall Match Report (PDF + CSV) ($30 USD), or query machine-to-machine via HTTP 402 on Base ($0.10 USDC).
 
               </p>
 
@@ -404,7 +404,7 @@ export default function Home() {
 
                     <div className="text-white font-medium">Read health</div>
 
-                    <div className="text-[#8C92A4] text-xs">GET https://recallguard-api.vercel.app/api/v1/health is free. 54,544 normalized CPSC, FDA & Health Canada recall records.</div>
+                    <div className="text-[#8C92A4] text-xs">GET https://recallguard-api.vercel.app/api/v1/health is free. 54,000+ normalized CPSC, FDA & Health Canada recall records.</div>
 
                   </div>
 
@@ -596,7 +596,7 @@ export default function Home() {
 
                 <div className="p-2.5 rounded bg-black/40 border border-white/5">
 
-                  <div className="text-xl font-bold font-mono text-[#3ddc97]">54,544</div>
+                  <div className="text-xl font-bold font-mono text-[#3ddc97]">54,000+</div>
 
                   <div className="text-[10px] text-[#8C92A4]">Safety Records Indexed</div>
 

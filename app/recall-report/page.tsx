@@ -140,10 +140,10 @@ export default function RecallReportPage() {
             North American Safety Registry (CPSC & FDA)
           </div>
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
-            Check your inventory against <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-orange-400">54,544 recalls</span>.
+            Check your inventory against <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-orange-400">54,000+ recalls</span>.
           </h1>
           <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
-            Upload your inventory CSV. We instantly cross-reference UPCs, brands, and product titles against 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) safety recall records.
+            Upload your inventory CSV. We instantly cross-reference UPCs, brands, and product titles against 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) safety recall records.
           </p>
         </div>
 
@@ -189,7 +189,7 @@ export default function RecallReportPage() {
               className="w-full mt-6 bg-white text-black hover:bg-neutral-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-lg py-4 rounded-xl flex items-center justify-center gap-2 transition-colors"
             >
               {isScanning ? (
-                <><Loader2 className="w-5 h-5 animate-spin" /> Scanning 54,544 records...</>
+                <><Loader2 className="w-5 h-5 animate-spin" /> Scanning 54,000+ records...</>
               ) : (
                 <>Run Compliance Scan <ChevronRight className="w-5 h-5" /></>
               )}

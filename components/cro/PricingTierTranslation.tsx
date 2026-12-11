@@ -31,13 +31,13 @@ export function PricingTierTranslation() {
             <div className="text-xs font-mono text-[#00B5E2] mt-1">or $0.10 USDC / match call via x402 on Base</div>
 
             <p className="text-sm text-[#8C92A4] mt-4 font-sans leading-relaxed">
-              Instant self-serve inventory screening against 54,544 CPSC, FDA, and Health Canada recall records with signed PDF/CSV attestation.
+              Instant self-serve inventory screening against 54,000+ CPSC, FDA, and Health Canada recall records with signed PDF/CSV attestation.
             </p>
 
             <div className="mt-6 space-y-3 font-sans text-sm text-[#F4F1EA]">
               <div className="flex items-start gap-2.5">
                 <Check size={16} className="text-[#00B5E2] shrink-0 mt-0.5" />
-                <span>Full catalog scan vs. 54,544 safety records</span>
+                <span>Full catalog scan vs. 54,000+ safety records</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check size={16} className="text-[#00B5E2] shrink-0 mt-0.5" />
@@ -128,7 +128,7 @@ export function PricingTierTranslation() {
               <span className="text-4xl font-extrabold text-white">$2,400</span>
               <span className="text-[#8C92A4] text-sm">USD / year</span>
             </div>
-            <div className="text-xs font-mono text-[#FF7B00] mt-1">Full 54,544-record safety corpus + SkillProof Trust Manifests</div>
+            <div className="text-xs font-mono text-[#FF7B00] mt-1">Full 54,000+ record safety corpus + SkillProof Trust Manifests</div>
 
             <p className="text-sm text-[#8C92A4] mt-4 font-sans leading-relaxed">
               Complete normalized CPSC, FDA, and Health Canada recall corpus export, daily delta sync API, and offline-verifiable Ed25519 Trust Manifests.
@@ -137,7 +137,7 @@ export function PricingTierTranslation() {
             <div className="mt-6 space-y-3 font-sans text-sm text-[#F4F1EA]">
               <div className="flex items-start gap-2.5">
                 <Check size={16} className="text-[#FF7B00] shrink-0 mt-0.5" />
-                <span>Full 54,544-record US &amp; Canadian recall dataset export</span>
+                <span>Full 54,000+ record US &amp; Canadian recall dataset export</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check size={16} className="text-[#FF7B00] shrink-0 mt-0.5" />

@@ -135,7 +135,7 @@ export default async function RecallDetailPage({ params }: Props) {
                 <ShieldCheck className="w-8 h-8 text-rose-400 mb-3" />
                 <h3 className="text-lg font-bold text-white mb-2">Reselling or Liquidating Inventory?</h3>
                 <p className="text-xs text-neutral-400 mb-4 leading-relaxed">
-                  Selling recalled units violates federal law. Run your manifest through our 54,544-record safety matcher before listing.
+                  Selling recalled units violates federal law. Run your manifest through our 54,000+ record safety matcher before listing.
                 </p>
                 <div className="text-2xl font-bold font-mono text-white mb-4">
                   $30 <span className="text-xs text-neutral-500 font-normal">USD / scan</span>

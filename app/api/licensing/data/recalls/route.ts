@@ -1,6 +1,6 @@
 /**
  * Licensed Data API — RecallRadar Core ($2,400/yr)
- * Serves authenticated recall records from the live 54,544-record normalized corpus (lib/recall-matcher/recalls.json.gz)
+ * Serves authenticated recall records from the live 54,000+ record normalized corpus (lib/recall-matcher/recalls.json.gz)
  * with filtering, pagination, JSON/CSV export, strict Bearer key validation, and rate limits.
  */
 

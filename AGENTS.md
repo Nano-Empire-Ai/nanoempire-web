@@ -1,7 +1,7 @@
 # AGENTS.md — `nanoempire-web` (Swarm & Multi-Agent Operating Contract)
 
 ## Project
-Next.js 16 (`App Router`, Turbopack) production storefront & API hub for **Nano Empire AI** (`https://www.nanoempireai.com`), paired with `recallguard-api` (`https://recallguard.nanoempireai.com`, `54,544` US CPSC+FDA & Health Canada recalls). Separate storefront `heirloomandco.shop` lives in `C:\Users\robla\heirloom-pages` (DO NOT edit here).
+Next.js 16 (`App Router`, Turbopack) production storefront & API hub for **Nano Empire AI** (`https://www.nanoempireai.com`), paired with `recallguard-api` (`https://recallguard.nanoempireai.com`, `54,000+` US CPSC+FDA & Health Canada recalls). Separate storefront `heirloomandco.shop` lives in `C:\Users\robla\heirloom-pages` (DO NOT edit here).
 
 ## Commands (Safe to Run Without Asking)
 - Build: `npm run build` *(revert `public/podcast/episodes.json` if touched by `prebuild`)*
@@ -17,7 +17,7 @@ Next.js 16 (`App Router`, Turbopack) production storefront & API hub for **Nano 
 
 ## Locked Prices & Counts (`refs/locked-prices.md`)
 - RecallRadar report: `$30` flat | Merchant Shield: `$99 CAD/mo` | Data License: `$2,400/yr` (ONLY licensing tier) | x402: `$0.05` feed / `$0.10` match / `$0.03` VIN | BidShield: `$299` pilot / `$499` matrix / `$999/mo`
-- Corpus count: `54,544` (never `46,642`) | MCP tools: `8` | SkillProof pre-audited repos: `65`
+- Corpus count: `54,000+` (never `46,642`) | MCP tools: `8` | SkillProof pre-audited repos: `65`
 - Respect `C:\Users\robla\empire\ops\FROZEN_UNTIL_2K_MRR.md` before building any new feature.
 
 ## Shell Tooling (`gemini-api`)

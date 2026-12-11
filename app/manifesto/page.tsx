@@ -37,7 +37,7 @@ const STRUCTURED_DATA_JSON_LD = {
   operatingSystem: "Web, REST API, Base Mainnet (x402)",
   url: "https://www.nanoempireai.com",
   description:
-    "Cryptographic compliance and verification infrastructure: RecallRadar x402 API across 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records, SkillProof Ed25519 Trust Manifests, and BidShield RFP compliance audits.",
+    "Cryptographic compliance and verification infrastructure: RecallRadar x402 API across 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records, SkillProof Ed25519 Trust Manifests, and BidShield RFP compliance audits.",
   offers: [
     { "@type": "Offer", name: "Signed Recall Match Report", price: "30.00", priceCurrency: "USD", url: "https://buy.stripe.com/6oU4gAfis2aP21Z8c0fAc0k" },
     { "@type": "Offer", name: "RecallRadar Continuous Monitoring", price: "99.00", priceCurrency: "USD", url: "https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e" }
@@ -55,11 +55,11 @@ const VERIFICATION_MENU_HTML = `<section id="verification-menu" style="max-width
   <div style="display: grid; gap: 1rem; margin: 2rem 0;">
     <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem;">
       <h3 style="margin-top: 0;">RecallRadar Match API — $0.10 / call</h3>
-      <p>Machine-to-machine x402 screening across 54,544 normalized CPSC, FDA & Health Canada recall records. Settle via Base USDC.</p>
+      <p>Machine-to-machine x402 screening across 54,000+ normalized CPSC, FDA & Health Canada recall records. Settle via Base USDC.</p>
     </div>
     <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem;">
       <h3 style="margin-top: 0;">Signed Recall Match Report — $30 USD</h3>
-      <p>Instant inventory cross-reference against 54,544 US & Canadian safety enforcement records. Signed PDF and CSV audit report.</p>
+      <p>Instant inventory cross-reference against 54,000+ US & Canadian safety enforcement records. Signed PDF and CSV audit report.</p>
     </div>
     <div style="border: 2px solid #111; border-radius: 8px; padding: 1.25rem;">
       <h3 style="margin-top: 0;">Sovereign Data License — $2,400 / yr</h3>
@@ -81,7 +81,7 @@ const SKUS = [
 
   // RecallGuard (Human & Merchant)
 
-  { id: "recallguard-report", price: "$30 USD", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "One-time scan of inventory against 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Signed Recall Match Report (PDF + CSV)." },
+  { id: "recallguard-report", price: "$30 USD", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "One-time scan of inventory against 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Signed Recall Match Report (PDF + CSV)." },
 
   { id: "recallguard-monitoring", price: "$99 USD/mo", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "Monthly inventory re-scan + immediate recall expansion alerts." },
 
@@ -108,7 +108,7 @@ const SKUS = [
 
 const ENDPOINTS = [
 
-  { method: "GET", path: "/api/v1/health", auth: "None", price: "Free", desc: "54,544 normalized CPSC, FDA & Health Canada recall records. Host: recallguard-api.vercel.app" },
+  { method: "GET", path: "/api/v1/health", auth: "None", price: "Free", desc: "54,000+ normalized CPSC, FDA & Health Canada recall records. Host: recallguard-api.vercel.app" },
 
   { method: "GET", path: "/openapi.json", auth: "None", price: "Free", desc: "Spec on recallguard-api.vercel.app. Docs: recallguard-docs.vercel.app" },
 
@@ -368,7 +368,7 @@ export default function ManifestoPage() {
 
           <div className="per">one-time scan · instant PDF</div>
 
-          <p>Scan your inventory against 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Official signed compliance report with remedy protocols.</p>
+          <p>Scan your inventory against 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Official signed compliance report with remedy protocols.</p>
 
           <a className="btn small solid" href="https://buy.stripe.com/6oU4gAfis2aP21Z8c0fAc0k" target="_blank">Order Report ($30)</a>
 
@@ -396,7 +396,7 @@ export default function ManifestoPage() {
 
           <div className="per">per call · machine settlement</div>
 
-          <p>Machine-native HTTP 402 recall screening across 54,544 records. Pay and settle directly on Base.</p>
+          <p>Machine-native HTTP 402 recall screening across 54,000+ records. Pay and settle directly on Base.</p>
 
           <a className="btn small solid" href="/recall-report" target="_blank">Test Match API</a>
 
@@ -466,7 +466,7 @@ export default function ManifestoPage() {
 
       <div className="sec-head rv"><span className="sec-num">05</span><h2 className="sec-title">Run a compliance scan.</h2></div>
 
-      <p className="sec-sub rv">Signed Recall Match Report is <a href="/recall-report">$30 USD on Stripe</a>. Scan your inventory CSV directly against 54,544 normalized US & Canadian (CPSC, FDA & Health Canada) safety records with instant signed report generation. For enterprise feeds or private deployment, contact <a href="mailto:licensing@nanoempireai.com">licensing@nanoempireai.com</a> ($2,400/yr).</p>
+      <p className="sec-sub rv">Signed Recall Match Report is <a href="/recall-report">$30 USD on Stripe</a>. Scan your inventory CSV directly against 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) safety records with instant signed report generation. For enterprise feeds or private deployment, contact <a href="mailto:licensing@nanoempireai.com">licensing@nanoempireai.com</a> ($2,400/yr).</p>
 
 
 
@@ -510,7 +510,7 @@ export default function ManifestoPage() {
 
             <div className="text-[#8C92A4] text-xs tracking-widest mb-1 uppercase">Recall records</div>
 
-            <strong className="text-3xl font-bold text-white">54,544</strong><div className="text-[11px] text-[#8C92A4] mt-1 font-mono">54,544 Normalized CPSC, FDA & Health Canada Recall Records</div>
+            <strong className="text-3xl font-bold text-white">54,000+</strong><div className="text-[11px] text-[#8C92A4] mt-1 font-mono">54,000+ Normalized CPSC, FDA & Health Canada Recall Records</div>
 
           </div>
 
@@ -867,7 +867,7 @@ curl -si https://recallguard-api.vercel.app/api/v1/feed?limit=1
             From Jev Decision Routing to Thermodynamic Future-Freedom Maximization (F = T ∇S_τ)
           </h2>
           <p className="text-sm text-[#8C92A4] font-sans leading-relaxed max-w-4xl">
-            <strong>2026 Honesty Latch:</strong> Today Nano Empire AI is an early-stage deterministic verification and machine-settlement layer (54,544 normalized North American recall records, 882 federal tenders, 65 pre-audited MCP repositories, 1 operator self-test settled on Base block 51961194, 0 outside paying customers). Tool #7 on <code className="text-[#F4F1EA]">POST /api/mcp</code> (<code className="text-[#3ddc97]">jev_causal_entropy_router</code>) combines Jev-style routine-vs-hard model routing with Wissner-Gross Causal Entropy scoring (<code className="text-[#F4F1EA]">optionality_delta_bps</code>) and Ed25519 REA commitments.
+            <strong>2026 Honesty Latch:</strong> Today Nano Empire AI is an early-stage deterministic verification and machine-settlement layer (54,000+ normalized North American recall records, 882 federal tenders, 65 pre-audited MCP repositories, 1 operator self-test settled on Base block 51961194, 0 outside paying customers). Tool #7 on <code className="text-[#F4F1EA]">POST /api/mcp</code> (<code className="text-[#3ddc97]">jev_causal_entropy_router</code>) combines Jev-style routine-vs-hard model routing with Wissner-Gross Causal Entropy scoring (<code className="text-[#F4F1EA]">optionality_delta_bps</code>) and Ed25519 REA commitments.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4 pt-2">
             <div className="p-4 rounded-lg border border-[#8C92A4]/30 bg-[#0b101b] space-y-2">
