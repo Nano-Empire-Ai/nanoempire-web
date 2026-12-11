@@ -64,6 +64,7 @@ const MCP_TOOLS = [
       },
       required: ['name'],
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'recallradar_audit_manifest_info',
@@ -73,6 +74,7 @@ const MCP_TOOLS = [
       type: 'object',
       properties: {},
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'skillproof_verify_repo',
@@ -85,6 +87,7 @@ const MCP_TOOLS = [
       },
       required: ['repo'],
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'bidshield_triage_info',
@@ -96,6 +99,7 @@ const MCP_TOOLS = [
         naics_code: { type: 'string', description: 'Optional 6-digit NAICS industry code (e.g. 238220 for HVAC)' },
       },
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'bidshield_evaluate_solicitation_gate',
@@ -109,6 +113,7 @@ const MCP_TOOLS = [
       },
       required: ['solicitation_text'],
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'astryx_compose_proof_ui',
@@ -130,6 +135,7 @@ const MCP_TOOLS = [
       },
       required: ['component'],
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'jev_causal_entropy_router',
@@ -145,6 +151,7 @@ const MCP_TOOLS = [
       },
       required: ['action_summary'],
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'vcil_compliance_graph_verify',
@@ -160,6 +167,7 @@ const MCP_TOOLS = [
         naics_code: { type: 'string', description: 'Optional 6-digit NAICS code' },
       },
     },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
 ];
 
