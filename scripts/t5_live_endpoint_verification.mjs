@@ -131,7 +131,7 @@ async function run() {
     record(`T5-MCP-${name}`, `${WEB}/api/mcp`, 'mcp_tool_call', 'HTTP 200 valid result', `HTTP ${r.status}`, ok);
   }
 
-  // 2. recallguard-api health count consistency (54,544 === sum(sources))
+  // 2. recallguard-api health count consistency (>= 54,000 and dataset_count === sum(sources))
   const healthRes = await fetch(`${API}/api/v1/health`);
   const health = await healthRes.json();
   const sumSrc = Object.values(health.sources || {}).reduce(
@@ -142,9 +142,9 @@ async function run() {
     'T5-02-health-count',
     `${API}/api/v1/health`,
     'dataset_truth',
-    'HTTP 200, count=54544, sum=54544',
+    'HTTP 200, count>=54000, sum===count',
     `HTTP ${healthRes.status}, count=${health.dataset_count}, sum=${sumSrc}`,
-    healthRes.status === 200 && health.dataset_count === 54544 && sumSrc === 54544
+    healthRes.status === 200 && health.dataset_count >= 54000 && sumSrc === health.dataset_count
   );
 
   // 3. Host header spoofing on recallguard-api /api/v1/match
