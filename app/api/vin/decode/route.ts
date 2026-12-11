@@ -7,6 +7,7 @@ import {
   callFacilitatorVerify,
   callFacilitatorSettle,
   type X402Requirements,
+  type X402RequirementsV2Accept,
 } from '@/lib/eip3009';
 import {
   acquireInFlightLock,
@@ -46,7 +47,7 @@ function buildRequirements(): X402Requirements {
     scheme: 'exact',
     network: 'base',
     maxAmountRequired: PRICE_ATOMIC_USDC,
-    resource: 'https://www.nanoempireai.com/api/vin/decode',
+    resource: 'https://nanoempireai.com/api/vin/decode',
     description: 'RecallGuard VIN decode + NHTSA safety campaign lookup ($0.03 USDC)',
     mimeType: 'application/json',
     payTo: resolvePayTo(),
@@ -56,22 +57,45 @@ function buildRequirements(): X402Requirements {
   };
 }
 
+function buildRequirementsV2Accept(reqs: X402Requirements): X402RequirementsV2Accept {
+  return {
+    scheme: 'exact',
+    network: 'eip155:8453',
+    amount: reqs.maxAmountRequired,
+    asset: reqs.asset,
+    payTo: reqs.payTo,
+    maxTimeoutSeconds: reqs.maxTimeoutSeconds,
+    extra: reqs.extra,
+  };
+}
+
 function issue402Challenge(errorMessage = 'Payment Required') {
-  const reqs = {
-    ...buildRequirements(),
-    extensions: {
-      bazaar: {
-        listing: {
-          id: 'recallguard-vin-decode',
-          name: 'RecallGuard VIN Decode & Safety Campaigns',
-          description: 'NHTSA vPIC 17-character VIN decode and safety campaign defect match ($0.03 USDC on Base)',
-          price_usdc: PRICE_ATOMIC_USDC,
-          category: 'automotive',
-          tags: ['vin', 'recall', 'safety', 'nhtsa', 'automotive', 'recallguard'],
-        },
+  const baseReqs = buildRequirements();
+  const bazaarExt = {
+    bazaar: {
+      listing: {
+        id: 'recallguard-vin-decode',
+        name: 'RecallGuard VIN Decode & Safety Campaigns',
+        description: 'NHTSA vPIC 17-character VIN decode and safety campaign defect match ($0.03 USDC on Base)',
+        price_usdc: PRICE_ATOMIC_USDC,
+        category: 'automotive',
+        tags: ['vin', 'recall', 'safety', 'nhtsa', 'automotive', 'recallguard'],
       },
     },
   };
+  const reqs = { ...baseReqs, extensions: bazaarExt };
+  const v2Offer = {
+    x402Version: 2,
+    error: errorMessage,
+    resource: {
+      url: baseReqs.resource,
+      description: baseReqs.description,
+      mimeType: baseReqs.mimeType,
+    },
+    accepts: [buildRequirementsV2Accept(baseReqs)],
+    extensions: bazaarExt,
+  };
+  const paymentRequiredHeader = Buffer.from(JSON.stringify(v2Offer), 'utf8').toString('base64');
   return NextResponse.json(
     {
       x402Version: 1,
@@ -87,7 +111,11 @@ function issue402Challenge(errorMessage = 'Payment Required') {
     },
     {
       status: 402,
-      headers: { 'X-402-Challenge': 'true' },
+      headers: {
+        'X-402-Challenge': 'true',
+        'PAYMENT-REQUIRED': paymentRequiredHeader,
+        'Access-Control-Expose-Headers': 'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE',
+      },
     }
   );
 }
@@ -157,11 +185,11 @@ async function matchCampaigns(make: string, model: string, modelyear: string) {
 
 // ── Route Handler (C4: Validate -> Pre-verify -> Decode -> Settle ONLY on HTTP 200!) ──
 export async function POST(req: NextRequest) {
-  // 1. Check payment header presence first (402 if absent)
-  const xPaymentHeader = req.headers.get('x-payment');
+  // 1. Check payment header presence first (402 if absent; accepts v2 PAYMENT-SIGNATURE or v1 X-PAYMENT)
+  const xPaymentHeader = req.headers.get('payment-signature') || req.headers.get('x-payment');
   const legacyReceiptHeader = req.headers.get('X-402-Receipt');
   if (!xPaymentHeader && !legacyReceiptHeader) {
-    return issue402Challenge('Payment Required: send X-PAYMENT (x402 EIP-3009 Base USDC)');
+    return issue402Challenge('Payment Required: send PAYMENT-SIGNATURE (x402 v2) or X-PAYMENT (x402 v1) EIP-3009 Base USDC');
   }
 
   // 2. Parse & validate request body BEFORE settling (never charge buyer for 400 bad request!)
@@ -192,6 +220,8 @@ export async function POST(req: NextRequest) {
   //    but do NOT settle EIP-3009 until upstream vPIC decode succeeds!
   let lockKey = '';
   let x402Payload: any = null;
+  let x402Version: 1 | 2 = 1;
+  let facilitatorReqs: X402Requirements | X402RequirementsV2Accept = reqs;
   let verifiedPayer: string | null = null;
   let paymentKind: 'x402' | 'stripe' | null = null;
 
@@ -201,6 +231,8 @@ export async function POST(req: NextRequest) {
     if (!localCheck.ok || !localCheck.nonceKey) {
       return issue402Challenge(`Local EIP-3009 check failed (${localCheck.code}): ${localCheck.reason}`);
     }
+    x402Version = localCheck.x402Version === 2 ? 2 : 1;
+    facilitatorReqs = x402Version === 2 ? buildRequirementsV2Accept(reqs) : reqs;
     lockKey = localCheck.nonceKey;
     if (!acquireInFlightLock(lockKey)) {
       return issue402Challenge('Payment nonce already used or currently settling.');
@@ -210,7 +242,7 @@ export async function POST(req: NextRequest) {
         releaseInFlightLock(lockKey);
         return issue402Challenge('Payment replay rejected: EIP-3009 nonce already settled.');
       }
-      const v = await callFacilitatorVerify(x402Payload, reqs);
+      const v = await callFacilitatorVerify(x402Payload, facilitatorReqs, x402Version);
       if (!v.ok) {
         releaseInFlightLock(lockKey);
         return issue402Challenge(`Payment verification failed: ${v.reason}`);
@@ -301,7 +333,7 @@ export async function POST(req: NextRequest) {
 
     if (!isCached) {
       if (paymentKind === 'x402' && x402Payload) {
-        const s = await callFacilitatorSettle(x402Payload, reqs);
+        const s = await callFacilitatorSettle(x402Payload, facilitatorReqs, x402Version);
         if (!s.ok || !s.transaction) {
           return issue402Challenge(`Payment settlement failed: ${s.reason}`);
         }
@@ -361,6 +393,8 @@ export async function POST(req: NextRequest) {
     });
     if (paymentResponseHeader) {
       response.headers.set('X-PAYMENT-RESPONSE', paymentResponseHeader);
+      response.headers.set('PAYMENT-RESPONSE', paymentResponseHeader);
+      response.headers.set('Access-Control-Expose-Headers', 'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE');
     }
     return response;
   } catch (err: any) {

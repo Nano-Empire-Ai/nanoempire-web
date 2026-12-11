@@ -1,36 +1,60 @@
 {
-  "version": "1.1.0",
-  "x402Version": 1,
+  "version": "1.2.0",
+  "x402Versions": [1, 2],
   "name": "Nano Empire AI - RecallGuard & Agent Intelligence",
-  "description": "Autonomous Agent Tooling and x402 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009)",
+  "description": "Autonomous Agent Tooling and Dual x402 v1/v2 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009)",
   "facilitator": "https://facilitator.payai.network",
   "network": "eip155:8453",
   "networks": ["eip155:8453"],
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01",
+  "headers": {
+    "v2_challenge": "PAYMENT-REQUIRED",
+    "v2_payment": "PAYMENT-SIGNATURE",
+    "v2_receipt": "PAYMENT-RESPONSE",
+    "v1_payment": "X-PAYMENT",
+    "v1_receipt": "X-PAYMENT-RESPONSE"
+  },
   "documentation": "https://www.nanoempireai.com/llms.txt",
   "endpoints": [
     {
       "path": "/api/v1/guard",
-      "full_url": "https://recallguard-api.vercel.app/api/v1/guard",
+      "full_url": "https://nanoempireai.com/api/v1/guard",
       "method": "POST",
       "free": true,
       "paymentRequired": false,
       "price": "0",
+      "amount": "0",
       "maxAmountRequired": "0",
       "currency": "USDC",
       "network": "eip155:8453",
       "description": "Free pre-purchase / pre-listing recall guardrail (1-10 items, returns CLEAR or BLOCK_OR_UNLOCK)"
     },
     {
+      "path": "/api/v1/feed",
+      "full_url": "https://nanoempireai.com/api/v1/feed",
+      "method": "GET",
+      "free": false,
+      "paymentRequired": true,
+      "price": "0.05",
+      "amount": "50000",
+      "maxAmountRequired": "50000",
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "description": "Paginated North American product recall feed (US CPSC, FDA & Health Canada, $0.05 USDC per call)"
+    },
+    {
       "path": "/api/v1/match",
-      "full_url": "https://recallguard-api.vercel.app/api/v1/match",
+      "full_url": "https://nanoempireai.com/api/v1/match",
       "method": "POST",
+      "free": false,
+      "paymentRequired": true,
       "price": "0.10",
+      "amount": "100000",
       "maxAmountRequired": "100000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Real-time product recall screening (1-100 items) against 54,544 US CPSC, FDA & Health Canada records",
+      "description": "Real-time product recall screening (1-100 items) against US CPSC, FDA & Health Canada enforcement databases ($0.10 USDC per call)",
       "extensions": {
         "bazaar": {
           "category": "compliance",
@@ -57,24 +81,17 @@
       }
     },
     {
-      "path": "/api/v1/feed",
-      "full_url": "https://recallguard-api.vercel.app/api/v1/feed",
-      "method": "GET",
-      "price": "0.05",
-      "maxAmountRequired": "50000",
-      "currency": "USDC",
-      "network": "eip155:8453",
-      "description": "Paginated normalized US & Canadian recall feed (CPSC, FDA, Health Canada)"
-    },
-    {
       "path": "/api/vin/decode",
-      "full_url": "https://www.nanoempireai.com/api/vin/decode",
+      "full_url": "https://nanoempireai.com/api/vin/decode",
       "method": "POST",
+      "free": false,
+      "paymentRequired": true,
       "price": "0.03",
+      "amount": "30000",
       "maxAmountRequired": "30000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "NHTSA vPIC decode and safety campaign defect match",
+      "description": "NHTSA vPIC 17-character VIN decode and safety campaign defect match ($0.03 USDC per call)",
       "extensions": {
         "bazaar": {
           "category": "automotive",

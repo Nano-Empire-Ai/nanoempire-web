@@ -42,6 +42,16 @@ export interface X402Requirements {
   extra: { name: string; version: string };
 }
 
+export interface X402RequirementsV2Accept {
+  scheme: 'exact';
+  network: 'eip155:8453';
+  amount: string;
+  asset: string;
+  payTo: string;
+  maxTimeoutSeconds: number;
+  extra: { name: string; version: string };
+}
+
 export interface Eip3009VerifyResult {
   ok: boolean;
   code?: string;
@@ -49,6 +59,7 @@ export interface Eip3009VerifyResult {
   payer?: string | null;
   amount?: string;
   nonceKey?: string;
+  x402Version?: 1 | 2;
 }
 
 export function resolvePayTo(): `0x${string}` {
@@ -96,10 +107,33 @@ export async function verifyEip3009Locally(
   expiryBufferSec = DEFAULT_EXPIRY_BUFFER_SEC
 ): Promise<Eip3009VerifyResult> {
   if (!paymentPayload || typeof paymentPayload !== 'object') {
-    return { ok: false, code: 'malformed_payload', reason: 'Invalid X-PAYMENT payload' };
+    return { ok: false, code: 'malformed_payload', reason: 'Invalid payment payload' };
   }
-  if (Number(paymentPayload.x402Version) !== 1 || paymentPayload.scheme !== 'exact' || paymentPayload.network !== 'base') {
-    return { ok: false, code: 'unsupported_scheme', reason: 'Expected x402Version 1, scheme exact, network base' };
+  const version = Number(paymentPayload.x402Version);
+  if (version !== 1 && version !== 2) {
+    return { ok: false, code: 'unsupported_version', reason: 'Expected x402Version 1 or 2' };
+  }
+  if (version === 1) {
+    if (paymentPayload.scheme !== 'exact' || paymentPayload.network !== 'base') {
+      return { ok: false, code: 'unsupported_scheme', reason: 'Expected x402Version 1, scheme exact, network base' };
+    }
+  } else {
+    const acc = paymentPayload.accepted;
+    if (!acc || typeof acc !== 'object') {
+      return { ok: false, code: 'missing_accepted', reason: 'x402 v2 payload missing accepted requirements object' };
+    }
+    if (acc.scheme !== 'exact' || acc.network !== 'eip155:8453') {
+      return { ok: false, code: 'unsupported_scheme', reason: 'Expected x402Version 2, scheme exact, network eip155:8453' };
+    }
+    if (String(acc.payTo || '').toLowerCase() !== reqs.payTo.toLowerCase()) {
+      return { ok: false, code: 'accepted_payto_mismatch', reason: 'x402 v2 accepted.payTo does not match server offer' };
+    }
+    if (String(acc.asset || '').toLowerCase() !== reqs.asset.toLowerCase()) {
+      return { ok: false, code: 'accepted_asset_mismatch', reason: 'x402 v2 accepted.asset does not match server offer' };
+    }
+    if (String(acc.amount ?? acc.maxAmountRequired ?? '') !== reqs.maxAmountRequired) {
+      return { ok: false, code: 'accepted_amount_mismatch', reason: 'x402 v2 accepted.amount does not match server offer' };
+    }
   }
   const inner = paymentPayload.payload;
   const auth = inner?.authorization;
@@ -193,18 +227,23 @@ export async function verifyEip3009Locally(
       payer: recovered,
       amount: value.toString(),
       nonceKey: `eip3009:${recovered.toLowerCase()}:${nonce.toLowerCase()}`,
+      x402Version: version as 1 | 2,
     };
   } catch (err: any) {
     return { ok: false, code: 'invalid_eip3009_signature', reason: String(err?.message || 'EIP-712 recovery failed').slice(0, 140), payer: from };
   }
 }
 
-export async function callFacilitatorVerify(paymentPayload: any, paymentRequirements: X402Requirements): Promise<{ ok: boolean; payer?: string; reason?: string }> {
+export async function callFacilitatorVerify(
+  paymentPayload: any,
+  paymentRequirements: X402Requirements | X402RequirementsV2Accept,
+  x402Version: 1 | 2 = 1
+): Promise<{ ok: boolean; payer?: string; reason?: string }> {
   try {
     const res = await fetch(`${resolveFacilitatorUrl()}/verify`, {
       method: 'POST',
       headers: buildFacilitatorHeaders(),
-      body: JSON.stringify({ x402Version: 1, paymentPayload, paymentRequirements }),
+      body: JSON.stringify({ x402Version, paymentPayload, paymentRequirements }),
       signal: AbortSignal.timeout(15000),
     });
     const json = await res.json().catch(() => null);
@@ -217,12 +256,16 @@ export async function callFacilitatorVerify(paymentPayload: any, paymentRequirem
   }
 }
 
-export async function callFacilitatorSettle(paymentPayload: any, paymentRequirements: X402Requirements): Promise<{ ok: boolean; transaction?: string; payer?: string; network?: string; reason?: string }> {
+export async function callFacilitatorSettle(
+  paymentPayload: any,
+  paymentRequirements: X402Requirements | X402RequirementsV2Accept,
+  x402Version: 1 | 2 = 1
+): Promise<{ ok: boolean; transaction?: string; payer?: string; network?: string; reason?: string }> {
   try {
     const res = await fetch(`${resolveFacilitatorUrl()}/settle`, {
       method: 'POST',
       headers: buildFacilitatorHeaders(),
-      body: JSON.stringify({ x402Version: 1, paymentPayload, paymentRequirements }),
+      body: JSON.stringify({ x402Version, paymentPayload, paymentRequirements }),
       signal: AbortSignal.timeout(25000),
     });
     const json = await res.json().catch(() => null);
@@ -230,7 +273,7 @@ export async function callFacilitatorSettle(paymentPayload: any, paymentRequirem
     if (!res.ok || !json || json.success !== true || !TX_HASH_RE.test(txHash)) {
       return { ok: false, reason: String(json?.errorReason || json?.error || (!TX_HASH_RE.test(txHash) ? 'missing valid tx hash' : `HTTP ${res.status}`)) };
     }
-    return { ok: true, transaction: txHash, payer: json.payer, network: json.network || 'base' };
+    return { ok: true, transaction: txHash, payer: json.payer, network: json.network || (x402Version === 2 ? 'eip155:8453' : 'base') };
   } catch (err: any) {
     return { ok: false, reason: `Facilitator settle unavailable: ${String(err?.message || err).slice(0, 100)}` };
   }
