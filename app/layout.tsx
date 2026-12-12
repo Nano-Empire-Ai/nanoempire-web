@@ -64,6 +64,9 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#07090D] text-[#F4F1EA]`}>
         {children}
+        <footer style={{ textAlign: "center", padding: "1rem 0 1.5rem" }}>
+          <a href="https://serverdex.io/server/com-nanoempireai-recallguard?utm_source=report-badge"><img src="https://serverdex.io/server/com-nanoempireai-recallguard/report-badge.svg" alt="RecallGuard — North American Product Recall & VIN Verification MCP — Serverdex Report Card A" height="22" /></a>
+        </footer>
       </body>
     </html>
   );
