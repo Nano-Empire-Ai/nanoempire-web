@@ -1,10 +1,10 @@
 {
   "schema": "nanoempire/lindy-uptime/v1",
   "clock_started_utc": "2026-12-11",
-  "last_checked_utc": "2026-12-13T03:33:27Z",
+  "last_checked_utc": "2026-12-14T02:56:17Z",
   "target_days": 30,
-  "consecutive_pass_days": 2,
-  "total_days_logged": 2,
+  "consecutive_pass_days": 3,
+  "total_days_logged": 3,
   "failed_days": 0,
   "latest_all_pass": true,
   "days": [
@@ -78,6 +78,43 @@
           "url": "https://www.nanoempireai.com/api/mcp",
           "status": 200,
           "ms": 258,
+          "pass": true
+        }
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "checked_at_utc": "2026-12-14T02:56:17Z",
+      "all_pass": true,
+      "checks": {
+        "feed": {
+          "url": "https://recallguard-api.vercel.app/api/v1/feed",
+          "status": 402,
+          "ms": 391,
+          "pass": true
+        },
+        "match": {
+          "url": "https://recallguard-api.vercel.app/api/v1/match",
+          "status": 402,
+          "ms": 202,
+          "pass": true
+        },
+        "guard": {
+          "url": "https://recallguard-api.vercel.app/api/v1/guard",
+          "status": 200,
+          "ms": 1911,
+          "pass": true
+        },
+        "vin": {
+          "url": "https://nanoempireai.com/api/vin/decode",
+          "status": 402,
+          "ms": 496,
+          "pass": true
+        },
+        "mcp": {
+          "url": "https://www.nanoempireai.com/api/mcp",
+          "status": 200,
+          "ms": 184,
           "pass": true
         }
       }
