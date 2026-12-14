@@ -17,6 +17,7 @@ import {
   markReceiptConsumedInMemory,
   ReplayStorageError,
 } from '@/lib/replay-guard';
+import { VIN_BAZAAR, VIN_DESCRIPTION, enrichResource, withBazaarDiscovery } from '@/lib/bazaar-discovery';
 
 // ── Config ──────────────────────────────────────────────────────────
 const VPIC_BASE = 'https://vpic.nhtsa.dot.gov/api/vehicles';
@@ -48,7 +49,7 @@ function buildRequirements(): X402Requirements {
     network: 'base',
     maxAmountRequired: PRICE_ATOMIC_USDC,
     resource: 'https://nanoempireai.com/api/vin/decode',
-    description: 'RecallGuard VIN decode + NHTSA safety campaign lookup ($0.03 USDC)',
+    description: VIN_DESCRIPTION,
     mimeType: 'application/json',
     payTo: resolvePayTo(),
     maxTimeoutSeconds: 60,
@@ -71,27 +72,30 @@ function buildRequirementsV2Accept(reqs: X402Requirements): X402RequirementsV2Ac
 
 function issue402Challenge(errorMessage = 'Payment Required') {
   const baseReqs = buildRequirements();
-  const bazaarExt = {
-    bazaar: {
-      listing: {
+  const bazaarExt = withBazaarDiscovery(
+    {
+      bazaar: {
+        listing: {
         id: 'recallguard-vin-decode',
         name: 'RecallGuard VIN Decode & Safety Campaigns',
         description: 'NHTSA vPIC 17-character VIN decode and safety campaign defect match ($0.03 USDC on Base)',
         price_usdc: PRICE_ATOMIC_USDC,
         category: 'automotive',
-        tags: ['vin', 'recall', 'safety', 'nhtsa', 'automotive', 'recallguard'],
+          tags: ['vin', 'recall', 'safety', 'nhtsa', 'automotive', 'recallguard'],
+        },
       },
     },
-  };
+    VIN_BAZAAR,
+  );
   const reqs = { ...baseReqs, extensions: bazaarExt };
   const v2Offer = {
     x402Version: 2,
     error: errorMessage,
-    resource: {
-      url: baseReqs.resource,
-      description: baseReqs.description,
-      mimeType: baseReqs.mimeType,
-    },
+    resource: enrichResource(
+      { url: baseReqs.resource },
+      VIN_DESCRIPTION,
+      ['vin', 'recall', 'safety', 'nhtsa', 'automotive'],
+    ),
     accepts: [buildRequirementsV2Accept(baseReqs)],
     extensions: bazaarExt,
   };
