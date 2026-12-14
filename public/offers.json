@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "issuer": "rob@nanoempireai.com",
   "chain": "base",
   "payment_rail": "x402",
@@ -16,7 +16,7 @@
   "mcp_repos_indexed_exact": 77,
   "mcp_repos_as_of": "2026-12-14",
   "headline_counts": "54,000+ recall records, rebuilt daily; 800+ live tenders; 70+ pre-audited MCP repos",
-  "updated": "2026-12-14T18:45:00Z",
+  "updated": "2026-12-14T18:58:03Z",
   "next_refresh": "2026-12-15T08:00:00Z",
   "honest_ledger_status": {
     "outside_paying_customers": 0,
@@ -130,12 +130,14 @@
       "price_usd": 499,
       "price_micro_usd": 499000000,
       "currency": "USD",
-      "rail": "upwork",
-      "payment_link": "https://www.upwork.com/services/product/writing-translation-a-compliance-matrix-of-every-mandatory-requirement-in-your-government-rfp-2074328625924014322",
+      "rail": "stripe",
+      "payment_link": "https://buy.stripe.com/14A00k3zK8zdeOL9g4fAc0H",
+      "upwork_link": "https://www.upwork.com/services/product/writing-translation-a-compliance-matrix-of-every-mandatory-requirement-in-your-government-rfp-2074328625924014322",
       "method": "UPWORK_OR_STRIPE",
       "capability": "procurement-compliance",
       "manifest": null,
-      "status": "live"
+      "status": "live",
+      "stripe_price_id": "price_1UmeRFKm83mOzFpMrqZYmXeF"
     },
     {
       "id": "bidshield-full",
@@ -144,12 +146,15 @@
       "price_usd": 999,
       "price_micro_usd": 999000000,
       "currency": "USD",
-      "rail": "upwork",
-      "payment_link": "https://www.upwork.com/services/product/writing-translation-a-compliance-matrix-of-every-mandatory-requirement-in-your-government-rfp-2074328625924014322",
-      "method": "UPWORK_OR_INVOICE",
+      "interval": "monthly",
+      "rail": "stripe",
+      "payment_link": "https://buy.stripe.com/aFacN65HS7v95eb2RGfAc0I",
+      "upwork_link": "https://www.upwork.com/services/product/writing-translation-a-compliance-matrix-of-every-mandatory-requirement-in-your-government-rfp-2074328625924014322",
+      "method": "UPWORK_OR_STRIPE",
       "capability": "procurement-compliance",
       "manifest": null,
-      "status": "live"
+      "status": "live",
+      "stripe_price_id": "price_1UmeRLKm83mOzFpMy75zqvib"
     },
     {
       "id": "skillproof-status",
@@ -197,10 +202,11 @@
       "currency": "USD",
       "interval": "annual",
       "rail": "stripe",
-      "payment_link": "https://buy.stripe.com/9B6cN69Y86r59ur77WfAc0o",
-      "method": "STRIPE_CHECKOUT",
+      "payment_link": "https://buy.stripe.com/9B6aEY6LWcPtbCz8c0fAc0G",
+      "method": "STRIPE_SUBSCRIPTION",
       "capability": "enterprise-data-license",
-      "status": "live"
+      "status": "live",
+      "stripe_price_id": "price_1UmeR7Km83mOzFpMqak8kh8E"
     },
     {
       "id": "bidshield-tender-feed",
