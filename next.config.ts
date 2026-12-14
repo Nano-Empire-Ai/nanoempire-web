@@ -58,14 +58,6 @@ const nextConfig: NextConfig = {
         destination: "/manifests.html",
       },
       {
-        source: "/api/v1/feed",
-        destination: "https://recallguard-api.vercel.app/api/v1/feed",
-      },
-      {
-        source: "/api/v1/match",
-        destination: "https://recallguard-api.vercel.app/api/v1/match",
-      },
-      {
         source: "/api/v1/guard",
         destination: "https://recallguard-api.vercel.app/api/v1/guard",
       },
