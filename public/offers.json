@@ -16,7 +16,7 @@
   "mcp_repos_indexed_exact": 77,
   "mcp_repos_as_of": "2026-12-14",
   "headline_counts": "54,000+ recall records, rebuilt daily; 800+ live tenders; 70+ pre-audited MCP repos",
-  "updated": "2026-12-14T15:47:00Z",
+  "updated": "2026-12-14T18:45:00Z",
   "next_refresh": "2026-12-15T08:00:00Z",
   "honest_ledger_status": {
     "outside_paying_customers": 0,
@@ -201,6 +201,26 @@
       "method": "STRIPE_CHECKOUT",
       "capability": "enterprise-data-license",
       "status": "live"
+    },
+    {
+      "id": "bidshield-tender-feed",
+      "name": "BidShield Tender Feed API",
+      "description": "Filtered live government tenders (800+ index, rebuilt daily) via HTTP 402 on Base: keyword, closing window, minimum value, jurisdiction. Free counts at ?preview=1.",
+      "price_usd": 0.05,
+      "price_micro_usd": 50000,
+      "currency": "USDC",
+      "rail": "x402",
+      "endpoint": "https://www.nanoempireai.com/api/v1/tenders",
+      "method": "GET",
+      "capability": "tender-feed",
+      "status": "live",
+      "accepts": {
+        "scheme": "exact",
+        "network": "base",
+        "maxAmountRequired": "50000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01"
+      }
     }
   ]
 }

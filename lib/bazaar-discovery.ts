@@ -253,3 +253,37 @@ export function enrichResource(
     tags,
   };
 }
+
+export const TENDERS_DESCRIPTION =
+  'BidShield Tender Feed ($0.05 USDC/call, x402 on Base): filtered live government tenders from an 800+ solicitation index rebuilt daily. Filter by keyword, closing window, minimum contract value, and jurisdiction. Returns solicitation id, buyer, NAICS, contract midpoint, closing time, mandatory gates, missing-annex count, and official notice URL. Free counts at ?preview=1. Use to find biddable work before deadlines.';
+
+export const TENDERS_BAZAAR = queryDiscovery({
+  queryExample: { closing_within_hours: 72, limit: 25 },
+  querySchema: {
+    type: 'object',
+    properties: {
+      keyword: { type: 'string', description: 'Match title, buyer, category, or description' },
+      closing_within_hours: { type: 'number', description: 'Only tenders closing within this many hours' },
+      min_value_usd: { type: 'number', description: 'Minimum contract midpoint in USD' },
+      jurisdiction: { type: 'string', description: 'Substring match, e.g. Canada Federal' },
+      limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+    },
+  },
+  outputExample: {
+    data: [{ solicitation_id: 'MX-000000000000', title: 'Example tender', buyer: 'Example buyer',
+      closes_at: '2026-12-20T14:00:00', contract_midpoint_usd: 250000,
+      mandatory_gates: [], notice_url: 'https://example.invalid/notice' }],
+    total_matching: 40, returned: 25, total_tenders: 932, closing_within_72h: 40,
+    dataset_last_updated: '2026-12-14T02:21:43Z',
+  },
+  outputSchema: {
+    type: 'object',
+    properties: {
+      data: { type: 'array', items: { type: 'object', additionalProperties: true } },
+      total_matching: { type: 'integer' }, returned: { type: 'integer' },
+      total_tenders: { type: 'integer' }, closing_within_72h: { type: 'integer' },
+      dataset_last_updated: { type: ['string', 'null'] },
+    },
+    additionalProperties: true,
+  },
+});

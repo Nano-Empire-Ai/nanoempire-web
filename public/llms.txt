@@ -44,6 +44,9 @@ Contact: rob@nanoempireai.com
   Unpaid calls return HTTP 402.
 - RecallGuard VIN Decode + NHTSA Safety Campaigns, $0.03 USDC per call (x402 on Base, eip155:8453): POST https://www.nanoempireai.com/api/vin/decode
   Input: {"vin":"17-char VIN"}
+- BidShield Tender Feed, $0.05 USDC per call (x402 on Base, eip155:8453): GET https://www.nanoempireai.com/api/v1/tenders
+  Filters: ?keyword=&closing_within_hours=72&min_value_usd=&jurisdiction=&limit=25 — 800+ live tenders, rebuilt daily.
+  Free counts: GET https://www.nanoempireai.com/api/v1/tenders?preview=1 — unpaid data calls return HTTP 402.
 - TypeScript / Node.js x402 Client SDK (npm): `npm install nanoempire-sdk` (v1.1.4 — x402 v1 + v2, local off-chain EIP-3009 signing, default $0.50 USDC spend cap, optional `allowedPayees` allowlist)
 - Streamable HTTP MCP Server (8 live tools): POST https://www.nanoempireai.com/api/mcp
   Tools: `recallradar_check_product`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`
