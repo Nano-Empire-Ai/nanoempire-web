@@ -66,6 +66,7 @@ export default function RootLayout({
         {children}
         <footer style={{ textAlign: "center", padding: "1rem 0 1.5rem" }}>
           <a href="https://serverdex.io/server/com-nanoempireai-recallguard?utm_source=report-badge"><img src="https://serverdex.io/server/com-nanoempireai-recallguard/report-badge.svg" alt="RecallGuard — North American Product Recall & VIN Verification MCP — Serverdex Report Card A" height="22" /></a>
+          <a href="https://www.agenthunter.io/agent/recallguard-north-american-product-recall-vin-verification-mcp" target="_blank" rel="noopener" style={{ marginLeft: "0.5rem" }}><img src="https://www.agenthunter.io/badge_auto.svg" alt="Featured on AgentHunter" height="22" /></a>
         </footer>
       </body>
     </html>
