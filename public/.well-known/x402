@@ -1,11 +1,23 @@
 {
-  "version": "1.2.0",
-  "x402Versions": [1, 2],
+  "version": 1,
+  "schemaVersion": "1.2.1",
+  "resources": [
+    "https://www.nanoempireai.com/api/v1/feed",
+    "https://www.nanoempireai.com/api/v1/match",
+    "https://www.nanoempireai.com/api/vin/decode"
+  ],
+  "instructions": "Screen consumer products free first with POST https://www.nanoempireai.com/api/v1/guard. Pay per call via x402 USDC on Base mainnet (eip155:8453) for GET /api/v1/feed ($0.05), POST /api/v1/match ($0.10), and POST /api/vin/decode ($0.03).",
+  "x402Versions": [
+    1,
+    2
+  ],
   "name": "Nano Empire AI - RecallGuard & Agent Intelligence",
   "description": "Autonomous Agent Tooling and Dual x402 v1/v2 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009)",
   "facilitator": "https://facilitator.payai.network",
   "network": "eip155:8453",
-  "networks": ["eip155:8453"],
+  "networks": [
+    "eip155:8453"
+  ],
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01",
   "headers": {
@@ -67,14 +79,22 @@
                 "description": "1-100 product objects of {name, brand, upc}"
               }
             },
-            "required": ["items"]
+            "required": [
+              "items"
+            ]
           },
           "output": {
             "type": "object",
             "properties": {
-              "results": { "type": "array" },
-              "threshold": { "type": "number" },
-              "dataset_built_at": { "type": "string" }
+              "results": {
+                "type": "array"
+              },
+              "threshold": {
+                "type": "number"
+              },
+              "dataset_built_at": {
+                "type": "string"
+              }
             }
           }
         }
@@ -104,7 +124,9 @@
                 "description": "17-character Vehicle Identification Number"
               }
             },
-            "required": ["vin"]
+            "required": [
+              "vin"
+            ]
           }
         }
       }
