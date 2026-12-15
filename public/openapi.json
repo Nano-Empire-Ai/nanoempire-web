@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Nano Empire AI \u2014 Unified Machine-Native APIs",
-    "version": "1.7.1",
+    "version": "1.7.2",
     "description": "Unified OpenAPI 3.1.0 specification for Nano Empire AI deterministic verification and machine-settlement endpoints: RecallGuard US CPSC, FDA & Health Canada product recall API (free POST /api/v1/guard; x402 USDC on Base for GET /api/v1/feed $0.05, POST /api/v1/match $0.10, and POST /api/vin/decode $0.03), Streamable HTTP MCP (/api/mcp), SkillProof 70+ Pre-Audited Repos & RFC 8785 JCS Ed25519 Trust Manifest Status (/api/skillproof/status), BidShield Deontic Compliance Gate (/api/bidshield/gate), and x402 Pre-Settlement Overpayment Guard (/api/x402/guard). Corpus: 54,000+ records, rebuilt daily.",
     "contact": {
       "name": "Nano Empire AI",
@@ -353,7 +353,8 @@
               "x402": {}
             }
           ]
-        }
+        },
+        "description": "SEO Keywords: product recall feed, CPSC recalls, FDA food drug device recalls, Health Canada CFIA recalls, North America safety alerts, x402 Base USDC."
       }
     },
     "/api/v1/match": {
@@ -399,7 +400,8 @@
               "x402": {}
             }
           ]
-        }
+        },
+        "description": "SEO Keywords: product recall check, UPC GTIN EAN lookup, SKU recall matcher, CPSC FDA Health Canada recall screening, shopping agent guardrail, ecommerce marketplace compliance, x402 USDC."
       }
     },
     "/orchestrator/v1/trial": {
@@ -633,7 +635,7 @@
     "/recallguard/v1/feed": {
       "get": {
         "summary": "RecallGuard Feed (with trial)",
-        "description": "Get recall feed with trial token or x402 payment.",
+        "description": "Get recall feed with trial token or x402 payment. SEO Keywords: RecallGuard feed, CPSC FDA Health Canada product recalls, daily safety delta, x402 Base USDC.",
         "operationId": "recallguardFeed",
         "parameters": [
           {
@@ -751,7 +753,7 @@
     "/recallguard/v1/match": {
       "post": {
         "summary": "RecallGuard Match (with trial)",
-        "description": "Match inventory against recalls with trial token or x402 payment.",
+        "description": "Match inventory against recalls with trial token or x402 payment. SEO Keywords: RecallGuard match, batch inventory recall check, UPC GTIN recall lookup, CPSC FDA Health Canada, x402 USDC.",
         "operationId": "recallguardMatch",
         "requestBody": {
           "content": {
@@ -1046,7 +1048,7 @@
         "x-payment-required": true,
         "x-price": "0.03",
         "x-network": "eip155:8453",
-        "description": "Decode a 11-17 character automotive VIN via NHTSA vPIC and cross-check active NHTSA vehicle safety recall campaigns ($0.03 USDC on Base mainnet via x402 v1/v2).",
+        "description": "Decode a 11-17 character automotive VIN via NHTSA vPIC and cross-check active NHTSA vehicle safety recall campaigns ($0.03 USDC on Base mainnet via x402 v1/v2). SEO Keywords: VIN decoder API, NHTSA vehicle recalls, automotive safety campaign lookup, 17-character VIN check, vPIC decode, x402 USDC Base.",
         "requestBody": {
           "required": true,
           "content": {

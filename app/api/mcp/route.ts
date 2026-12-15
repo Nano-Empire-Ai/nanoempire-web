@@ -54,25 +54,45 @@ const MCP_TOOLS = [
   {
     name: 'recallradar_check_product',
     description:
-      'SUPPORTS: Deterministic sub-second consumer product screening (by name, brand, or UPC/GTIN) against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records plus CPSC Unilateral Safety Warnings (including manufacturer-refused recalls like the 393,000 Tristar pressure cookers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,000+ record corpus. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.',
+      'SUPPORTS: Deterministic sub-second consumer product screening (by name, brand, or UPC/GTIN) against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records plus CPSC Unilateral Safety Warnings (including manufacturer-refused recalls like the 393,000 Tristar pressure cookers). USAGE GUIDELINES: Call this tool first whenever evaluating any consumer product, SKU, or UPC/GTIN before checkout, resale, or procurement; pass `name` (required) plus `brand` and/or `upc` when available for higher precision. For batch inventory (>10 items) or full x402 machine receipts, escalate to POST https://recallguard.nanoempireai.com/api/v1/match ($0.10 USDC on Base). For automotive 17-character VINs, use `recallguard_vin_decode` instead. DIFFERS FROM BASELINE: Exact entity resolution against a hash-locked 54,000+ record corpus. EXCLUDES: Informational safety intelligence only; does not issue statutory legal warranties or physical lab testing certifications.',
     inputSchema: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Product title or model name' },
-        brand: { type: 'string', description: 'Manufacturer or brand name' },
-        upc: { type: 'string', description: 'Optional UPC / GTIN / EAN barcode' },
+        name: { type: 'string', description: 'Product title or model name (e.g. "Snuga Swing", "Dyson V15")' },
+        brand: { type: 'string', description: 'Manufacturer or brand name (e.g. "Fisher-Price", "Dyson")' },
+        upc: { type: 'string', description: 'Optional 12-14 digit UPC / GTIN / EAN barcode for exact match' },
       },
       required: ['name'],
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
-    name: 'recallradar_audit_manifest_info',
+    name: 'recallguard_vin_decode',
     description:
-      'SUPPORTS: Pricing and endpoint discovery for full wholesale/liquidation manifest audits ($30 USD flat Recall Match Report, $99 CAD/mo Merchant Shield, $2,400/yr Enterprise Data License, and x402 Base USDC $0.10/call match & $0.03/call VIN decode endpoints). DIFFERS FROM BASELINE: Unlike opaque enterprise quote forms, returns deterministic micro_usd pricing and instant settlement URLs. EXCLUDES: Does not execute a paid credit card charge without explicit human or x402 signature.',
+      'SUPPORTS: Automotive 11-17 character VIN syntax pre-validation and x402 v1/v2 NHTSA vPIC + vehicle safety recall campaign invocation spec ($0.03 USDC on Base at POST https://www.nanoempireai.com/api/vin/decode). USAGE GUIDELINES: Use whenever an agent has a vehicle identification number (VIN) to decode or check for open NHTSA recall campaigns. Pre-validates character rules (rejects invalid I, O, Q or wrong length locally before spending USDC) and returns the exact x402 payment requirements (30000 atomic USDC on eip155:8453). For non-automotive consumer products/UPCs, use `recallradar_check_product` instead. EXCLUDES: Does not execute a paid x402 transaction without explicit client PAYMENT-SIGNATURE.',
     inputSchema: {
       type: 'object',
-      properties: {},
+      properties: {
+        vin: { type: 'string', minLength: 11, maxLength: 17, description: '11-17 character automotive VIN (letters I, O, Q excluded), e.g. "1HGBH41JXMN109186"' },
+        modelyear: { type: 'string', pattern: '^\\d{4}$', description: 'Optional 4-digit model year hint (e.g. "2022")' },
+      },
+      required: ['vin'],
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'recallradar_audit_manifest_info',
+    description:
+      'SUPPORTS: Deterministic pricing, endpoint URLs, and x402/Stripe settlement discovery for RecallGuard tiers ($0.00 Guard, $0.05 Feed, $0.10 Match, $0.03 VIN Decode, $30 USD Recall Match Report, $99 CAD/mo Merchant Shield, $2,400/yr Enterprise Data License). USAGE GUIDELINES: Call when an agent or buyer asks for pricing, API endpoints, Base USDC payment terms, or checkout links; pass optional `tier` to filter to one pricing rail. Do NOT call this to screen an actual product—use `recallradar_check_product` or `recallguard_vin_decode` instead. EXCLUDES: Does not charge any card or wallet.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tier: {
+          type: 'string',
+          enum: ['all', 'x402', 'report', 'merchant_shield', 'enterprise'],
+          description: 'Optional filter for a specific pricing rail (default: "all")',
+        },
+      },
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -92,7 +112,7 @@ const MCP_TOOLS = [
   {
     name: 'bidshield_triage_info',
     description:
-      'SUPPORTS: Pre-bid compliance triage discovery across 800+ live federal solicitations (CanadaBuys, SAM.gov) and locked human-verified audit tiers ($299 USD Pilot, $499 USD Standard 19-Column Matrix, $999/mo Full Retainer). DIFFERS FROM BASELINE: Unlike generic proposal-writing bots that generate unverified prose, BidShield focuses strictly on fatal disqualifier detection before bid preparation spend. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
+      'SUPPORTS: Pre-bid compliance triage discovery across 800+ live federal solicitations (CanadaBuys, SAM.gov) and locked human-verified audit tiers ($299 USD Pilot, $499 USD Standard 19-Column Matrix, $999/mo Full Retainer). USAGE GUIDELINES: Call when discovering BidShield pricing, NAICS coverage, or live tender feeds; to evaluate actual RFP/solicitation clause text for fatal disqualifiers, call `bidshield_evaluate_solicitation_gate` instead. DIFFERS FROM BASELINE: Deterministic fatal disqualifier triage before bid preparation spend. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -203,14 +223,17 @@ export async function GET(req: Request) {
   logMcpCaller(req, 'GET', 'manifest');
   return NextResponse.json({
     name: 'recallradar-mcp',
-    version: '1.1.0',
+    version: '1.1.5',
     protocol: 'mcp-streamable-http',
     provider: 'Nano Empire AI',
     endpoint: 'https://www.nanoempireai.com/api/mcp',
     pricing: {
+      guard_call_usd: 0.0,
+      vin_decode_call_usd: 0.03,
       feed_call_usd: 0.05,
       match_call_usd: 0.10,
       manifest_certificate_usd: 30.0,
+      merchant_shield_cad_mo: 99.0,
       command_center_yearly_usd: 2400.0,
     },
     tools: MCP_TOOLS,
@@ -232,7 +255,7 @@ export async function POST(req: Request) {
           capabilities: { tools: {} },
           serverInfo: {
             name: 'recallradar-mcp',
-            version: '1.1.0',
+            version: '1.1.5',
           },
         },
       });
@@ -283,7 +306,11 @@ export async function POST(req: Request) {
         });
       }
 
-      if (toolName === 'recallradar_audit_manifest_info') {
+      if (toolName === 'recallguard_vin_decode') {
+        const rawVin = String(args.vin || '').trim().toUpperCase();
+        const rawYear = args.modelyear ? String(args.modelyear).trim() : undefined;
+        const vinValid = /^[A-HJ-NPR-Z0-9]{11,17}$/.test(rawVin.replace(/[*]/g, 'X'));
+        const yearValid = !rawYear || /^\d{4}$/.test(rawYear);
         return NextResponse.json({
           jsonrpc,
           id,
@@ -293,13 +320,69 @@ export async function POST(req: Request) {
                 type: 'text',
                 text: JSON.stringify(
                   {
+                    vin: rawVin,
+                    vin_syntax_valid: vinValid,
+                    modelyear_valid: yearValid,
+                    validation_note: !vinValid
+                      ? 'Invalid VIN format: expected 11-17 alphanumeric characters excluding I, O, and Q. Fix before calling paid x402 endpoint.'
+                      : !yearValid
+                        ? 'Invalid modelyear: expected 4-digit year (e.g. 2022).'
+                        : 'VIN syntax valid. Ready for live NHTSA vPIC decode + active safety recall campaign match via x402.',
+                    x402_endpoint: {
+                      method: 'POST',
+                      url: 'https://www.nanoempireai.com/api/vin/decode',
+                      price_usd: 0.03,
+                      amount_atomic_usdc: '30000',
+                      network: 'eip155:8453',
+                      asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+                      payTo: '0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01',
+                      protocol: 'x402 v1/v2 (PAYMENT-REQUIRED / PAYMENT-SIGNATURE)',
+                      body: rawYear ? { vin: rawVin, modelyear: rawYear } : { vin: rawVin },
+                    },
+                    x402scan_listing: 'https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881',
+                  },
+                  null,
+                  2
+                ),
+              },
+            ],
+          },
+        });
+      }
+
+      if (toolName === 'recallradar_audit_manifest_info') {
+        const tier = String(args.tier || 'all').toLowerCase();
+        return NextResponse.json({
+          jsonrpc,
+          id,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify(
+                  {
+                    tier_requested: tier,
                     portal: 'https://www.nanoempireai.com/recall-report',
-                    statute: 'Informational Screening vs. 54,000+ Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records',
+                    statute: 'Informational Screening vs. 54,000+ Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records, rebuilt daily',
                     pricing: {
+                      free_guard_usd: 0.0,
+                      x402_vin_decode_usd: 0.03,
                       x402_feed_usd: 0.05,
                       x402_match_usd: 0.10,
                       signed_manifest_report_usd: 30.0,
-                      enterprise_command_center_yearly_usd: 2400.0,
+                      merchant_shield_cad_mo: 99.0,
+                      enterprise_data_license_yearly_usd: 2400.0,
+                    },
+                    endpoints: {
+                      guard_free: 'POST https://recallguard.nanoempireai.com/api/v1/guard',
+                      feed_x402: 'GET https://recallguard.nanoempireai.com/api/v1/feed',
+                      match_x402: 'POST https://recallguard.nanoempireai.com/api/v1/match',
+                      vin_x402: 'POST https://www.nanoempireai.com/api/vin/decode',
+                    },
+                    discovery: {
+                      x402scan_recallguard: 'https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80',
+                      x402scan_nanoempire: 'https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881',
+                      glama_mcp: 'https://glama.ai/mcp/connectors/com.nanoempireai/recallguard',
                     },
                   },
                   null,

@@ -1,5 +1,5 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "issuer": "rob@nanoempireai.com",
   "chain": "base",
   "payment_rail": "x402",
@@ -7,17 +7,17 @@
   "paper_mode": false,
   "corpus_version": "2026.11.09-v1",
   "records_indexed": 54000,
-  "records_indexed_exact": 54664,
-  "records_as_of": "2026-12-12",
+  "records_indexed_exact": 54704,
+  "records_as_of": "2026-12-15",
   "tenders_indexed": 800,
-  "tenders_indexed_exact": 932,
-  "tenders_as_of": "2026-12-14",
+  "tenders_indexed_exact": 895,
+  "tenders_as_of": "2026-12-15",
   "mcp_repos_indexed": 70,
   "mcp_repos_indexed_exact": 77,
   "mcp_repos_as_of": "2026-12-14",
   "headline_counts": "54,000+ recall records, rebuilt daily; 800+ live tenders; 70+ pre-audited MCP repos",
-  "updated": "2026-12-14T18:58:03Z",
-  "next_refresh": "2026-12-15T08:00:00Z",
+  "updated": "2026-12-15T20:48:00Z",
+  "next_refresh": "2026-12-16T08:00:00Z",
   "honest_ledger_status": {
     "outside_paying_customers": 0,
     "verified_operator_self_tests": 1,
@@ -75,7 +75,7 @@
       "price_micro_usd": 50000,
       "currency": "USDC",
       "rail": "x402",
-      "endpoint": "https://recallguard-api.vercel.app/api/v1/feed",
+      "endpoint": "https://recallguard.nanoempireai.com/api/v1/feed",
       "method": "GET",
       "capability": "recall-feed",
       "status": "live",
@@ -95,7 +95,7 @@
       "price_micro_usd": 100000,
       "currency": "USDC",
       "rail": "x402",
-      "endpoint": "https://recallguard-api.vercel.app/api/v1/match",
+      "endpoint": "https://recallguard.nanoempireai.com/api/v1/match",
       "method": "POST",
       "capability": "recall-screening",
       "manifest": "#01",
@@ -228,5 +228,13 @@
         "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01"
       }
     }
-  ]
+  ],
+  "discovery_registries": {
+    "x402scan_recallguard": "https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80",
+    "x402scan_nanoempire": "https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881",
+    "poncho_recallguard": "https://tryponcho.com/m/recallguard.nanoempireai.com",
+    "poncho_nanoempire": "https://tryponcho.com/m/www.nanoempireai.com",
+    "glama_mcp_connector": "https://glama.ai/mcp/connectors/com.nanoempireai/recallguard",
+    "official_mcp_registry": "com.nanoempireai/recallguard@1.1.4"
+  }
 }

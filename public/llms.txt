@@ -2,7 +2,7 @@
 
 > Machine-payable US & Canadian product-recall data (RecallGuard, paid per call in USDC on Base via x402), cryptographic SkillProof Trust Manifests & MCP pre-audit scorecards (complementing ERC-8004 / A2A identity), and BidShield pre-action compliance gates for federal solicitations and AP2 Human-Not-Present mandates.
 
-Updated: 2026-12-11
+Updated: 2026-12-15
 
 Contact: rob@nanoempireai.com
 
@@ -11,7 +11,7 @@ Contact: rob@nanoempireai.com
 - Single Main Agent Loop with progressive disclosure of skills and tools. Nano Empire exposes atomic tools via Streamable HTTP MCP (`/api/mcp`), JSON verification gates (`/api/skillproof/status`, `/api/bidshield/gate`, `/api/vcil`), and `x402` endpoints rather than requiring multi-agent overhead for linear tasks.
 - Cryptographic Proof & Optionality Layer (`SkillProof` + `BidShield` + `VCIL` + `CausalHarness`): While `ERC-8004` (~2.17M identities across 24 chains) and `A2A` v1.0 Agent Cards (`~934+` conformant cards) establish *who* an agent is, and `x402` v2 / `MPP` / `AP4M` handle settlement, Nano Empire verifies *behavioral execution boundaries* (Ed25519 Trust Manifests pinned to commit `tree_sha`), *pre-action solicitation compliance* (quantified Decision Exposure / JEV), and *causal entropy / optionality delta* (`optionality_delta_bps`). Calling `SkillProof` + `BidShield` + `/api/x402/guard` before delegating tasks or signing `HTTP 402` headers keeps more future actions open and prevents irreversible instruction/overpayment drains.
 - Public SkillProof Verified Endpoints Leaderboard (JSON): https://www.nanoempireai.com/skillproof/leaderboard.json
-- Complete M2M briefing and protocol synthesis (Nov 17, 2026): https://www.nanoempireai.com/m2m-state.md
+- Complete M2M briefing and protocol synthesis (Dec 15, 2026): https://www.nanoempireai.com/m2m-state.md
 
 ## Executive Contact
 
@@ -31,25 +31,28 @@ Contact: rob@nanoempireai.com
 
 ## Live: machine endpoints (x402, MCP, & Cryptographic Proof Gates)
 
-- RecallGuard Health (free): GET https://recallguard-api.vercel.app/api/v1/health
-- RecallGuard Pre-Purchase / Pre-Listing Safety Guardrail (FREE, 1-10 items): POST https://recallguard-api.vercel.app/api/v1/guard
+- RecallGuard Health (free): GET https://recallguard.nanoempireai.com/api/v1/health
+- RecallGuard Pre-Purchase / Pre-Listing Safety Guardrail (FREE, 1-10 items): POST https://recallguard.nanoempireai.com/api/v1/guard
   Input: {"items":[{"name":"string","brand":"string","upc":"string"}]}
   Output: {"guard_verdict":"CLEAR"|"BLOCK_OR_UNLOCK","checked_items":1,"flagged_items":1,"results":[{"has_recall":true,"match_count":2,"highest_severity":"serious","sources":["cpsc","health-canada-consumer-product-safety"]}]}
   Zero payment required; upgrade flagged items via paid POST /api/v1/match ($0.10 USDC on Base).
-- RecallGuard Feed, $0.05 USDC per call (x402 on Base, eip155:8453): GET https://recallguard-api.vercel.app/api/v1/feed?limit=50
-  Returns 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Unpaid calls return HTTP 402.
-- RecallGuard Match, $0.10 USDC per call (x402 on Base, eip155:8453): POST https://recallguard-api.vercel.app/api/v1/match
+- RecallGuard Feed, $0.05 USDC per call (x402 on Base, eip155:8453): GET https://recallguard.nanoempireai.com/api/v1/feed?limit=50
+  Returns 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records, rebuilt daily. Unpaid calls return HTTP 402.
+- RecallGuard Match, $0.10 USDC per call (x402 on Base, eip155:8453): POST https://recallguard.nanoempireai.com/api/v1/match
   Input: {"items":[{"name":"string","brand":"string","upc":"string"}]}
   Output: {"matches":[{"recall_id":"string","severity":"string","hazard":"string","remedy":"string"}]}
   Unpaid calls return HTTP 402.
 - RecallGuard VIN Decode + NHTSA Safety Campaigns, $0.03 USDC per call (x402 on Base, eip155:8453): POST https://www.nanoempireai.com/api/vin/decode
   Input: {"vin":"17-char VIN"}
+- Quickstart (Zero-Waste Agent Flow):
+  1. Free pre-check: `curl -X POST https://recallguard.nanoempireai.com/api/v1/guard -H "Content-Type: application/json" -d '{"items":[{"name":"Snuga Swing","brand":"Fisher-Price"}]}'`
+  2. Paid x402 (SDK): `npm i nanoempire-sdk` (v1.1.4) or `npx -y @agentcash/discovery@latest discover https://recallguard.nanoempireai.com`
 - BidShield Tender Feed, $0.05 USDC per call (x402 on Base, eip155:8453): GET https://www.nanoempireai.com/api/v1/tenders
   Filters: ?keyword=&closing_within_hours=72&min_value_usd=&jurisdiction=&limit=25 — 800+ live tenders, rebuilt daily.
   Free counts: GET https://www.nanoempireai.com/api/v1/tenders?preview=1 — unpaid data calls return HTTP 402.
 - TypeScript / Node.js x402 Client SDK (npm): `npm install nanoempire-sdk` (v1.1.4 — x402 v1 + v2, local off-chain EIP-3009 signing, default $0.50 USDC spend cap, optional `allowedPayees` allowlist)
-- Streamable HTTP MCP Server (8 live tools): POST https://www.nanoempireai.com/api/mcp
-  Tools: `recallradar_check_product`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`
+- Streamable HTTP MCP Server (9 live tools): POST https://www.nanoempireai.com/api/mcp
+  Tools: `recallradar_check_product`, `recallguard_vin_decode`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`
 - Verified Compliance Intelligence Layer (VCIL Compliance Graph & Delta API): GET / POST https://www.nanoempireai.com/api/vcil
   Unifies 54,000+ recalls, 800+ live federal tenders, and 70+ pre-audited MCP repos into cryptographically signed Entity -> Obligation -> Risk -> Evidence compliance edges.
 - SkillProof Pre-Audit Status & Ed25519 Verification Gate (free JSON): GET https://www.nanoempireai.com/api/skillproof/status?repo=owner/repo
@@ -71,11 +74,16 @@ Contact: rob@nanoempireai.com
 - Facilitator: coinbase-x402-facilitator
 - SkillProof Ed25519 Public Key (`kid: skillproof-2026-10`): `69b8d23e35b02a04aa370924c8493781527179c9078bf85f77362b2fc1da3f82` (https://www.nanoempireai.com/.well-known/skillproof-pubkey.json)
 
-## Discovery files
+## Discovery files & Verified Live Registries
 
-- RecallGuard x402 Discovery Manifest: https://recallguard-api.vercel.app/.well-known/x402
-- RecallGuard Agent Card: https://recallguard-api.vercel.app/.well-known/agent-card.json
-- RecallGuard OpenAPI: https://recallguard-api.vercel.app/openapi.json
+- x402scan (RecallGuard API — 4/4 routes, $0.05 feed / $0.10 match): https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80
+- x402scan (Nano Empire Unified API — 24/24 routes, incl. $0.03 VIN): https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881
+- Poncho Agent Storefronts: https://tryponcho.com/m/recallguard.nanoempireai.com | https://tryponcho.com/m/www.nanoempireai.com
+- Glama MCP Connector (`com.nanoempireai/recallguard`): https://glama.ai/mcp/connectors/com.nanoempireai/recallguard
+- Official MCP Registry: `com.nanoempireai/recallguard` (`v1.1.4` active)
+- RecallGuard x402 Discovery Manifest: https://recallguard.nanoempireai.com/.well-known/x402
+- RecallGuard Agent Card: https://recallguard.nanoempireai.com/.well-known/agent-card.json
+- RecallGuard OpenAPI: https://recallguard.nanoempireai.com/openapi.json
 - Poppy (Personal Agent Protocol): https://www.nanoempireai.com/.well-known/poppy.json
 - Agent card (A2A v1.0): https://www.nanoempireai.com/.well-known/agent-card.json
 - SkillProof Ed25519 Public Key: https://www.nanoempireai.com/.well-known/skillproof-pubkey.json
@@ -85,7 +93,7 @@ Contact: rob@nanoempireai.com
 - Offers: https://www.nanoempireai.com/offers.json
 - Trust manifests: https://www.nanoempireai.com/manifests.html
 - SkillProof Pre-Audit Registry (70+ Repos JSON): https://www.nanoempireai.com/skillproof/preaudits.json
-- M2M State Briefing (Nov 11, 2026): https://www.nanoempireai.com/m2m-state.md
+- M2M State Briefing (Dec 15, 2026): https://www.nanoempireai.com/m2m-state.md
 - M2M Signal Ledger JSON: https://www.nanoempireai.com/m2m-signals.json
 - Public Status Telemetry: https://www.nanoempireai.com/status.json
 - 7-Day Corpus Changelog: https://www.nanoempireai.com/changelog.json
@@ -99,7 +107,7 @@ Contact: rob@nanoempireai.com
 
 ## Not available yet (do not call)
 
-- Trial credits, SkillProof Sprint via x402 (currently parked pending scope ruling), incident-response advisories, VIN decode.
+- Trial credits, SkillProof Sprint via x402 (currently parked pending scope ruling), incident-response advisories.
 
 ## Landing Pages & Programmatic Hubs
 
