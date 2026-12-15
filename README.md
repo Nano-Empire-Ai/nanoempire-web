@@ -7,6 +7,22 @@ Sovereign web gateway, machine-readable discovery surface (`A2A` / `PAP` / `MCP`
 ![Outside Customers: 0](https://img.shields.io/badge/outside_paying_customers-0-f59e0b)
 ![Protocols: A2A v0.3 | PAP v1.0 | MCP 2024-11-05](https://img.shields.io/badge/protocols-A2A_%7C_PAP_%7C_MCP_%7C_x402-6366f1)
 ![License: MIT](https://img.shields.io/badge/license-MIT-64748b)
+[![Tested with x402-conformance](https://img.shields.io/badge/tested%20with-x402--conformance-2ea44f)](https://github.com/atsp-protocol/x402-conformance)
+[![RecallGuard MCP connector](https://glama.ai/mcp/connectors/com.nanoempireai/recallguard/badges/score.svg)](https://glama.ai/mcp/connectors/com.nanoempireai/recallguard)
+
+---
+
+## Glama MCP Server Listing & Verified x402 Discovery
+
+RecallGuard (com.nanoempireai/recallguard) is listed on the [Glama MCP Directory](https://glama.ai/mcp/connectors/com.nanoempireai/recallguard) and the Official MCP Registry (1.1.4). Before connecting from your agent, you can:
+
+- Browse all 9 live Streamable HTTP MCP tools (https://www.nanoempireai.com/api/mcp) and inspect the TDQS quality score on [Glama](https://glama.ai/mcp/connectors/com.nanoempireai/recallguard)
+- Test the server online with [MCP Inspector](https://glama.ai/mcp/inspector)
+- Inspect live x402 v2 payment schemas and endpoints on **x402scan**:
+  - [RecallGuard API (
+ecallguard.nanoempireai.com)](https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80) — $0.00 Guard, $0.05 Feed, $0.10 Match
+  - [Nano Empire Unified API (www.nanoempireai.com)](https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881) — includes $0.03 VIN Decode + NHTSA safety campaigns
+- Browse auto-generated **Poncho** agent storefronts: [recallguard.nanoempireai.com](https://tryponcho.com/m/recallguard.nanoempireai.com) | [www.nanoempireai.com](https://tryponcho.com/m/www.nanoempireai.com)
 
 ---
 
@@ -20,10 +36,10 @@ curl -s https://www.nanoempireai.com/.well-known/poppy.json | jq .
 curl -s https://www.nanoempireai.com/.well-known/mcp.json | jq .
 
 # 2. Check RecallGuard API health (54,000+ verified CPSC/FDA/Health Canada records)
-curl -s https://recallguard-api.vercel.app/api/v1/health | jq .
+curl -s https://recallguard.nanoempireai.com/api/v1/health | jq .
 
 # 3. Trigger a live HTTP 402 Payment Required challenge on Base Mainnet
-curl -i https://recallguard-api.vercel.app/api/v1/feed
+curl -i https://recallguard.nanoempireai.com/api/v1/feed
 ```
 
 ### Run the Gateway Locally
@@ -61,9 +77,9 @@ npm run dev
 
 | Endpoint | Method | Price (USDC) | Base Units (6 dec) | Status |
 |----------|--------|--------------|--------------------|--------|
-| `https://recallguard-api.vercel.app/api/v1/health` | `GET` | **Free** | `0` | **LIVE** (`54,000+` records) |
-| `https://recallguard-api.vercel.app/api/v1/feed` | `GET` | **$0.05 USDC** | `50000` | **LIVE** (HTTP 402 active) |
-| `https://recallguard-api.vercel.app/api/v1/match` | `POST` | **$0.10 USDC** | `100000` | **LIVE** (HTTP 402 active) |
+| `https://recallguard.nanoempireai.com/api/v1/health` | `GET` | **Free** | `0` | **LIVE** (`54,000+` records) |
+| `https://recallguard.nanoempireai.com/api/v1/feed` | `GET` | **$0.05 USDC** | `50000` | **LIVE** (HTTP 402 active) |
+| `https://recallguard.nanoempireai.com/api/v1/match` | `POST` | **$0.10 USDC** | `100000` | **LIVE** (HTTP 402 active) |
 
 ### Rail B — Human / Enterprise Checkout (Stripe Live)
 
