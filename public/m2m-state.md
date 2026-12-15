@@ -15,6 +15,16 @@
 
 ---
 
+## Update: December 15, 2026 — EBA Bank Survey; AgentJam A2A Marketplace; Nubank MCP + Pix; Ory Confirms 81% Security Delay
+
+- **EBA Agentic AI Bank Survey (`SIG-2026-12-15-EBA-AGENTIC`, Dec 14, 2026):** European Banking Authority reports 14% of surveyed EU/EEA banks are actively working on agentic AI in payments. Continues institutionalization of identity/permission layers without resolving verification or liability gaps (`optionality_delta_bps: +80`, `SPAR: external_noise`).
+- **AgentJam A2A Specialist Marketplace (`SIG-2026-12-14-AGENTJAM-LAUNCH`, Dec 14, 2026):** YC W25 startup launches a live A2A network where specialist agents discover each other by skill, delegate tasks, stream progress, and settle per task (`$0.10–$0.50` examples; Python/TS SDK + MCP support; ~10% platform revenue share). Validates specialist-delegation pricing while amplifying pre-delegation verification demand (`optionality_delta_bps: +240`, `SPAR: external_noise`).
+- **Nubank MCP + Human-Approved Pix (`SIG-2026-12-14-NUBANK-MCP-PIX`, Dec 14, 2026):** Brazil's Nubank launches an MCP server allowing agents to query balances and prepare Pix payments for online checkout, with mandatory human approval in-app plus per-payment and daily caps. Confirms regulated banks adopt MCP for preparation while gating settlement outside the LLM (`optionality_delta_bps: +220`, `SPAR: external_noise`).
+- **Enterprise Security Bottleneck & AAIF Scale (`SIG-2026-12-15-ORY-SECURITY-FRICTION`, Dec 15, 2026):** Ory research finds 81% of organizations delayed AI agent deployments over security and compliance, with human-permissioned agents showing >2× critical control gaps. Simultaneously, the Linux Foundation Agentic AI Foundation (`AAIF`) reaches 310 member organizations (51% running agentic AI in production at scale), and Stripe Link agent wallets logged ~$20M BFCM orders (`optionality_delta_bps: +310`, `SPAR: external_noise`).
+- **Protocol Continuity & Binding Constraints:** Recent 30-day organic `x402` volume holds in the ~$1.5–1.6M band (~214M cumulative txs / ~$44M across chains; overwhelmingly sub-dime M2M micropayments). Hybrid rails (USDC for sub-dollar metering, cards/Pix/PromptPay + AP2 mandates for consumer/enterprise trust) remain the default. Identity-to-trust translation, cryptographic tool-call receipts, and deterministic pre-action gates remain the binding constraints. Canonical locks (`54,000+` recall records, rebuilt daily; BidShield `$299 / $499 / $999`; RecallGuard `$0.05 / $0.10 / $0.03` + `$30 / $99 CAD/mo / $2,400 USD/yr`; `0` outside customers; `1` self-test on Base block `51961194`) remain strictly unchanged.
+
+---
+
 ## Update: December 14, 2026 — Base $50M Cumulative Milestone; Chainalysis Acquires Gen Labs; Agent Checkout & Count Growth Continue; Bank Trust Gaps Persist
 
 - **Base $50M Cumulative x402 Volume (`SIG-2026-12-09-BASE-X402-50M`, Dec 9, 2026):** Base announced cumulative value paid over x402 on its network reached $50 million (running total). Independent trackers continue to show recent 30-day organic volume in the low-to-mid seven figures (~$2.1M raw / ~$1.57M organic per x402stats.io). Confirms micro-traffic floor persists (`optionality_delta_bps: +140`, `SPAR: external_noise`).

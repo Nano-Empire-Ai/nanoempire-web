@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.nanoempireai.com/schemas/m2m-signals-v1.json",
   "title": "Nano Empire AI — Compounding M2M & Agent-Economy Signal Ledger",
-  "updated_at": "2026-12-14T20:55:00Z",
+  "updated_at": "2026-12-15T15:48:00Z",
   "canonical_invariants": {
     "outside_paying_customers": 0,
     "settled_self_tests": 1,
@@ -21,6 +21,62 @@
     "skillproof_commercial_status": "parked_pending_ruling"
   },
   "signals": [
+    {
+      "id": "SIG-2026-12-15-EBA-AGENTIC",
+      "date": "2026-12-15",
+      "protocol": "Regulatory / Agentic Payments",
+      "category": "Governance & Institutional Adoption",
+      "volume_or_metric": "EBA survey: 14% of surveyed EU/EEA banks are actively working on agentic AI in payments",
+      "trust_identity_signal": "Institutional interest rising; identity != intent and liability frameworks remain fragmented",
+      "skillproof_relevance": "Reinforces scarcity of non-repudiable Ed25519 Trust Manifests for behavioral pre-payment verification",
+      "bidshield_relevance": "Supports external deterministic compliance gates for AP2 Human-Not-Present and card/A2A flows",
+      "optionality_delta_bps": 80,
+      "action_taken": "Indexed in Dec 15 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Inpay / EBA survey coverage (Dec 14, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-14-AGENTJAM-LAUNCH",
+      "date": "2026-12-14",
+      "protocol": "A2A / MCP Specialist Marketplace",
+      "category": "Emerging A2A Task Marketplaces",
+      "volume_or_metric": "AgentJam (YC W25) launches per-task A2A network ($0.10-$0.50/task examples, Python/TS SDK + MCP, ~10% rev share)",
+      "trust_identity_signal": "Validates specialist delegation and sub-dollar per-task agent economics while introducing third-party specialist trust exposure",
+      "skillproof_relevance": "Specialist marketplaces need commit-pinned Ed25519 behavioral verification before delegating paid tasks",
+      "bidshield_relevance": "Matches deterministic pre-task compliance and spend-ceiling gating",
+      "optionality_delta_bps": 240,
+      "action_taken": "Indexed in Dec 15 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "AgentJam.com launch / mid-Dec 2026 briefing (Dec 14, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-14-NUBANK-MCP-PIX",
+      "date": "2026-12-14",
+      "protocol": "MCP + Regional Real-Time Rail (Pix)",
+      "category": "Bank MCP & Human-Gated Checkout",
+      "volume_or_metric": "Nubank launches MCP server so agents can query balances and prepare Pix payments; human approval mandatory in-app with per-payment and daily limits",
+      "trust_identity_signal": "Confirms regulated banks expose MCP for preparation while keeping settlement strictly human-approved and limit-gated",
+      "skillproof_relevance": "Demonstrates demand for deterministic pre-authorization verification on bank-connected MCP endpoints",
+      "bidshield_relevance": "Reinforces human-in-the-loop boundary and external spend caps outside the LLM",
+      "optionality_delta_bps": 220,
+      "action_taken": "Indexed in Dec 15 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Nubank announcement / mid-Dec 2026 briefing (Dec 14, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-15-ORY-SECURITY-FRICTION",
+      "date": "2026-12-15",
+      "protocol": "Enterprise Agent Security & IAM",
+      "category": "Enterprise Adoption Blocker",
+      "volume_or_metric": "Ory research: 81% of organizations delayed agent deployments over security/compliance; agents with human-level permissions show >2x critical control gaps; AAIF reaches 310 orgs (51% in production)",
+      "trust_identity_signal": "Security, scoped authorization, audit trails, and kill switches are the primary bottleneck blocking enterprise scale",
+      "skillproof_relevance": "Directly validates non-repudiable Ed25519 behavioral manifests and cryptographic tool-call audit receipts",
+      "bidshield_relevance": "Confirms deterministic compliance and pre-action gates outside the LLM are non-negotiable for enterprise buyers",
+      "optionality_delta_bps": 310,
+      "action_taken": "Indexed in Dec 15 public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Ory research & AAIF Dec 2026 milestone coverage (Dec 15, 2026)",
+      "spar": "external_noise"
+    },
     {
       "id": "SIG-2026-12-14-BANK-TRUST-GAPS",
       "date": "2026-12-14",
