@@ -1,0 +1,156 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Nano Empire AI",
+    "identifier": "did:web:nanoempireai.com",
+    "documentationUrl": "https://www.nanoempireai.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:nanoempireai.com:server:recallguard-mcp",
+      "displayName": "RecallGuard MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.nanoempireai.com/.well-known/mcp.json",
+      "description": "Streamable HTTP MCP server (8 tools) for US & Canadian product-recall checks (54,000+ CPSC, FDA & Health Canada records, rebuilt daily), SkillProof repo verification, and BidShield tender triage.",
+      "representativeQueries": [
+        "check if a product has been recalled",
+        "screen a UPC or GTIN against US and Canadian recalls",
+        "verify an MCP server repo before installing it"
+      ],
+      "updatedAt": "2026-12-15",
+      "tags": [
+        "recalls",
+        "mcp",
+        "product-safety"
+      ],
+      "metadata": {
+        "endpoint": "https://www.nanoempireai.com/api/mcp",
+        "transport": "streamable-http",
+        "toolCount": 8
+      }
+    },
+    {
+      "identifier": "urn:air:nanoempireai.com:api:recallguard-match",
+      "displayName": "RecallGuard Match API",
+      "type": "application/openapi+json",
+      "url": "https://www.nanoempireai.com/api/v1/match",
+      "description": "POST product name/brand/UPC items, get full recall evidence (recall_id, hazard, remedy, severity, source). $0.10 USDC per call via x402 on Base; unpaid calls return HTTP 402.",
+      "representativeQueries": [
+        "is this product recalled in the US or Canada",
+        "check these SKUs against CPSC FDA Health Canada recalls",
+        "get recall hazard and remedy for a UPC"
+      ],
+      "updatedAt": "2026-12-15",
+      "tags": [
+        "recalls",
+        "x402"
+      ],
+      "metadata": {
+        "paymentProtocol": "x402",
+        "network": "base",
+        "chainId": 8453,
+        "asset": "USDC",
+        "method": "POST",
+        "priceUsdc": 0.1
+      }
+    },
+    {
+      "identifier": "urn:air:nanoempireai.com:api:recallguard-feed",
+      "displayName": "RecallGuard Feed API",
+      "type": "application/openapi+json",
+      "url": "https://www.nanoempireai.com/api/v1/feed",
+      "description": "GET normalized US & Canadian recall feed (54,000+ records, rebuilt daily). $0.05 USDC per call via x402 on Base.",
+      "representativeQueries": [
+        "get the latest product recall feed",
+        "stream new CPSC and Health Canada recalls"
+      ],
+      "updatedAt": "2026-12-15",
+      "tags": [
+        "recalls",
+        "x402",
+        "feed"
+      ],
+      "metadata": {
+        "paymentProtocol": "x402",
+        "network": "base",
+        "chainId": 8453,
+        "asset": "USDC",
+        "method": "GET",
+        "priceUsdc": 0.05
+      }
+    },
+    {
+      "identifier": "urn:air:nanoempireai.com:api:vin-decode",
+      "displayName": "VIN Decode + Safety Campaigns API",
+      "type": "application/openapi+json",
+      "url": "https://www.nanoempireai.com/api/vin/decode",
+      "description": "POST a 17-character VIN, get decode plus NHTSA safety campaigns. $0.03 USDC per call via x402 on Base.",
+      "representativeQueries": [
+        "decode this VIN and check safety recalls",
+        "look up vehicle safety campaigns by VIN"
+      ],
+      "updatedAt": "2026-12-15",
+      "tags": [
+        "vin",
+        "x402"
+      ],
+      "metadata": {
+        "paymentProtocol": "x402",
+        "network": "base",
+        "chainId": 8453,
+        "asset": "USDC",
+        "method": "POST",
+        "priceUsdc": 0.03
+      }
+    },
+    {
+      "identifier": "urn:air:nanoempireai.com:api:bidshield-tenders",
+      "displayName": "BidShield Tender Feed API",
+      "type": "application/openapi+json",
+      "url": "https://www.nanoempireai.com/api/v1/tenders",
+      "description": "GET filtered federal tenders (800+ live, rebuilt daily; keyword, closing window, value, jurisdiction filters). $0.05 USDC per call via x402 on Base.",
+      "representativeQueries": [
+        "find federal tenders closing this week",
+        "search government solicitations by keyword and value"
+      ],
+      "updatedAt": "2026-12-15",
+      "tags": [
+        "tenders",
+        "x402",
+        "bidshield"
+      ],
+      "metadata": {
+        "paymentProtocol": "x402",
+        "network": "base",
+        "chainId": 8453,
+        "asset": "USDC",
+        "method": "GET",
+        "priceUsdc": 0.05
+      }
+    },
+    {
+      "identifier": "urn:air:nanoempireai.com:doc:llms-txt",
+      "displayName": "Nano Empire AI llms.txt",
+      "type": "text/plain",
+      "url": "https://www.nanoempireai.com/llms.txt",
+      "description": "Machine-readable briefing: live endpoints, pricing, payment terms, discovery files.",
+      "representativeQueries": [
+        "how do I call and pay for RecallGuard",
+        "what machine-payable APIs does Nano Empire AI offer"
+      ],
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "identifier": "urn:air:nanoempireai.com:doc:offers",
+      "displayName": "Nano Empire AI Offers Catalog",
+      "type": "application/json",
+      "url": "https://www.nanoempireai.com/offers.json",
+      "description": "Machine-readable offers/pricing catalog with payment links and x402 defaults.",
+      "representativeQueries": [
+        "what does RecallGuard cost per call",
+        "list Nano Empire AI products and prices"
+      ],
+      "updatedAt": "2026-12-15"
+    }
+  ]
+}
