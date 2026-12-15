@@ -57,6 +57,8 @@ export default function RootLayout({
       <head>
         {/* Machine-First Discovery Links */}
         <link rel="agent-card" href="/.well-known/agent-card.json" type="application/json" />
+        <link rel="ard" href="https://www.nanoempireai.com/.well-known/ard.json" type="application/ard+json" />
+        <link rel="ai-catalog" href="https://www.nanoempireai.com/.well-known/ai-catalog.json" />
         <link rel="mcp-server" href="/.well-known/mcp.json" type="application/json" />
         <link rel="llms-context" href="/llms.txt" type="text/plain" />
         <link rel="openapi" href="/openapi.json" type="application/json" />

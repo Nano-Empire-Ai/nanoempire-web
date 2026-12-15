@@ -41,6 +41,24 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        source: "/.well-known/ard.json",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/ard+json",
+          },
+        ],
+      },
+      {
+        source: "/.well-known/ai-catalog.json",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/ai-catalog+json",
+          },
+        ],
+      },
     ];
   },
   async rewrites() {

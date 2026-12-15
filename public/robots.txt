@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.nanoempireai.com/sitemap.xml
+Agentmap: https://www.nanoempireai.com/.well-known/ard.json
