@@ -1,4 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
+
+function loadCanonicalSkills(): unknown[] {
+  try {
+    const cardPath = path.join(process.cwd(), 'public', '.well-known', 'agent-card.json');
+    const parsed = JSON.parse(fs.readFileSync(cardPath, 'utf8'));
+    return Array.isArray(parsed?.skills) ? parsed.skills : [];
+  } catch {
+    return [];
+  }
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -8,7 +20,8 @@ export async function GET(req: NextRequest) {
 
   const baseBeacon = {
     schema_version: '1.7.0',
-    updated_at: '2026-11-09',
+    updated_at: '2026-12-15',
+    skills: loadCanonicalSkills(),
     name: 'Nano Empire AI — Deterministic Verification & Machine Settlement Layer',
     organization: 'Nano Empire AI',
     url: 'https://www.nanoempireai.com',
@@ -162,7 +175,7 @@ export async function GET(req: NextRequest) {
           'Full annual enterprise license for 54,000+ record normalized US & Canadian (CPSC, FDA & Health Canada) recall corpus, daily delta sync, and compliance engine.',
         price: '$2,400.00 USD / year',
         price_micro_usd: 2400000000,
-        checkout_url: 'https://buy.stripe.com/9B6cN69Y86r59ur77WfAc0o',
+        checkout_url: 'https://buy.stripe.com/9B6aEY6LWcPtbCz8c0fAc0G',
         status: 'live',
       },
     ],
@@ -173,7 +186,7 @@ export async function GET(req: NextRequest) {
       {
         ...baseBeacon,
         agent_instructions:
-          'You are interacting with the Nano Empire AI discovery beacon. Settle RecallGuard per-call requests via x402 on Base using USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913). Verify x402 challenges via POST /api/x402/guard, verify MCP/agent code trust via GET /api/skillproof/status (28 repos indexed), and screen solicitation/mandate traps via POST /api/bidshield/gate ($299/$499/$999 USD locked ladder). Honest ledger note: 0 outside paying customers; 1 operator self-test settled on Base block 51961194.',
+          'You are interacting with the Nano Empire AI discovery beacon. Settle RecallGuard per-call requests via x402 on Base using USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913). Verify x402 challenges via POST /api/x402/guard, verify MCP/agent code trust via GET /api/skillproof/status (70+ pre-audited repos), and screen solicitation/mandate traps via POST /api/bidshield/gate ($299/$499/$999 USD locked ladder). Honest ledger note: 0 outside paying customers; 1 operator self-test settled on Base block 51961194.',
         tools: baseBeacon.capabilities.map((c) => ({
           name: c.id,
           description: c.description,
