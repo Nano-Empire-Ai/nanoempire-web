@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Nano Empire AI \u2014 Unified Machine-Native APIs",
-    "version": "1.7.2",
+    "version": "1.7.3",
     "description": "Unified OpenAPI 3.1.0 specification for Nano Empire AI deterministic verification and machine-settlement endpoints: RecallGuard US CPSC, FDA & Health Canada product recall API (free POST /api/v1/guard; x402 USDC on Base for GET /api/v1/feed $0.05, POST /api/v1/match $0.10, and POST /api/vin/decode $0.03), Streamable HTTP MCP (/api/mcp), SkillProof 70+ Pre-Audited Repos & RFC 8785 JCS Ed25519 Trust Manifest Status (/api/skillproof/status), BidShield Deontic Compliance Gate (/api/bidshield/gate), and x402 Pre-Settlement Overpayment Guard (/api/x402/guard). Corpus: 54,000+ records, rebuilt daily.",
     "contact": {
       "name": "Nano Empire AI",
@@ -40,7 +40,7 @@
   "paths": {
     "/api/mcp": {
       "get": {
-        "summary": "MCP Server Metadata & 6 Skill++ Tool Definitions",
+        "summary": "MCP Server Metadata & 9 Live Tool Definitions (RecallGuard, VIN Decode, BidShield, SkillProof, VCIL)",
         "operationId": "getMcpManifest",
         "responses": {
           "200": {

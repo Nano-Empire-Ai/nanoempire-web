@@ -182,16 +182,17 @@ const MCP_TOOLS = [
   {
     name: 'vcil_compliance_graph_verify',
     description:
-      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query across all 3 Nano Empire moats in a single atomic call: (1) 54,000+ normalized North American CPSC/FDA/Health Canada recall records, (2) 800+ federal solicitations + sentence-bounded deontic obligation extraction, and (3) 70+ SkillProof pre-audited MCP/agent repositories, emitting a cryptographically signed Entity -> Obligation -> Risk -> Evidence graph with quantified JEV exposure and optionality_delta_bps. DIFFERS FROM BASELINE: Unlike isolated single-silo tools, resolves product safety, procurement contract clauses, and software supply-chain trust into one RFC 8785 JCS + Ed25519 receipt. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
+      'SUPPORTS: Unified Verified Compliance Intelligence Layer (VCIL) graph query combining (1) 54,000+ North American CPSC/FDA/Health Canada recall records, (2) 800+ federal solicitations + deontic clause extraction, and (3) 70+ SkillProof pre-audited MCP repos into one RFC 8785 JCS + Ed25519 signed receipt. USAGE GUIDELINES: Call when an agent needs a combined cross-domain vendor/supplier risk check across product safety, contract clauses, and MCP software supply chain in a single call; pass `entity_name` (required) plus optional `product_query`, `supplier_repo`, or `solicitation_text`. For standalone product recall screening, prefer `recallradar_check_product`; for standalone RFP gates, prefer `bidshield_evaluate_solicitation_gate`. EXCLUDES: Does not fabricate counterparty network counts or issue statutory legal warranties.',
     inputSchema: {
       type: 'object',
       properties: {
-        entity_name: { type: 'string', description: 'Manufacturer, supplier, or brand name' },
-        product_query: { type: 'string', description: 'Optional SKU or product model title' },
+        entity_name: { type: 'string', description: 'Required manufacturer, supplier, vendor, or brand name (e.g. "Fisher-Price", "Dyson")' },
+        product_query: { type: 'string', description: 'Optional SKU or product model title to screen for recalls' },
         supplier_repo: { type: 'string', description: 'Optional GitHub owner/repo of supplier MCP/agent software' },
         solicitation_text: { type: 'string', description: 'Optional RFP or contract clause text to extract deontic obligations' },
-        naics_code: { type: 'string', description: 'Optional 6-digit NAICS code' },
+        naics_code: { type: 'string', description: 'Optional 6-digit NAICS code (e.g. "238220")' },
       },
+      required: ['entity_name'],
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },

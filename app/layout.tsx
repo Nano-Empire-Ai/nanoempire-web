@@ -68,7 +68,7 @@ export default function RootLayout({
         {children}
         <footer style={{ textAlign: "center", padding: "1rem 0 1.5rem", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "0.75rem" }}>
           <a href="https://serverdex.io/server/com-nanoempireai-recallguard?utm_source=report-badge" target="_blank" rel="noopener noreferrer"><img src="/badges/serverdex-badge.svg" alt="RecallGuard — North American Product Recall & VIN Verification MCP — Serverdex Report Card A" height="22" /></a>
-          <a href="https://www.agenthunter.io/agent/recallguard-north-american-product-recall-vin-verification-mcp" target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", color: "#94a3b8", border: "1px solid #334155", borderRadius: "4px", padding: "2px 8px", textDecoration: "none" }}>Featured on AgentHunter</a>
+          <a href="https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80" target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", color: "#94a3b8", border: "1px solid #334155", borderRadius: "4px", padding: "2px 8px", textDecoration: "none" }}>Verified on x402scan</a>
           <a href="https://shipx.live/products/recallguard?ref=badge" target="_blank" rel="noopener noreferrer"><img src="/badges/shipx-badge.svg" alt="Featured on ShipX" width="176" height="54" loading="lazy" /></a>
           <a href="https://glama.ai/mcp/connectors/com.nanoempireai/recallguard" target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", color: "#94a3b8", border: "1px solid #334155", borderRadius: "4px", padding: "2px 8px", textDecoration: "none" }}>RecallGuard on Glama</a>
         </footer>
