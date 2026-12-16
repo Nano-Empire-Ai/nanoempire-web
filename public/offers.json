@@ -70,7 +70,7 @@
     {
       "id": "recallguard-feed",
       "name": "RecallGuard Feed API",
-      "description": "Normalized US & Canadian recall feed (54,000+ CPSC, FDA & Health Canada records) via HTTP 402 on Base.",
+      "description": "Product recall feed API: Normalized US & Canadian recall feed (54,000+ CPSC, FDA & Health Canada records) via HTTP 402 on Base.",
       "price_usd": 0.05,
       "price_micro_usd": 50000,
       "currency": "USDC",
@@ -89,8 +89,8 @@
     },
     {
       "id": "recallradar-match",
-      "name": "RecallRadar Match API",
-      "description": "Machine-native recall screening across 54,000+ normalized CPSC, FDA & Health Canada records. x402 on Base.",
+      "name": "RecallGuard Product Recall Check API",
+      "description": "Product recall check API: check if a product has been recalled — recall lookup by UPC/GTIN/barcode, brand or model, including baby and children's products (CPSC, FDA & Health Canada). Machine-native recall screening across 54,000+ normalized CPSC, FDA & Health Canada records. x402 on Base.",
       "price_usd": 0.1,
       "price_micro_usd": 100000,
       "currency": "USDC",

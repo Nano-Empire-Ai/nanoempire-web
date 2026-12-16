@@ -11,22 +11,35 @@
       "displayName": "RecallGuard MCP Server",
       "type": "application/mcp-server-card+json",
       "url": "https://www.nanoempireai.com/.well-known/mcp.json",
-      "description": "Streamable HTTP MCP server (8 tools) for US & Canadian product-recall checks (54,000+ CPSC, FDA & Health Canada records, rebuilt daily), SkillProof repo verification, and BidShield tender triage.",
+      "description": "Streamable HTTP MCP server (9 tools) for US & Canadian product-recall checks (54,000+ CPSC, FDA & Health Canada records, rebuilt daily), SkillProof repo verification, and BidShield tender triage.",
       "representativeQueries": [
         "check if a product has been recalled",
+        "product recall check API",
+        "recall lookup UPC",
+        "is this baby product recalled",
         "screen a UPC or GTIN against US and Canadian recalls",
         "verify an MCP server repo before installing it"
       ],
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "recalls",
         "mcp",
-        "product-safety"
+        "product-safety",
+        "product-recall-check",
+        "upc-lookup",
+        "gtin",
+        "barcode",
+        "baby-products",
+        "childrens-products",
+        "cpsc",
+        "fda",
+        "health-canada",
+        "api"
       ],
       "metadata": {
         "endpoint": "https://www.nanoempireai.com/api/mcp",
         "transport": "streamable-http",
-        "toolCount": 8
+        "toolCount": 9
       }
     },
     {
@@ -36,14 +49,27 @@
       "url": "https://www.nanoempireai.com/api/v1/match",
       "description": "POST product name/brand/UPC items, get full recall evidence (recall_id, hazard, remedy, severity, source). $0.10 USDC per call via x402 on Base; unpaid calls return HTTP 402.",
       "representativeQueries": [
+        "product recall check API",
+        "recall lookup UPC",
+        "is this baby product recalled",
         "is this product recalled in the US or Canada",
         "check these SKUs against CPSC FDA Health Canada recalls",
         "get recall hazard and remedy for a UPC"
       ],
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "recalls",
-        "x402"
+        "x402",
+        "product-recall-check",
+        "upc-lookup",
+        "gtin",
+        "barcode",
+        "baby-products",
+        "childrens-products",
+        "cpsc",
+        "fda",
+        "health-canada",
+        "api"
       ],
       "metadata": {
         "paymentProtocol": "x402",

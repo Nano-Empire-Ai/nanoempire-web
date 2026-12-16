@@ -133,13 +133,18 @@
     {
       "id": "recallguard-feed",
       "name": "RecallGuard feed",
-      "description": "SUPPORTS: Continuous machine-payable feed of 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records settled via HTTP 402 (0.05 USDC per call on Base). DIFFERS FROM BASELINE: Unlike fragmented agency RSS feeds or HTML scrapers, emits a single schema-normalized JSON feed with unilateral CPSC safety warnings included. EXCLUDES: Does not issue statutory legal warranties or physical lab certifications.",
+      "description": "Product recall feed API: SUPPORTS: Continuous machine-payable feed of 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records settled via HTTP 402 (0.05 USDC per call on Base). DIFFERS FROM BASELINE: Unlike fragmented agency RSS feeds or HTML scrapers, emits a single schema-normalized JSON feed with unilateral CPSC safety warnings included. EXCLUDES: Does not issue statutory legal warranties or physical lab certifications.",
       "tags": [
         "recalls",
         "cpsc",
         "fda",
         "product-safety",
-        "x402"
+        "x402",
+        "product-recall-check",
+        "health-canada",
+        "api",
+        "baby-products",
+        "childrens-products"
       ],
       "examples": [
         "GET https://recallguard-api.vercel.app/api/v1/feed?limit=50"
@@ -154,13 +159,23 @@
     },
     {
       "id": "recallguard-match",
-      "name": "RecallGuard match",
-      "description": "SUPPORTS: Deterministic sub-second SKU/UPC/GTIN and brand/model matching against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records via HTTP 402 (0.10 USDC per call on Base; 1 operator self-test settled on Base block 51961194, 0 outside paying customers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,000+ record corpus and emits verifiable receipts. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
+      "name": "RecallGuard Product Recall Check",
+      "description": "Product recall check API: check if a product has been recalled \u2014 recall lookup by UPC/GTIN/barcode; is this baby product recalled? SUPPORTS: Deterministic sub-second SKU/UPC/GTIN and brand/model matching against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records via HTTP 402 (0.10 USDC per call on Base; 1 operator self-test settled on Base block 51961194, 0 outside paying customers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,000+ record corpus and emits verifiable receipts. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
       "tags": [
         "recalls",
         "inventory",
         "matching",
-        "x402"
+        "x402",
+        "product-recall-check",
+        "upc-lookup",
+        "gtin",
+        "barcode",
+        "baby-products",
+        "childrens-products",
+        "cpsc",
+        "fda",
+        "health-canada",
+        "api"
       ],
       "examples": [
         "POST https://recallguard-api.vercel.app/api/v1/match {\"items\":[{\"name\":\"stroller\",\"brand\":\"Graco\",\"upc\":\"\"}]}"
