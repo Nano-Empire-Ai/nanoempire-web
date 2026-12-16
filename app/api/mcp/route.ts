@@ -1,6 +1,12 @@
 import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { signAttestation } from '@/lib/attestation';
+import {
+  attachTraceMeta,
+  extractTraceContext,
+  traceLogFields,
+  type TraceContext,
+} from '@/lib/traceparent';
 
 // @ts-ignore
 import { matchItem } from '../../../lib/recall-matcher/match.js';
@@ -193,21 +199,40 @@ const MCP_TOOLS = [
 
 const FLEET_UA_RE = /(antigravity|hermes|nanoempire|vercel-cron|github-actions)/i;
 
-function logMcpCaller(req: Request, httpMethod: 'GET' | 'POST', rpcMethod: string, toolName: string | null = null) {
+function logMcpCaller(opts: {
+  req: Request;
+  httpMethod: 'GET' | 'POST';
+  rpcMethod: string;
+  toolName?: string | null;
+  trace: TraceContext | null;
+  status: string;
+  verdict?: string | null;
+  latencyMs: number;
+}) {
   try {
+    const { req, httpMethod, rpcMethod, toolName = null, trace, status, verdict = null, latencyMs } = opts;
     const xff = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown';
     const firstIp = xff.split(',')[0].trim() || 'unknown';
     const ua = (req.headers.get('user-agent') || '').slice(0, 160);
     const origin = (req.headers.get('origin') || req.headers.get('referer') || '').slice(0, 160) || null;
     const originHash = crypto.createHash('sha256').update(`${firstIp}|${ua}`).digest('hex').slice(0, 16);
     const isFleet = FLEET_UA_RE.test(ua);
+    const tf = traceLogFields(trace);
     console.log(
       JSON.stringify({
         event: 'mcp_caller',
         ts: new Date().toISOString(),
         http_method: httpMethod,
+        method: rpcMethod,
         rpc_method: rpcMethod,
         tool: toolName,
+        trace_id: tf.trace_id,
+        parent_span_id: tf.parent_span_id,
+        sampled: tf.sampled,
+        source: tf.source,
+        verdict,
+        status,
+        latency_ms: latencyMs,
         origin_hash: originHash,
         origin,
         user_agent: ua || null,
@@ -219,8 +244,56 @@ function logMcpCaller(req: Request, httpMethod: 'GET' | 'POST', rpcMethod: strin
   }
 }
 
+function mcpToolResponse(opts: {
+  req: Request;
+  jsonrpc: string;
+  id: unknown;
+  toolName: string;
+  payload: unknown;
+  trace: TraceContext | null;
+  startedAt: number;
+  verdict: string;
+}) {
+  const { req, jsonrpc, id, toolName, payload, trace, startedAt, verdict } = opts;
+  logMcpCaller({
+    req,
+    httpMethod: 'POST',
+    rpcMethod: 'tools/call',
+    toolName,
+    trace,
+    status: 'ok',
+    verdict,
+    latencyMs: Date.now() - startedAt,
+  });
+  return NextResponse.json({
+    jsonrpc,
+    id,
+    result: attachTraceMeta(
+      {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify(payload, null, 2),
+          },
+        ],
+      },
+      trace
+    ),
+  });
+}
+
 export async function GET(req: Request) {
-  logMcpCaller(req, 'GET', 'manifest');
+  const startedAt = Date.now();
+  const trace = extractTraceContext(req);
+  logMcpCaller({
+    req,
+    httpMethod: 'GET',
+    rpcMethod: 'manifest',
+    trace,
+    status: 'ok',
+    verdict: 'ok',
+    latencyMs: Date.now() - startedAt,
+  });
   return NextResponse.json({
     name: 'recallradar-mcp',
     version: '1.1.5',
@@ -241,12 +314,15 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const startedAt = Date.now();
   try {
     const body = await req.json();
     const { jsonrpc = '2.0', id = null, method, params = {} } = body;
-    logMcpCaller(req, 'POST', String(method || 'unknown'), method === 'tools/call' ? String(params?.name || '') || null : null);
+    const rpcMethod = String(method || 'unknown');
+    const trace = extractTraceContext(req, params?._meta);
 
     if (method === 'initialize') {
+      logMcpCaller({ req, httpMethod: 'POST', rpcMethod, trace, status: 'ok', verdict: 'ok', latencyMs: Date.now() - startedAt });
       return NextResponse.json({
         jsonrpc,
         id,
@@ -262,10 +338,12 @@ export async function POST(req: Request) {
     }
 
     if (method === 'notifications/initialized') {
+      logMcpCaller({ req, httpMethod: 'POST', rpcMethod, trace, status: 'ok', verdict: 'ok', latencyMs: Date.now() - startedAt });
       return NextResponse.json({ jsonrpc, id, result: {} });
     }
 
     if (method === 'tools/list') {
+      logMcpCaller({ req, httpMethod: 'POST', rpcMethod, trace, status: 'ok', verdict: 'ok', latencyMs: Date.now() - startedAt });
       return NextResponse.json({
         jsonrpc,
         id,
@@ -276,7 +354,7 @@ export async function POST(req: Request) {
     }
 
     if (method === 'tools/call') {
-      const toolName = params?.name;
+      const toolName = String(params?.name || '');
       const args = params?.arguments || {};
 
       if (toolName === 'recallradar_check_product') {
@@ -285,24 +363,19 @@ export async function POST(req: Request) {
           brand: String(args.brand || ''),
           upc: String(args.upc || ''),
         });
-        return NextResponse.json({
+        const verdict = (result.match_count || 0) > 0 ? 'FLAGGED' : 'CLEAR';
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    ...result,
-                    compliance_portal: 'https://www.nanoempireai.com/recall-report',
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            ...result,
+            compliance_portal: 'https://www.nanoempireai.com/recall-report',
           },
+          trace,
+          startedAt,
+          verdict,
         });
       }
 
@@ -311,86 +384,74 @@ export async function POST(req: Request) {
         const rawYear = args.modelyear ? String(args.modelyear).trim() : undefined;
         const vinValid = /^[A-HJ-NPR-Z0-9]{11,17}$/.test(rawVin.replace(/[*]/g, 'X'));
         const yearValid = !rawYear || /^\d{4}$/.test(rawYear);
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    vin: rawVin,
-                    vin_syntax_valid: vinValid,
-                    modelyear_valid: yearValid,
-                    validation_note: !vinValid
-                      ? 'Invalid VIN format: expected 11-17 alphanumeric characters excluding I, O, and Q. Fix before calling paid x402 endpoint.'
-                      : !yearValid
-                        ? 'Invalid modelyear: expected 4-digit year (e.g. 2022).'
-                        : 'VIN syntax valid. Ready for live NHTSA vPIC decode + active safety recall campaign match via x402.',
-                    x402_endpoint: {
-                      method: 'POST',
-                      url: 'https://www.nanoempireai.com/api/vin/decode',
-                      price_usd: 0.03,
-                      amount_atomic_usdc: '30000',
-                      network: 'eip155:8453',
-                      asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
-                      payTo: '0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01',
-                      protocol: 'x402 v1/v2 (PAYMENT-REQUIRED / PAYMENT-SIGNATURE)',
-                      body: rawYear ? { vin: rawVin, modelyear: rawYear } : { vin: rawVin },
-                    },
-                    x402scan_listing: 'https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881',
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            vin: rawVin,
+            vin_syntax_valid: vinValid,
+            modelyear_valid: yearValid,
+            validation_note: !vinValid
+              ? 'Invalid VIN format: expected 11-17 alphanumeric characters excluding I, O, and Q. Fix before calling paid x402 endpoint.'
+              : !yearValid
+                ? 'Invalid modelyear: expected 4-digit year (e.g. 2022).'
+                : 'VIN syntax valid. Ready for live NHTSA vPIC decode + active safety recall campaign match via x402.',
+            x402_endpoint: {
+              method: 'POST',
+              url: 'https://www.nanoempireai.com/api/vin/decode',
+              price_usd: 0.03,
+              amount_atomic_usdc: '30000',
+              network: 'eip155:8453',
+              asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+              payTo: '0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01',
+              protocol: 'x402 v1/v2 (PAYMENT-REQUIRED / PAYMENT-SIGNATURE)',
+              body: rawYear ? { vin: rawVin, modelyear: rawYear } : { vin: rawVin },
+            },
+            x402scan_listing: 'https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881',
           },
+          trace,
+          startedAt,
+          verdict: vinValid && yearValid ? 'VALID_SYNTAX' : 'INVALID_SYNTAX',
         });
       }
 
       if (toolName === 'recallradar_audit_manifest_info') {
         const tier = String(args.tier || 'all').toLowerCase();
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    tier_requested: tier,
-                    portal: 'https://www.nanoempireai.com/recall-report',
-                    statute: 'Informational Screening vs. 54,000+ Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records, rebuilt daily',
-                    pricing: {
-                      free_guard_usd: 0.0,
-                      x402_vin_decode_usd: 0.03,
-                      x402_feed_usd: 0.05,
-                      x402_match_usd: 0.10,
-                      signed_manifest_report_usd: 30.0,
-                      merchant_shield_cad_mo: 99.0,
-                      enterprise_data_license_yearly_usd: 2400.0,
-                    },
-                    endpoints: {
-                      guard_free: 'POST https://recallguard.nanoempireai.com/api/v1/guard',
-                      feed_x402: 'GET https://recallguard.nanoempireai.com/api/v1/feed',
-                      match_x402: 'POST https://recallguard.nanoempireai.com/api/v1/match',
-                      vin_x402: 'POST https://www.nanoempireai.com/api/vin/decode',
-                    },
-                    discovery: {
-                      x402scan_recallguard: 'https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80',
-                      x402scan_nanoempire: 'https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881',
-                      glama_mcp: 'https://glama.ai/mcp/connectors/com.nanoempireai/recallguard',
-                    },
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            tier_requested: tier,
+            portal: 'https://www.nanoempireai.com/recall-report',
+            statute: 'Informational Screening vs. 54,000+ Normalized US & Canadian (CPSC, FDA & Health Canada) Recall Records, rebuilt daily',
+            pricing: {
+              free_guard_usd: 0.0,
+              x402_vin_decode_usd: 0.03,
+              x402_feed_usd: 0.05,
+              x402_match_usd: 0.10,
+              signed_manifest_report_usd: 30.0,
+              merchant_shield_cad_mo: 99.0,
+              enterprise_data_license_yearly_usd: 2400.0,
+            },
+            endpoints: {
+              guard_free: 'POST https://recallguard.nanoempireai.com/api/v1/guard',
+              feed_x402: 'GET https://recallguard.nanoempireai.com/api/v1/feed',
+              match_x402: 'POST https://recallguard.nanoempireai.com/api/v1/match',
+              vin_x402: 'POST https://www.nanoempireai.com/api/vin/decode',
+            },
+            discovery: {
+              x402scan_recallguard: 'https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80',
+              x402scan_nanoempire: 'https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881',
+              glama_mcp: 'https://glama.ai/mcp/connectors/com.nanoempireai/recallguard',
+            },
           },
+          trace,
+          startedAt,
+          verdict: 'ok',
         });
       }
 
@@ -406,87 +467,69 @@ export async function POST(req: Request) {
         const audit = preaudits.find((a: any) => a.repo.toLowerCase() === repoParam);
 
         if (audit) {
-          return NextResponse.json({
+          return mcpToolResponse({
+            req,
             jsonrpc,
             id,
-            result: {
-              content: [
-                {
-                  type: 'text',
-                  text: JSON.stringify(
-                    {
-                      repo: audit.repo,
-                      skillproof_score: audit.skillproof_score,
-                      preaudit_id: audit.preaudit_id,
-                      tree_sha: audit.tree_sha,
-                      stars: audit.stars,
-                      governance_gaps: audit.governance_gaps,
-                      surface_summary: audit.surface_summary,
-                      code_surface_findings: audit.code_surface_findings,
-                      verification_url: `https://www.nanoempireai.com/skillproof/repo/${audit.repo}`,
-                      order_signed_manifest_url: 'https://www.nanoempireai.com/skillproof',
-                    },
-                    null,
-                    2
-                  ),
-                },
-              ],
+            toolName,
+            payload: {
+              repo: audit.repo,
+              skillproof_score: audit.skillproof_score,
+              preaudit_id: audit.preaudit_id,
+              tree_sha: audit.tree_sha,
+              stars: audit.stars,
+              governance_gaps: audit.governance_gaps,
+              surface_summary: audit.surface_summary,
+              code_surface_findings: audit.code_surface_findings,
+              verification_url: `https://www.nanoempireai.com/skillproof/repo/${audit.repo}`,
+              order_signed_manifest_url: 'https://www.nanoempireai.com/skillproof',
             },
+            trace,
+            startedAt,
+            verdict: 'INDEXED',
           });
         }
 
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    repo: args.repo,
-                    status: 'NOT_YET_INDEXED',
-                    message: 'Repository not in current top pre-audit index. Run on-demand scan at https://www.nanoempireai.com/skillproof',
-                    scanner_url: 'https://www.nanoempireai.com/skillproof',
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            repo: args.repo,
+            status: 'NOT_YET_INDEXED',
+            message: 'Repository not in current top pre-audit index. Run on-demand scan at https://www.nanoempireai.com/skillproof',
+            scanner_url: 'https://www.nanoempireai.com/skillproof',
           },
+          trace,
+          startedAt,
+          verdict: 'NOT_YET_INDEXED',
         });
       }
 
       if (toolName === 'bidshield_triage_info') {
         const naics = String(args.naics_code || '');
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    engine: 'BidShield Deontic Compliance Kernel',
-                    jurisdictions: ['CanadaBuys', 'SAM.gov', 'Municipal & State Procurement'],
-                    pricing_tiers: {
-                      pilot_stop_go_audit: '$299 USD (Pilot: 5-gate fatal disqualifier scan & missing annexes checklist)',
-                      standard_compliance_matrix: '$499 USD (Standard: 19-column RFP requirement matrix & cross-addenda audit)',
-                      full_proposal_suite: '$999 USD (Full: multi-volume decomposition & capture readiness review)',
-                    },
-                    machine_gate_endpoint: 'https://www.nanoempireai.com/api/bidshield/gate',
-                    naics_requested: naics || 'all',
-                    naics_directory: naics ? `https://www.nanoempireai.com/bidshield/naics/${naics}` : 'https://www.nanoempireai.com/bidshield',
-                    service_portal: 'https://www.nanoempireai.com/bidshield',
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            engine: 'BidShield Deontic Compliance Kernel',
+            jurisdictions: ['CanadaBuys', 'SAM.gov', 'Municipal & State Procurement'],
+            pricing_tiers: {
+              pilot_stop_go_audit: '$299 USD (Pilot: 5-gate fatal disqualifier scan & missing annexes checklist)',
+              standard_compliance_matrix: '$499 USD (Standard: 19-column RFP requirement matrix & cross-addenda audit)',
+              full_proposal_suite: '$999 USD (Full: multi-volume decomposition & capture readiness review)',
+            },
+            machine_gate_endpoint: 'https://www.nanoempireai.com/api/bidshield/gate',
+            naics_requested: naics || 'all',
+            naics_directory: naics ? `https://www.nanoempireai.com/bidshield/naics/${naics}` : 'https://www.nanoempireai.com/bidshield',
+            service_portal: 'https://www.nanoempireai.com/bidshield',
           },
+          trace,
+          startedAt,
+          verdict: 'ok',
         });
       }
 
@@ -503,29 +546,23 @@ export async function POST(req: Request) {
         const hasFatal = hits.some((h) => h.severity === 'FATAL');
         const decision = hasFatal ? 'HALT_FATAL_DISQUALIFIER' : hits.length > 0 ? 'CONDITIONAL_HUMAN_REVIEW' : 'PASS_PRELIMINARY';
         const jev = hits.reduce((s, h) => s + h.exposure, 0);
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    gate_decision: decision,
-                    ap2_mandate_recommendation: decision === 'PASS_PRELIMINARY' ? 'ALLOW_AUTONOMOUS_PROCEED' : 'REQUIRE_HUMAN_PRESENT_MANDATE_SIGNATURE',
-                    quantified_decision_exposure_jev_usd: jev,
-                    naics_code: naics || null,
-                    traps_triggered: hits.map((h) => ({ id: h.id, severity: h.severity, estimated_jev_usd: h.exposure })),
-                    full_gate_endpoint: 'https://www.nanoempireai.com/api/bidshield/gate',
-                    human_triage_portal: 'https://www.nanoempireai.com/bidshield/triage',
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            gate_decision: decision,
+            ap2_mandate_recommendation: decision === 'PASS_PRELIMINARY' ? 'ALLOW_AUTONOMOUS_PROCEED' : 'REQUIRE_HUMAN_PRESENT_MANDATE_SIGNATURE',
+            quantified_decision_exposure_jev_usd: jev,
+            naics_code: naics || null,
+            traps_triggered: hits.map((h) => ({ id: h.id, severity: h.severity, estimated_jev_usd: h.exposure })),
+            full_gate_endpoint: 'https://www.nanoempireai.com/api/bidshield/gate',
+            human_triage_portal: 'https://www.nanoempireai.com/bidshield/triage',
           },
+          trace,
+          startedAt,
+          verdict: decision,
         });
       }
 
@@ -538,27 +575,21 @@ export async function POST(req: Request) {
           ComplianceMatrix: `<ComplianceMatrix solicitationId="cb-647-29656224" title="\u00celes de la Madeleine Airport O&M" buyer="Department of Transport (TC)" gateDecision="HALT_FATAL_DISQUALIFIER" ap2MandateRecommendation="REQUIRE_HUMAN_PRESENT_MANDATE_SIGNATURE" jevExposureUsd={72000} findings={[{ id: "SITE_VISIT", severity: "FATAL", clauseType: "Mandatory site visit", evidence: "Mandatory site visit held Oct 15, 2026 @ 10:00 AT" }]} />`,
           RecallDeltaTable: `<RecallDeltaTable corpusSize={54544} matches={[{ recallId: "CPSC-UNILATERAL-TRISTAR-393K", agency: "CPSC_UNILATERAL", severity: "critical", productTitle: "Tristar Power Quick Pot Electric Pressure Cookers", hazard: "Lid can open prematurely while pressurized", remedy: "Immediate quarantine & stop-sale" }]} />`,
         };
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    manifest_url: 'https://www.nanoempireai.com/.well-known/astryx-manifest.json',
-                    import_statement: `import { ${component} } from '@/components/astryx/ProofNativePack';`,
-                    component,
-                    trust_theme_mode: trustState,
-                    jsx_fragment: templates[component] || templates.TrustManifestCard,
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            manifest_url: 'https://www.nanoempireai.com/.well-known/astryx-manifest.json',
+            import_statement: `import { ${component} } from '@/components/astryx/ProofNativePack';`,
+            component,
+            trust_theme_mode: trustState,
+            jsx_fragment: templates[component] || templates.TrustManifestCard,
           },
+          trace,
+          startedAt,
+          verdict: 'ok',
         });
       }
 
@@ -595,30 +626,25 @@ export async function POST(req: Request) {
         const jcsBytes = Buffer.from(JSON.stringify(core), 'utf8');
         const reaSha256 = crypto.createHash('sha256').update(jcsBytes).digest('hex');
         const attestation = signAttestation(jcsBytes);
+        const freedomVerdict =
+          clampedDeltaBps >= 0
+            ? 'EXPANDS_ACCESSIBLE_FUTURES'
+            : 'CONTRACTS_OPTIONALITY_REQUIRE_GATE';
 
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    ...core,
-                    future_freedom_verdict:
-                      clampedDeltaBps >= 0
-                        ? 'EXPANDS_ACCESSIBLE_FUTURES'
-                        : 'CONTRACTS_OPTIONALITY_REQUIRE_GATE',
-                    rea_commitment_sha256: reaSha256,
-                    attestation,
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            ...core,
+            future_freedom_verdict: freedomVerdict,
+            rea_commitment_sha256: reaSha256,
+            attestation,
           },
+          trace,
+          startedAt,
+          verdict: freedomVerdict,
         });
       }
 
@@ -646,32 +672,27 @@ export async function POST(req: Request) {
         const jcsBytes = Buffer.from(JSON.stringify(core), 'utf8');
         const reaSha256 = crypto.createHash('sha256').update(jcsBytes).digest('hex');
 
-        return NextResponse.json({
+        return mcpToolResponse({
+          req,
           jsonrpc,
           id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify(
-                  {
-                    vcil_graph_id: `VCIL-${reaSha256.slice(0, 16).toUpperCase()}`,
-                    rea_commitment_sha256: reaSha256,
-                    ...core,
-                    recall_matches: (recallRes.matches || []).slice(0, 3),
-                    full_vcil_graph_endpoint: 'POST https://www.nanoempireai.com/api/vcil',
-                    live_delta_endpoint: 'GET https://www.nanoempireai.com/api/vcil?mode=delta',
-                    attestation: signAttestation(jcsBytes),
-                  },
-                  null,
-                  2
-                ),
-              },
-            ],
+          toolName,
+          payload: {
+            vcil_graph_id: `VCIL-${reaSha256.slice(0, 16).toUpperCase()}`,
+            rea_commitment_sha256: reaSha256,
+            ...core,
+            recall_matches: (recallRes.matches || []).slice(0, 3),
+            full_vcil_graph_endpoint: 'POST https://www.nanoempireai.com/api/vcil',
+            live_delta_endpoint: 'GET https://www.nanoempireai.com/api/vcil?mode=delta',
+            attestation: signAttestation(jcsBytes),
           },
+          trace,
+          startedAt,
+          verdict: (recallRes.match_count || 0) > 0 ? 'RECALL_FLAGGED' : 'CLEAR',
         });
       }
 
+      logMcpCaller({ req, httpMethod: 'POST', rpcMethod, toolName, trace, status: 'unknown_tool', verdict: 'error', latencyMs: Date.now() - startedAt });
       return NextResponse.json({
         jsonrpc,
         id,
@@ -679,12 +700,15 @@ export async function POST(req: Request) {
       });
     }
 
+    logMcpCaller({ req, httpMethod: 'POST', rpcMethod, trace, status: 'unsupported_method', verdict: 'error', latencyMs: Date.now() - startedAt });
     return NextResponse.json({
       jsonrpc,
       id,
       error: { code: -32601, message: `Unsupported MCP method: ${method}` },
     });
   } catch (err) {
+    const trace = extractTraceContext(req);
+    logMcpCaller({ req, httpMethod: 'POST', rpcMethod: 'parse_error', trace, status: 'parse_error', verdict: 'error', latencyMs: Date.now() - startedAt });
     return NextResponse.json(
       { jsonrpc: '2.0', id: null, error: { code: -32700, message: String(err) } },
       { status: 400 }
