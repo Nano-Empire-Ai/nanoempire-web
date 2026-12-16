@@ -931,6 +931,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100918262</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/MX-443840130678</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -967,19 +973,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100918262</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100991634</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100939226</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100991634</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1081,6 +1081,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100647245</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100840462</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100918613</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/SSC-26-00035398-T</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -1135,13 +1153,19 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/SSC-26-00035676-T</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/PW-21-00968074</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/SSC-26-00035565-T</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/SSC-26-00035270-T</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1177,43 +1201,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/PW-21-00968074</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/PW--KIN-555-8715</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100647245</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100840462</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100918613</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/MX-243100934682</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-898-73131280</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1232,6 +1226,12 @@
   </url>
   <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/cb-869-96621712</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-898-73131280</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1303,13 +1303,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-699-1287341</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-576-33993613</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-488-1582530</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-699-1287341</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1321,7 +1321,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-109-89989580</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-984-81658935</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1333,19 +1333,19 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-984-81658935</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://www.nanoempireai.com/bidshield/tender/cb-490-7125853</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-395-84436986</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-584-54068108</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-942-27229915</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1357,13 +1357,19 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-165-10488115</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-907-83469593</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-907-83469593</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-246-93373262</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-165-10488115</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1399,13 +1405,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-792-28697423</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-491-4718316</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-491-4718316</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-144-54149274</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -1423,13 +1429,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-240-83728150</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.nanoempireai.com/bidshield/tender/cb-654-51903184</loc>
+    <loc>https://www.nanoempireai.com/bidshield/tender/cb-290-29609873</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
