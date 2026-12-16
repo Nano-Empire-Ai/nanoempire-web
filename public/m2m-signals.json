@@ -1,12 +1,12 @@
 {
   "$schema": "https://www.nanoempireai.com/schemas/m2m-signals-v1.json",
-  "title": "Nano Empire AI — Compounding M2M & Agent-Economy Signal Ledger",
-  "updated_at": "2026-12-15T15:48:00Z",
+  "title": "Nano Empire AI \u2014 Compounding M2M & Agent-Economy Signal Ledger",
+  "updated_at": "2026-12-16T14:35:00Z",
   "canonical_invariants": {
     "outside_paying_customers": 0,
     "settled_self_tests": 1,
     "self_test_base_block": 51961194,
-    "recallradar_corpus_records": 54544,
+    "recallradar_corpus_records": 54000,
     "bidshield_locked_tiers_usd": [
       299,
       499,
@@ -292,7 +292,7 @@
       "date": "2026-12-04",
       "protocol": "x402 Multi-Chain Settlement",
       "category": "Volume Reality Check & Unit Economics",
-      "volume_or_metric": "~6.5M txs < $120k total (avg ~1.9¢, >90% <1¢); dominant uses: paid web search, airline reward checks, token data, micro-tasks",
+      "volume_or_metric": "~6.5M txs < $120k total (avg ~1.9\u00a2, >90% <1\u00a2); dominant uses: paid web search, airline reward checks, token data, micro-tasks",
       "trust_identity_signal": "High counts + safety risks, scarce pre-payment verification; institutional adoption limited; concentration from limited addresses",
       "skillproof_relevance": "Demand for offline Ed25519 manifests on unknown endpoints before autonomous payment",
       "bidshield_relevance": "Reinforces deterministic pre-payment checks before agent calls external paid APIs",
@@ -561,7 +561,7 @@
       "skillproof_relevance": "Unattended M2M delegation still requires cryptographic Ed25519 manifests where biometric prompts are impossible.",
       "bidshield_relevance": "Validates pre-action compliance gates prior to payment token issuance.",
       "action_taken": "Indexed in Nov 16 m2m-state.md update.",
-      "source": "OpenAI / Amex / Mastercard / Visa (Nov 13–16, 2026)",
+      "source": "OpenAI / Amex / Mastercard / Visa (Nov 13\u201316, 2026)",
       "spar": "external_noise"
     },
     {
@@ -700,6 +700,18 @@
       "bidshield_relevance": "Binds operator traceability (KYA) to pre-bid and AP2 Human-Not-Present compliance gates.",
       "action_taken": "Indexed in public/m2m-state.md Section 1 & Section 3.",
       "source": "MAS Singapore BuildFin.ai / SAFR, Visa, Mastercard, ERC-8004 Registry"
+    },
+    {
+      "Signal_ID": "SIG-2026-12-16-CONTINUITY-TRUST-GAP",
+      "Protocol": "x402 / A2A / AP2 / MPP",
+      "Category": "Volume Continuity & Binding Constraints",
+      "Volume_or_Metric": "No material regime shift; micropayment floor persists; DECA Base x402 sandbox stress-tests and Stellar dual MPP+x402 experiments noted",
+      "Trust_Identity_Signal": "Identity/permission layers institutionalized; behavioral verification, non-repudiable intent, and shared spend-cap liability remain unresolved",
+      "SkillProof_Relevance": "Reinforces scarcity of commit-pinned Ed25519 Trust Manifests for pre-payment and pre-delegation verification",
+      "BidShield_Relevance": "Confirms need for external deterministic compliance and spend/resource gates outside the LLM",
+      "Action_Taken": "Indexed in Dec 16 public/m2m-state.md and public/m2m-signals.json; numeric floor normalized to 54000 (54,000+ records, rebuilt daily)",
+      "Source": "Cross-coverage Dec 11-16 2026 (CoinDesk, AgentFi, protocol analyses)",
+      "SPAR_attribution": "external_noise"
     }
   ]
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="54" viewBox="0 0 176 54" role="img" aria-label="Featured on ShipX">
+<title>Featured on ShipX</title>
+<defs>
+<pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="0.55" fill="#0f1624" fill-opacity="0.2"/></pattern>
+
+</defs>
+<rect x="0.5" y="0.5" width="175" height="53" rx="10" fill="#fcfcfa" stroke="#cfd3c6"/>
+<rect x="3.5" y="3.5" width="169" height="47" rx="7.5" fill="none" stroke="#0f1624" stroke-opacity="0.07"/>
+<rect x="6" y="7" width="40" height="40" fill="url(#grid)"/>
+<g stroke="#0f1624" stroke-width="1.2" stroke-linecap="square" fill="none">
+<path d="M6 12V7h5M41 7h5v5M46 42v5h-5M11 47H6v-5"/>
+</g>
+
+<g transform="translate(10 11)">
+<rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#0f1624" stroke="#0f1624" stroke-opacity="1"/>
+<path d="M9.6 9.6 12.8 12.8M19.2 19.2 22.4 22.4" stroke="#d0fa48" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M9.6 22.4 22.4 9.6M16.6 9.6h5.8v5.8" fill="none" stroke="#d0fa48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M55.5 11v32" stroke="#dfe2d7"/>
+<rect x="64" y="14" width="4.5" height="4.5" rx="1" fill="#d0fa48" stroke="#0f1624" stroke-width="0.8"/>
+<text x="73" y="19" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="8" font-weight="700" letter-spacing="1" fill="#555b67">FEATURED ON</text>
+<text x="63" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="23" font-weight="800" letter-spacing="-0.8" fill="#0f1624">ShipX</text>
+
+</svg>

@@ -66,10 +66,10 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#07090D] text-[#F4F1EA]`}>
         {children}
-        <footer style={{ textAlign: "center", padding: "1rem 0 1.5rem" }}>
-          <a href="https://serverdex.io/server/com-nanoempireai-recallguard?utm_source=report-badge"><img src="https://serverdex.io/server/com-nanoempireai-recallguard/report-badge.svg" alt="RecallGuard — North American Product Recall & VIN Verification MCP — Serverdex Report Card A" height="22" /></a>
-          <a href="https://www.agenthunter.io/agent/recallguard-north-american-product-recall-vin-verification-mcp" target="_blank" rel="noopener" style={{ marginLeft: "0.5rem" }}><img src="https://www.agenthunter.io/badge_auto.svg" alt="Featured on AgentHunter" height="22" /></a>
-          <a href="https://shipx.live/products/recallguard?ref=badge" target="_blank" rel="noopener"><img src="https://shipx.live/api/badge/recallguard" alt="Featured on ShipX" width="176" height="54" loading="lazy" /></a>
+        <footer style={{ textAlign: "center", padding: "1rem 0 1.5rem", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "0.75rem" }}>
+          <a href="https://serverdex.io/server/com-nanoempireai-recallguard?utm_source=report-badge" target="_blank" rel="noopener noreferrer"><img src="/badges/serverdex-badge.svg" alt="RecallGuard — North American Product Recall & VIN Verification MCP — Serverdex Report Card A" height="22" /></a>
+          <a href="https://www.agenthunter.io/agent/recallguard-north-american-product-recall-vin-verification-mcp" target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", color: "#94a3b8", border: "1px solid #334155", borderRadius: "4px", padding: "2px 8px", textDecoration: "none" }}>Featured on AgentHunter</a>
+          <a href="https://shipx.live/products/recallguard?ref=badge" target="_blank" rel="noopener noreferrer"><img src="/badges/shipx-badge.svg" alt="Featured on ShipX" width="176" height="54" loading="lazy" /></a>
         </footer>
       </body>
     </html>

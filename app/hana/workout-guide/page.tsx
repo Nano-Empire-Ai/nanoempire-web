@@ -182,22 +182,31 @@ export default function WorkoutGuidePage() {
                   submitFlag.current = true;
                   setTimeout(() => setSubscribed(true), 8000);
                 }}
-                className="flex flex-col sm:flex-row gap-2"
+                className="flex flex-col gap-3"
               >
-                <input
-                  type="email"
-                  name="signup[email]"
-                  required
-                  placeholder="you@example.com"
-                  aria-label="Email address"
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-[#07090E] border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-rose-400"
-                />
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-semibold text-sm transition-all"
-                >
-                  Count me in
-                </button>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="email"
+                    name="signup[email]"
+                    required
+                    placeholder="you@example.com"
+                    aria-label="Email address"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-[#07090E] border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-rose-400"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-semibold text-sm transition-all"
+                  >
+                    Count me in
+                  </button>
+                </div>
+                <label className="flex items-start gap-2 text-xs text-slate-400 cursor-pointer">
+                  <input type="checkbox" name="age_confirmed" required className="mt-0.5 accent-rose-500" />
+                  <span>
+                    I confirm I am at least 18 years old and agree to receive email updates (unsubscribe anytime; see{" "}
+                    <Link href="/privacy" className="underline text-slate-300">Privacy Policy</Link>).
+                  </span>
+                </label>
               </form>
             )}
             <iframe

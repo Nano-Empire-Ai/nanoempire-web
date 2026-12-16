@@ -210,12 +210,19 @@ export default function BidShieldIndexPage() {
                     ))}
                   </ul>
                 </div>
-                <a
-                  href={tier.href}
-                  className={`w-full py-3 rounded font-bold text-center transition-colors ${tier.popular ? 'bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90' : 'bg-[#00B5E2]/10 text-[#00B5E2] border border-[#00B5E2]/30 hover:bg-[#00B5E2]/20'}`}
-                >
-                  {tier.cta} →
-                </a>
+                <div>
+                  <a
+                    href={tier.href}
+                    className={`block w-full py-3 rounded font-bold text-center transition-colors ${tier.popular ? 'bg-[#00B5E2] text-black hover:bg-[#00B5E2]/90' : 'bg-[#00B5E2]/10 text-[#00B5E2] border border-[#00B5E2]/30 hover:bg-[#00B5E2]/20'}`}
+                  >
+                    {tier.cta} →
+                  </a>
+                  {tier.price.includes('/mo') && (
+                    <p className="text-[11px] text-[#8C92A4] mt-2 leading-snug">
+                      Auto-renews monthly at $999 USD until canceled. Cancel anytime before renewal via Stripe Billing Portal or <a href="mailto:rob@nanoempireai.com" className="underline text-[#F4F1EA]">rob@nanoempireai.com</a>. See <a href="/terms" className="underline text-[#F4F1EA]">Terms</a>.
+                    </p>
+                  )}
+                </div>
               </div>
             ))}
           </div>

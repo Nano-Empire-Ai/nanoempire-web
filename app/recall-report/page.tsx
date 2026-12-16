@@ -288,14 +288,19 @@ export default function RecallReportPage() {
                     <p className="text-neutral-400 text-xs mb-4">Daily automated sync across US & Canada safety registries. Instant alert webhooks on new bans.</p>
                     <div className="text-2xl font-bold mb-4 text-white">$99 <span className="text-xs text-neutral-500 font-normal">CAD /mo</span></div>
                   </div>
-                  <a 
-                    href="https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full bg-rose-500 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-rose-600 transition-colors flex items-center justify-center gap-2 text-center"
-                  >
-                    Start Protection ($99 CAD/mo)
-                  </a>
+                  <div>
+                    <a 
+                      href="https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-rose-500 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-rose-600 transition-colors flex items-center justify-center gap-2 text-center"
+                    >
+                      Start Protection ($99 CAD/mo)
+                    </a>
+                    <p className="text-[11px] text-neutral-400 mt-2 leading-snug">
+                      Auto-renews monthly at $99 CAD until canceled. Cancel anytime before renewal via Stripe Billing Portal or <a href="mailto:rob@nanoempireai.com" className="underline text-neutral-300">rob@nanoempireai.com</a>. See <a href="/terms" className="underline text-neutral-300">Terms</a>.
+                    </p>
+                  </div>
                 </div>
 
                 {/* Tier 3: Data License & Daily API Sync */}
@@ -306,12 +311,17 @@ export default function RecallReportPage() {
                     <p className="text-neutral-400 text-xs mb-4">Complete enterprise export + daily automated sync. Full programmatic access across US & Canada registries.</p>
                     <div className="text-2xl font-bold mb-4">$2,400 <span className="text-xs text-neutral-500 font-normal">USD /yr</span></div>
                   </div>
-                  <a 
-                    href="/api/checkout?tier_id=recallradar-core"
-                    className="w-full border border-neutral-700 hover:border-neutral-500 text-white py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 text-center"
-                  >
-                    Subscribe Data License ($2,400/yr)
-                  </a>
+                  <div>
+                    <a 
+                      href="/api/checkout?tier_id=recallradar-core"
+                      className="w-full border border-neutral-700 hover:border-neutral-500 text-white py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 text-center"
+                    >
+                      Subscribe Data License ($2,400/yr)
+                    </a>
+                    <p className="text-[11px] text-neutral-400 mt-2 leading-snug">
+                      Auto-renews annually at $2,400 USD until canceled. Cancel anytime before renewal via Stripe Billing Portal or <a href="mailto:rob@nanoempireai.com" className="underline text-neutral-300">rob@nanoempireai.com</a>. See <a href="/terms" className="underline text-neutral-300">Terms</a>.
+                    </p>
+                  </div>
                 </div>
               </div>
 

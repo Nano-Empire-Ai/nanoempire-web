@@ -5,6 +5,8 @@ import * as crypto from 'crypto';
 import React from 'react';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+const BUSINESS_POSTAL_ADDRESS =
+  process.env.NANOEMPIRE_POSTAL_ADDRESS?.trim() || 'Ottawa, Ontario, Canada';
 
 export async function sendReportEmail(email: string, scanId: string, reportData: any) {
   try {
@@ -29,7 +31,11 @@ export async function sendReportEmail(email: string, scanId: string, reportData:
         <p><strong>Verification Hash:</strong> ${hash}</p>
         <p>This document serves as proof of due diligence for your inventory screening. Please retain it for your records.</p>
         <hr />
-        <p style="color: #666; font-size: 12px;">RecallGuard by Nano Empire AI</p>
+        <p style="color: #666; font-size: 12px;">
+          RecallGuard by Nano Empire AI &middot; ${BUSINESS_POSTAL_ADDRESS}<br />
+          This is a transactional fulfillment receipt. To opt out of any non-transactional updates, reply "unsubscribe" or email
+          <a href="mailto:rob@nanoempireai.com?subject=Unsubscribe">rob@nanoempireai.com</a>.
+        </p>
       `,
       attachments: [
         {

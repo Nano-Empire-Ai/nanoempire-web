@@ -37,6 +37,13 @@ export default function PrivacyPage() {
             For data deletion, security disclosures, or enterprise DPA inquiries, contact <a href="mailto:rob@nanoempireai.com" className="text-[#00B5E2] hover:underline">rob@nanoempireai.com</a>.
           </p>
         </section>
+
+        <section className="space-y-3 text-sm text-[#8C92A4] leading-relaxed">
+          <h2 className="text-lg font-bold text-white font-mono uppercase">5. Children&apos;s Privacy (COPPA)</h2>
+          <p>
+            Nano Empire AI services, APIs, and email briefings are directed exclusively to business operators and adults (18+). We do not knowingly collect personal information from children under 13 years of age. If you believe a child under 13 has submitted an email address or data, contact <a href="mailto:rob@nanoempireai.com" className="text-[#00B5E2] hover:underline">rob@nanoempireai.com</a> for immediate removal.
+          </p>
+        </section>
       </div>
     </main>
   );

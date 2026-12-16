@@ -39,7 +39,7 @@ const STRUCTURED_DATA_JSON_LD = {
     "Cryptographic compliance and verification infrastructure: RecallRadar x402 API across 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records, SkillProof Ed25519 Trust Manifests, and BidShield RFP compliance audits.",
   offers: [
     { "@type": "Offer", name: "Signed Recall Match Report", price: "30.00", priceCurrency: "USD", url: "https://buy.stripe.com/6oU4gAfis2aP21Z8c0fAc0k" },
-    { "@type": "Offer", name: "RecallRadar Continuous Monitoring", price: "99.00", priceCurrency: "USD", url: "https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e" }
+    { "@type": "Offer", name: "RecallRadar Continuous Monitoring", price: "99.00", priceCurrency: "CAD", url: "https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e" }
   ]
 };
 
@@ -82,7 +82,7 @@ const SKUS = [
 
   { id: "recallguard-report", price: "$30 USD", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "One-time scan of inventory against 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records. Signed Recall Match Report (PDF + CSV)." },
 
-  { id: "recallguard-monitoring", price: "$99 USD/mo", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "Monthly inventory re-scan + immediate recall expansion alerts." },
+  { id: "recallguard-monitoring", price: "$99 CAD/mo", buyer: "human", payment: "Stripe", status: "live", category: "recallguard", desc: "Monthly inventory re-scan + immediate recall expansion alerts. Auto-renews monthly until canceled." },
 
   { id: "sovereign-license", price: "$2,400/yr USD", buyer: "enterprise", payment: "Invoice / Stripe", status: "live", category: "recallguard", desc: "Complete data license, daily API sync, and private deployment." },
 

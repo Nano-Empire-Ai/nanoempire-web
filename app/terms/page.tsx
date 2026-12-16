@@ -37,6 +37,20 @@ export default function TermsPage() {
             Onchain x402 settlements on Base Mainnet are final upon block confirmation. If a paid API call fails due to a server-side 5xx error after valid x402 payment header submission, Nano Empire issues 10x replacement execution credits upon presentation of the transaction hash to <a href="mailto:rob@nanoempireai.com" className="text-[#00B5E2] hover:underline">rob@nanoempireai.com</a>.
           </p>
         </section>
+
+        <section className="space-y-3 text-sm text-[#8C92A4] leading-relaxed">
+          <h2 className="text-lg font-bold text-white font-mono uppercase">5. Subscriptions, Auto-Renewal &amp; Cancellation</h2>
+          <p>
+            Recurring plans (RecallGuard Merchant Shield at $99 CAD/month, BidShield Proposal Retainer at $999 USD/month, and Annual Data License at $2,400 USD/year) automatically renew at the stated price and billing interval until canceled. You may cancel at any time before your next billing date with zero cancellation fees via your Stripe Billing Portal link or by emailing <a href="mailto:rob@nanoempireai.com" className="text-[#00B5E2] hover:underline">rob@nanoempireai.com</a>. Cancellation stops future recurring charges while keeping access active through the end of your paid billing period.
+          </p>
+        </section>
+
+        <section className="space-y-3 text-sm text-[#8C92A4] leading-relaxed">
+          <h2 className="text-lg font-bold text-white font-mono uppercase">6. Copyright, Transient Uploads &amp; DMCA Notice</h2>
+          <p>
+            User-supplied CSV manifests and RFP files are processed transiently in-browser or in ephemeral memory solely to generate the user&apos;s private report and are never published as public user-generated content. If you believe any material hosted on nanoempireai.com infringes your copyright, send a written notice identifying the copyrighted work and exact URL to Nano Empire AI (Robert Lambert), Ottawa, Ontario, Canada at <a href="mailto:rob@nanoempireai.com" className="text-[#00B5E2] hover:underline">rob@nanoempireai.com</a>.
+          </p>
+        </section>
       </div>
     </main>
   );

@@ -139,6 +139,14 @@ export async function GET(request: NextRequest) {
       },
       allow_promotion_codes: false,
       billing_address_collection: 'auto',
+      consent_collection: {
+        terms_of_service: 'required',
+      },
+      custom_text: {
+        submit: {
+          message: `Subscription auto-renews ${tier!.interval}ly at $${tier!.priceUsd} USD until canceled. Cancel anytime via Stripe Billing Portal or rob@nanoempireai.com.`,
+        },
+      },
     });
 
     return NextResponse.redirect(session.url!, 303);

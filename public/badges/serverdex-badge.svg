@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="22" viewBox="0 0 168 22" role="img" aria-label="RecallGuard — North American Product Recall &amp; VIN Verification MCP: Serverdex Report Card A — Production-ready">
+  <title>RecallGuard — North American Product Recall &amp; VIN Verification MCP: Serverdex Report Card A — Production-ready</title>
+  <clipPath id="r"><rect width="168" height="22" rx="6"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect x="0" y="0" width="70" height="22" fill="#14171F"/>
+    <rect x="70" y="0" width="98" height="22" fill="#22C55E"/>
+    <text x="35" y="15" fill="#E5E7EB" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">Serverdex</text>
+    <text x="119" y="15" fill="#FFFFFF" font-weight="bold" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">Report Card: A</text>
+  </g>
+  <rect x="0.5" y="0.5" width="167" height="21" rx="6" fill="none" stroke="#262B38"/>
+</svg>
