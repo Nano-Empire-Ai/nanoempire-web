@@ -19,20 +19,33 @@ export async function GET(req: NextRequest) {
   const isAgent = /langchain|crewai|openclaw|python|curl|agent|bot|crawler|mcp/i.test(userAgent);
 
   const baseBeacon = {
-    schema_version: '1.7.0',
-    updated_at: '2026-12-15',
+    schema_version: '1.7.5',
+    updated_at: '2026-12-16',
     skills: loadCanonicalSkills(),
     name: 'Nano Empire AI — Deterministic Verification & Machine Settlement Layer',
     organization: 'Nano Empire AI',
     url: 'https://www.nanoempireai.com',
     manifesto_url: 'https://www.nanoempireai.com/manifesto',
     documentation: 'https://www.nanoempireai.com/llms.txt',
+    llms_install_md: 'https://www.nanoempireai.com/llms-install.md',
     m2m_state_briefing: 'https://www.nanoempireai.com/m2m-state.md',
     m2m_signals_json: 'https://www.nanoempireai.com/m2m-signals.json',
     a2a_agent_card: 'https://www.nanoempireai.com/.well-known/agent-card.json',
     workflow_plan_json: 'https://www.nanoempireai.com/.well-known/workflow-plan.json',
     astryx_ui_manifest: 'https://www.nanoempireai.com/.well-known/astryx-manifest.json',
     skillproof_pubkey_well_known: 'https://www.nanoempireai.com/.well-known/skillproof-pubkey.json',
+    registries: {
+      official_mcp_registry: 'com.nanoempireai/recallguard',
+      glama: 'https://glama.ai/mcp/connectors/com.nanoempireai/recallguard',
+      serverdex: 'https://serverdex.io/server/com-nanoempireai-recallguard',
+      x402scan_web: 'https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881',
+      x402scan_api: 'https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80',
+    },
+    observability: {
+      w3c_traceparent: true,
+      channels: ['params._meta.traceparent', 'http-header:traceparent'],
+      echo: ['result._meta.trace_id', 'X-Trace-Id'],
+    },
     honest_ledger_status: {
       outside_paying_customers: 0,
       verified_operator_self_tests: 1,
@@ -48,14 +61,16 @@ export async function GET(req: NextRequest) {
       currency_fiat: 'USD',
       currency_crypto: 'USDC',
       network: 'base',
+      vin_decode_usdc: 0.03,
+      vin_decode_micro_usd: 30000,
       match_query_usdc: 0.1,
       match_query_micro_usd: 100000,
       feed_query_usdc: 0.05,
       feed_query_micro_usd: 50000,
       compliance_report_usd: 30.0,
       compliance_report_micro_usd: 30000000,
-      continuous_monitoring_usd_monthly: 99.0,
-      continuous_monitoring_micro_usd: 99000000,
+      continuous_monitoring_cad_monthly: 99.0,
+      continuous_monitoring_currency: 'CAD',
       bidshield_pilot_usd: 299.0,
       bidshield_pilot_micro_usd: 299000000,
       bidshield_standard_matrix_usd: 499.0,
@@ -74,7 +89,7 @@ export async function GET(req: NextRequest) {
       pay_to: '0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01',
       facilitator: 'coinbase-x402-facilitator',
       pre_settlement_guard: 'https://www.nanoempireai.com/api/x402/guard',
-      receipt_headers: ['X-PAYMENT-RESPONSE', 'X-402-Receipt', 'PAYMENT-REQUIRED', 'PAYMENT-SIGNATURE'],
+      receipt_headers: ['X-PAYMENT-RESPONSE', 'X-402-Receipt', 'PAYMENT-REQUIRED', 'PAYMENT-SIGNATURE', 'X-Trace-Id'],
     },
     kya_and_trust_verification: {
       purpose:
@@ -89,6 +104,32 @@ export async function GET(req: NextRequest) {
       x402_pre_settlement_guard: 'https://www.nanoempireai.com/api/x402/guard',
     },
     capabilities: [
+      {
+        id: 'recallguard-guard',
+        name: 'RecallGuard Free Pre-Purchase Guardrail',
+        description:
+          'SUPPORTS: Free ($0.00) boolean pre-purchase recall safety check for 1-10 items against 54,000+ normalized US CPSC, FDA, and Health Canada recalls before paying for /match.',
+        price: 'FREE ($0.00)',
+        price_micro_usd: 0,
+        method: 'POST',
+        endpoint: 'https://recallguard-api.vercel.app/api/v1/guard',
+        status: 'live',
+      },
+      {
+        id: 'recallguard-vin-decode',
+        name: 'RecallGuard Automotive VIN Decode & Safety Campaigns',
+        description:
+          'SUPPORTS: NHTSA vPIC 17-character automotive VIN decode and live safety recall campaign match settled via HTTP 402 ($0.03 USDC on Base).',
+        price: '0.03 USDC',
+        price_micro_usd: 30000,
+        method: 'POST',
+        endpoint: 'https://www.nanoempireai.com/api/vin/decode',
+        status: 'live',
+        input_schema: {
+          vin: 'string (11-17 alphanumeric chars)',
+          modelyear: 'string (optional 4-digit year)',
+        },
+      },
       {
         id: 'recallguard-match',
         name: 'RecallGuard Match API',
@@ -149,9 +190,9 @@ export async function GET(req: NextRequest) {
       },
       {
         id: 'mcp-streamable-http',
-        name: 'Nano Empire Streamable HTTP MCP Server',
+        name: 'Nano Empire Streamable HTTP MCP Server (v1.1.5)',
         description:
-          '7 live MCP tools with Skill++ differential metadata: recallradar_check_product, recallradar_audit_manifest_info, skillproof_verify_repo, bidshield_triage_info, bidshield_evaluate_solicitation_gate, astryx_compose_proof_ui, jev_causal_entropy_router.',
+          '9 live MCP tools with Skill++ differential metadata and W3C traceparent receipts: recallradar_check_product, recallguard_vin_decode, recallradar_audit_manifest_info, skillproof_verify_repo, bidshield_triage_info, bidshield_evaluate_solicitation_gate, astryx_compose_proof_ui, jev_causal_entropy_router, vcil_compliance_graph_verify.',
         price: 'FREE discovery & lookups',
         price_micro_usd: 0,
         method: 'POST',

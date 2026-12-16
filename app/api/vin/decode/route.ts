@@ -18,6 +18,49 @@ import {
   ReplayStorageError,
 } from '@/lib/replay-guard';
 import { VIN_BAZAAR, VIN_DESCRIPTION, enrichResource, withBazaarDiscovery } from '@/lib/bazaar-discovery';
+import { extractTraceContext, traceLogFields, type TraceContext } from '@/lib/traceparent';
+
+function withTraceHeader(res: NextResponse, trace: TraceContext | null): NextResponse {
+  if (trace) {
+    res.headers.set('X-Trace-Id', trace.trace_id);
+    const existingExpose = res.headers.get('Access-Control-Expose-Headers');
+    if (existingExpose) {
+      if (!existingExpose.toLowerCase().includes('x-trace-id')) {
+        res.headers.set('Access-Control-Expose-Headers', `${existingExpose}, X-Trace-Id`);
+      }
+    } else {
+      res.headers.set('Access-Control-Expose-Headers', 'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Trace-Id');
+    }
+  }
+  return res;
+}
+
+function logVinCaller(
+  req: NextRequest,
+  trace: TraceContext | null,
+  status: number,
+  verdict: string,
+  startedAt: number,
+) {
+  try {
+    const ua = (req.headers.get('user-agent') || '').slice(0, 160);
+    console.log(
+      JSON.stringify({
+        event: 'recallguard_vin_caller',
+        ts: new Date().toISOString(),
+        method: req.method,
+        route: '/api/vin/decode',
+        ...traceLogFields(trace),
+        verdict,
+        status,
+        latency_ms: Math.max(0, Date.now() - startedAt),
+        user_agent: ua || null,
+      }),
+    );
+  } catch {
+    /* non-fatal */
+  }
+}
 
 // ── Config ──────────────────────────────────────────────────────────
 const VPIC_BASE = 'https://vpic.nhtsa.dot.gov/api/vehicles';
@@ -189,11 +232,21 @@ async function matchCampaigns(make: string, model: string, modelyear: string) {
 
 // ── Route Handler (C4: Validate -> Pre-verify -> Decode -> Settle ONLY on HTTP 200!) ──
 export async function POST(req: NextRequest) {
+  const startedAt = Date.now();
+  const trace = extractTraceContext(req);
+  const reply = (res: NextResponse, verdict: string): NextResponse => {
+    logVinCaller(req, trace, res.status, verdict, startedAt);
+    return withTraceHeader(res, trace);
+  };
+
   // 1. Check payment header presence first (402 if absent; accepts v2 PAYMENT-SIGNATURE or v1 X-PAYMENT)
   const xPaymentHeader = req.headers.get('payment-signature') || req.headers.get('x-payment');
   const legacyReceiptHeader = req.headers.get('X-402-Receipt');
   if (!xPaymentHeader && !legacyReceiptHeader) {
-    return issue402Challenge('Payment Required: send PAYMENT-SIGNATURE (x402 v2) or X-PAYMENT (x402 v1) EIP-3009 Base USDC');
+    return reply(
+      issue402Challenge('Payment Required: send PAYMENT-SIGNATURE (x402 v2) or X-PAYMENT (x402 v1) EIP-3009 Base USDC'),
+      'payment_required',
+    );
   }
 
   // 2. Parse & validate request body BEFORE settling (never charge buyer for 400 bad request!)
@@ -201,19 +254,25 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    return reply(NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 }), 'invalid_json');
   }
 
   const vin = body.vin?.trim();
   if (!vin || !isValidVin(vin)) {
-    return NextResponse.json(
-      { error: 'Invalid VIN. Expected 11-17 alphanumeric chars (I, O, Q excluded).' },
-      { status: 400 }
+    return reply(
+      NextResponse.json(
+        { error: 'Invalid VIN. Expected 11-17 alphanumeric chars (I, O, Q excluded).' },
+        { status: 400 }
+      ),
+      'invalid_vin',
     );
   }
   const modelyear = body.modelyear != null ? String(body.modelyear).trim() : undefined;
   if (modelyear && !MODELYEAR_RE.test(modelyear)) {
-    return NextResponse.json({ error: 'Invalid modelyear. Expected 4-digit year (e.g. 2022).' }, { status: 400 });
+    return reply(
+      NextResponse.json({ error: 'Invalid modelyear. Expected 4-digit year (e.g. 2022).' }, { status: 400 }),
+      'invalid_modelyear',
+    );
   }
 
   const reqs = buildRequirements();
@@ -398,21 +457,26 @@ export async function POST(req: NextRequest) {
     if (paymentResponseHeader) {
       response.headers.set('X-PAYMENT-RESPONSE', paymentResponseHeader);
       response.headers.set('PAYMENT-RESPONSE', paymentResponseHeader);
-      response.headers.set('Access-Control-Expose-Headers', 'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE');
+      response.headers.set('Access-Control-Expose-Headers', 'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Trace-Id');
     }
-    return response;
+    return reply(response, isCached ? 'decoded_cached' : 'decoded_settled');
   } catch (err: any) {
-    return NextResponse.json(
-      { error: 'Upstream VIN decode failed (payment NOT settled)', detail: err.message },
-      { status: 502 }
+    return reply(
+      NextResponse.json(
+        { error: 'Upstream VIN decode failed (payment NOT settled)', detail: err.message },
+        { status: 502 }
+      ),
+      'upstream_error',
     );
   } finally {
     if (lockKey) releaseInFlightLock(lockKey);
   }
 }
 
-export async function GET() {
-  return NextResponse.json({
+export async function GET(req: NextRequest) {
+  const startedAt = Date.now();
+  const trace = extractTraceContext(req);
+  const res = NextResponse.json({
     endpoint: '/api/vin/decode',
     method: 'POST',
     price_usd: PRICE_USD,
@@ -424,9 +488,13 @@ export async function GET() {
       modelyear: 'string (optional, 4-digit year)',
     },
     headers: {
-      'X-PAYMENT': 'base64-encoded x402 v1 EIP-3009 Base USDC authorization (recommended)',
+      'PAYMENT-SIGNATURE': 'base64-encoded x402 v2 EIP-3009 Base USDC authorization (recommended)',
+      'X-PAYMENT': 'base64-encoded x402 v1 EIP-3009 Base USDC authorization',
       'X-402-Receipt': 'base64-encoded Stripe PaymentIntent receipt (metadata.service = vin-decode)',
+      traceparent: 'optional W3C traceparent header (parsed trace_id echoed via X-Trace-Id)',
     },
     response_fields: ['vin', 'decoded', 'recall_campaigns', 'campaign_count', 'cached'],
   });
+  logVinCaller(req, trace, res.status, 'descriptor', startedAt);
+  return withTraceHeader(res, trace);
 }
