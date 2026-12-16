@@ -70,6 +70,7 @@ export default function RootLayout({
           <a href="https://serverdex.io/server/com-nanoempireai-recallguard?utm_source=report-badge" target="_blank" rel="noopener noreferrer"><img src="/badges/serverdex-badge.svg" alt="RecallGuard — North American Product Recall & VIN Verification MCP — Serverdex Report Card A" height="22" /></a>
           <a href="https://www.agenthunter.io/agent/recallguard-north-american-product-recall-vin-verification-mcp" target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", color: "#94a3b8", border: "1px solid #334155", borderRadius: "4px", padding: "2px 8px", textDecoration: "none" }}>Featured on AgentHunter</a>
           <a href="https://shipx.live/products/recallguard?ref=badge" target="_blank" rel="noopener noreferrer"><img src="/badges/shipx-badge.svg" alt="Featured on ShipX" width="176" height="54" loading="lazy" /></a>
+          <a href="https://glama.ai/mcp/connectors/com.nanoempireai/recallguard" target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", color: "#94a3b8", border: "1px solid #334155", borderRadius: "4px", padding: "2px 8px", textDecoration: "none" }}>RecallGuard on Glama</a>
         </footer>
       </body>
     </html>
