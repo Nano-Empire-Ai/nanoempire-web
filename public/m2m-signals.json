@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.nanoempireai.com/schemas/m2m-signals-v1.json",
-  "title": "Nano Empire AI \u2014 Compounding M2M & Agent-Economy Signal Ledger",
-  "updated_at": "2026-12-16T14:35:00Z",
+  "title": "Nano Empire AI — Compounding M2M & Agent-Economy Signal Ledger",
+  "updated_at": "2026-12-17T13:55:00Z",
   "canonical_invariants": {
     "outside_paying_customers": 0,
     "settled_self_tests": 1,
@@ -21,6 +21,48 @@
     "skillproof_commercial_status": "parked_pending_ruling"
   },
   "signals": [
+    {
+      "id": "SIG-2026-12-17-VISA-CEMEA",
+      "date": "2026-12-17",
+      "protocol": "Visa Intelligent Commerce / Agentic Ready",
+      "category": "Acceptance Ecosystem Expansion",
+      "volume_or_metric": "50+ CEMEA acceptance partners; Trusted Agent Protocol framework",
+      "trust_identity_signal": "Cryptographic signatures for agent verification; consent + spend limits central",
+      "skillproof_relevance": "Aligns with portable Ed25519 Trust Manifests for offline-verifiable identity/provenance",
+      "bidshield_relevance": "External deterministic pre-action gates for agent card flows",
+      "optionality_delta_bps": 220,
+      "action_taken": "Indexed Dec 17 in public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Visa / Lifestyle & Tech / ZAWYA (Dec 17, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-17-MASTERCARD-WIO",
+      "date": "2026-12-17",
+      "protocol": "Mastercard Agent Pay",
+      "category": "Issuer Readiness & Agentic Controls",
+      "volume_or_metric": "Wio Bank first fully agentic-ready UAE bank; tokens, Verifiable Intent, Passkeys; biometric Q1 2027",
+      "trust_identity_signal": "Verifiable Intent + consumer controls; biometric confirmation",
+      "skillproof_relevance": "Complements card-network records with non-repudiable Ed25519 behavioral manifests",
+      "bidshield_relevance": "Deterministic compliance / spend-ceiling gates for AP2 and card-rail agents",
+      "optionality_delta_bps": 190,
+      "action_taken": "Indexed Dec 17 in public/m2m-state.md and public/m2m-signals.json.",
+      "source": "Mastercard Newsroom (Dec 17, 2026)",
+      "spar": "external_noise"
+    },
+    {
+      "id": "SIG-2026-12-17-X402-TRACKER",
+      "date": "2026-12-17",
+      "protocol": "x402 Multi-Chain Settlement",
+      "category": "Volume Baseline Continuity",
+      "volume_or_metric": "214,917,912 txs / $44,473,757 cumulative; Nov: 13.4M txs / $1.63M (avg ~$0.12); post-Dec 7 daily drop",
+      "trust_identity_signal": "Tracker counts include tests; organic value modest; verification scarce",
+      "skillproof_relevance": "Sub-dime economics favor offline Ed25519 endpoint verification",
+      "bidshield_relevance": "High-value flows remain mandate/human-gated; resource-binding still required",
+      "optionality_delta_bps": 70,
+      "action_taken": "Indexed Dec 17 in public/m2m-state.md and public/m2m-signals.json.",
+      "source": "agenteconomy.to (Dec 17, 2026)",
+      "spar": "external_noise"
+    },
     {
       "id": "SIG-2026-12-15-EBA-AGENTIC",
       "date": "2026-12-15",
@@ -292,7 +334,7 @@
       "date": "2026-12-04",
       "protocol": "x402 Multi-Chain Settlement",
       "category": "Volume Reality Check & Unit Economics",
-      "volume_or_metric": "~6.5M txs < $120k total (avg ~1.9\u00a2, >90% <1\u00a2); dominant uses: paid web search, airline reward checks, token data, micro-tasks",
+      "volume_or_metric": "~6.5M txs < $120k total (avg ~1.9¢, >90% <1¢); dominant uses: paid web search, airline reward checks, token data, micro-tasks",
       "trust_identity_signal": "High counts + safety risks, scarce pre-payment verification; institutional adoption limited; concentration from limited addresses",
       "skillproof_relevance": "Demand for offline Ed25519 manifests on unknown endpoints before autonomous payment",
       "bidshield_relevance": "Reinforces deterministic pre-payment checks before agent calls external paid APIs",
@@ -561,7 +603,7 @@
       "skillproof_relevance": "Unattended M2M delegation still requires cryptographic Ed25519 manifests where biometric prompts are impossible.",
       "bidshield_relevance": "Validates pre-action compliance gates prior to payment token issuance.",
       "action_taken": "Indexed in Nov 16 m2m-state.md update.",
-      "source": "OpenAI / Amex / Mastercard / Visa (Nov 13\u201316, 2026)",
+      "source": "OpenAI / Amex / Mastercard / Visa (Nov 13–16, 2026)",
       "spar": "external_noise"
     },
     {
