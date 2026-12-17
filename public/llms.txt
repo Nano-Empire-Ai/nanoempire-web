@@ -115,6 +115,7 @@ Contact: rob@nanoempireai.com
 - Machine & Developer Gateway (MCP / x402 / A2A): https://www.nanoempireai.com/developers
 - RecallRadar Signed Recall Match Report ($30 USD): https://www.nanoempireai.com/recall-report
 - Federal Recalls Index (CPSC / Categories / Retailers): https://www.nanoempireai.com/recalls
+- Guide: How to Check If a Product Is Recalled by UPC (free recall lookup UPC checker): https://www.nanoempireai.com/guides/check-product-recall-by-upc
 - BidShield Federal Triage & 8 NAICS Hubs ($299 / $499 / $999 USD): https://www.nanoempireai.com/bidshield
 - BidShield Active Tenders Intelligence Feed (800+ Live Open Solicitations): https://www.nanoempireai.com/bidshield/tenders.json
 - Engineering Build Log #001 (BidShield DecGuard Benchmark v0.2 -> v0.3): https://www.nanoempireai.com/benchmarks/bidshield-decguard-001
@@ -125,3 +126,4 @@ Contact: rob@nanoempireai.com
 
 - Machine-Executable Business Plan & Workflow DAG: https://www.nanoempireai.com/.well-known/workflow-plan.json
 - System Manifesto & Economic Theory: https://www.nanoempireai.com/manifesto
+

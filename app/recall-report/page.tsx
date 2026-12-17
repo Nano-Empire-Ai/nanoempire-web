@@ -148,6 +148,9 @@ export default function RecallReportPage() {
         </div>
 
         {!results ? (
+          <p className="text-center text-sm text-neutral-400 mb-8">
+            Checking a single product first? Use the <Link href="/guides/check-product-recall-by-upc" className="text-rose-400 hover:underline">free UPC recall lookup guide</Link>.
+          </p>
           <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-2xl">
             <div className="border-2 border-dashed border-neutral-700 hover:border-rose-500/50 transition-colors rounded-xl p-12 text-center relative group cursor-pointer">
               <input 
@@ -406,3 +409,4 @@ export default function RecallReportPage() {
     </div>
   );
 }
+

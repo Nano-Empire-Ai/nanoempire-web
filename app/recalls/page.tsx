@@ -46,6 +46,9 @@ export default function RecallsIndexPage() {
             Official CPSC, FDA, Health Canada, and Transport Canada enforcement actions. 
             Cross-reference your inventory in seconds with our <strong className="text-white">$30 instant scan</strong>.
           </p>
+          <p className="text-base text-[#8C92A4] max-w-3xl mx-auto mt-4">
+            New to recall checks? Read the <Link href="/guides/check-product-recall-by-upc" className="text-[#00B5E2] hover:underline">free UPC recall lookup guide</Link> before you list.
+          </p>
           
           {/* Stats Bar */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mb-8">
