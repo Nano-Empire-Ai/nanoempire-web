@@ -2,9 +2,11 @@
 
 > Machine-payable US & Canadian product-recall data (RecallGuard, paid per call in USDC on Base via x402), cryptographic SkillProof Trust Manifests & MCP pre-audit scorecards (complementing ERC-8004 / A2A identity), and BidShield pre-action compliance gates for federal solicitations and AP2 Human-Not-Present mandates.
 
-Updated: 2026-12-15
+Updated: 2026-12-17
 
 Contact: rob@nanoempireai.com
+Machine Skill Spec (RecallGuard): https://www.nanoempireai.com/skills/recallguard.md
+Autonomous MCP Install Guide: https://www.nanoempireai.com/llms-install.md
 
 ## Architecture & Agent Operating Model (Nov 2026 Stack)
 
