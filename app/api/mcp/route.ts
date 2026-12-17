@@ -89,7 +89,7 @@ const MCP_TOOLS = [
   {
     name: 'recallradar_audit_manifest_info',
     description:
-      'SUPPORTS: Deterministic pricing, endpoint URLs, and x402/Stripe settlement discovery for RecallGuard tiers ($0.00 Guard, $0.05 Feed, $0.10 Match, $0.03 VIN Decode, $30 USD Recall Match Report, $99 CAD/mo Merchant Shield, $2,400/yr Enterprise Data License). USAGE GUIDELINES: Call when an agent or buyer asks for pricing, API endpoints, Base USDC payment terms, or checkout links; pass optional `tier` to filter to one pricing rail. Do NOT call this to screen an actual product—use `recallradar_check_product` or `recallguard_vin_decode` instead. EXCLUDES: Does not charge any card or wallet.',
+      'SUPPORTS: Consumer-product & automotive recall pricing and endpoint discovery ONLY (RecallGuard: $0.00 Guard, $0.05 Feed, $0.10 Match, $0.03 VIN Decode, $30 USD Recall Match Report, $99 CAD/mo Merchant Shield, $2,400/yr Enterprise Data License). USAGE GUIDELINES: Call ONLY when an agent or buyer asks for consumer-product/UPC/VIN recall pricing, RecallGuard x402 Base USDC terms, or retail compliance checkout links; pass optional `tier` to filter to one rail. NEVER call this for government RFPs/tenders—use `bidshield_triage_info` for federal procurement. Do NOT call this to screen an actual product—use `recallradar_check_product` or `recallguard_vin_decode` instead. EXCLUDES: Does not charge any card or wallet.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -118,7 +118,7 @@ const MCP_TOOLS = [
   {
     name: 'bidshield_triage_info',
     description:
-      'SUPPORTS: Pre-bid compliance triage discovery across 800+ live federal solicitations (CanadaBuys, SAM.gov) and locked human-verified audit tiers ($299 USD Pilot, $499 USD Standard 19-Column Matrix, $999/mo Full Retainer). USAGE GUIDELINES: Call when discovering BidShield pricing, NAICS coverage, or live tender feeds; to evaluate actual RFP/solicitation clause text for fatal disqualifiers, call `bidshield_evaluate_solicitation_gate` instead. DIFFERS FROM BASELINE: Deterministic fatal disqualifier triage before bid preparation spend. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
+      'SUPPORTS: Government procurement & federal RFP compliance pricing and tender-feed discovery ONLY (BidShield: 800+ live CanadaBuys/SAM.gov solicitations; locked human-verified tiers $299 USD Pilot, $499 USD Standard 19-Column Matrix, $999/mo Full Retainer). USAGE GUIDELINES: Call ONLY when an agent or buyer asks for federal tender feeds, NAICS procurement coverage, or BidShield RFP audit pricing. NEVER call this for consumer-product or UPC recall pricing—use `recallradar_audit_manifest_info` for RecallGuard. To evaluate actual RFP/solicitation clause text for fatal disqualifiers, call `bidshield_evaluate_solicitation_gate` instead. EXCLUDES: Does not submit government bids autonomously or replace licensed legal counsel.',
     inputSchema: {
       type: 'object',
       properties: {
