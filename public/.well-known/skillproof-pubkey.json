@@ -1,7 +1,16 @@
 {
   "issuer": "Nano Empire AI (sole proprietorship, Robert Lambert)",
-  "purpose": "Verifies Ed25519 signatures on SkillProof Trust Manifests",
+  "purpose": "Verifies Ed25519 signatures on Nano Empire AI Verification Oracle receipts and SkillProof Trust Manifests (canonical RFC 8037 JWKS also live at /.well-known/jwks.json)",
+  "jwks_uri": "https://www.nanoempireai.com/.well-known/jwks.json",
   "keys": [
+    {
+      "kid": "nanoempire-oracle-2026-12-534e2329",
+      "algorithm": "Ed25519",
+      "public_key_hex": "534e2329c5cfc405874aeb0e5530392de313c5f1cdc647094b83b1a7bb6d1cd4",
+      "x": "U04jKcXPxAWHSusOVTA5LeMTxfHNxkcJS4Oxp7ttHNQ",
+      "valid_from": "2026-12-22",
+      "status": "active"
+    },
     {
       "kid": "skillproof-2026-10",
       "algorithm": "Ed25519",

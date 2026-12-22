@@ -1,10 +1,12 @@
 # Nano Empire AI
 
-> Machine-payable US & Canadian product-recall data (RecallGuard, paid per call in USDC on Base via x402), cryptographic SkillProof Trust Manifests & MCP pre-audit scorecards (complementing ERC-8004 / A2A identity), and BidShield pre-action compliance gates for federal solicitations and AP2 Human-Not-Present mandates.
+> Non-custodial pre-action & Proof-of-Delivery verification oracles for autonomous agents: ERC-8004 Validation Oracle & A2A-ESCROW-RFC-v0.1 Deliverable Verification Gate (/verify, /api/verify-deliverable, offline-verifiable Ed25519 X-Agent-Proof JWS anchored to /.well-known/jwks.json), machine-payable US & Canadian product-recall data (RecallGuard, paid per call in USDC on Base via x402), cryptographic SkillProof Trust Manifests, and BidShield pre-action compliance gates.
 
-Updated: 2026-12-17
+Updated: 2026-12-22
 
 Contact: rob@nanoempireai.com
+Interactive Verification Playground: https://www.nanoempireai.com/verify
+Offline Verification Public Keys (RFC 8037 JWKS): https://www.nanoempireai.com/.well-known/jwks.json
 Machine Skill Spec (RecallGuard): https://www.nanoempireai.com/skills/recallguard.md
 Autonomous MCP Install Guide: https://www.nanoempireai.com/llms-install.md
 
@@ -53,8 +55,11 @@ Autonomous MCP Install Guide: https://www.nanoempireai.com/llms-install.md
   Filters: ?keyword=&closing_within_hours=72&min_value_usd=&jurisdiction=&limit=25 — 800+ live tenders, rebuilt daily.
   Free counts: GET https://www.nanoempireai.com/api/v1/tenders?preview=1 — unpaid data calls return HTTP 402.
 - TypeScript / Node.js x402 Client SDK (npm): `npm install nanoempire-sdk` (v1.1.4 — x402 v1 + v2, local off-chain EIP-3009 signing, default $0.50 USDC spend cap, optional `allowedPayees` allowlist)
-- Streamable HTTP MCP Server (9 live tools): POST https://www.nanoempireai.com/api/mcp
-  Tools: `recallradar_check_product`, `recallguard_vin_decode`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`
+- Deliverable & Spec Verification Oracle (FREE sandbox, ERC-8004 Validation Oracle & A2A-ESCROW-RFC-v0.1 Section 5 native): POST https://www.nanoempireai.com/api/verify-deliverable (Interactive Playground: https://www.nanoempireai.com/verify)
+  Input: {"spec_clauses":["string"],"deliverable_text":"string","policy_checks":{"block_pii":true,"block_secrets":true,"max_budget_usd":500,"quoted_amount_usd":450}}
+  Output: {"pass":true,"reasons":[],"verdict":"PASS","coverage_score":100,"content_pins":{"spec_sha256":"...","deliverable_sha256":"...","verdict_sha256":"..."},"attestation":{"algorithm":"Ed25519","kid":"nanoempire-oracle-2026-12-534e2329","key_binding":"pinned_published","jwks_uri":"https://www.nanoempireai.com/.well-known/jwks.json"},"proof_jws":"<RFC 8037 EdDSA compact JWS>"} + `X-Agent-Proof` header.
+- Streamable HTTP MCP Server (10 live tools, v1.1.6): POST https://www.nanoempireai.com/api/mcp
+  Tools: `recallradar_check_product`, `recallguard_vin_decode`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`, `deliverable_verify_gate`
 - Verified Compliance Intelligence Layer (VCIL Compliance Graph & Delta API): GET / POST https://www.nanoempireai.com/api/vcil
   Unifies 54,000+ recalls, 800+ live federal tenders, and 70+ pre-audited MCP repos into cryptographically signed Entity -> Obligation -> Risk -> Evidence compliance edges.
 - SkillProof Pre-Audit Status & Ed25519 Verification Gate (free JSON): GET https://www.nanoempireai.com/api/skillproof/status?repo=owner/repo
@@ -74,11 +79,12 @@ Autonomous MCP Install Guide: https://www.nanoempireai.com/llms-install.md
 - Asset (Base USDC): 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
 - Pay to: 0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01
 - Facilitator: coinbase-x402-facilitator
-- SkillProof Ed25519 Public Key (`kid: skillproof-2026-10`): `69b8d23e35b02a04aa370924c8493781527179c9078bf85f77362b2fc1da3f82` (https://www.nanoempireai.com/.well-known/skillproof-pubkey.json)
+- Verification Oracle Ed25519 JWKS (`kid: nanoempire-oracle-2026-12-534e2329`): `534e2329c5cfc405874aeb0e5530392de313c5f1cdc647094b83b1a7bb6d1cd4` (https://www.nanoempireai.com/.well-known/jwks.json)
+- SkillProof Historical Ed25519 Public Key (`kid: skillproof-2026-10`): `69b8d23e35b02a04aa370924c8493781527179c9078bf85f77362b2fc1da3f82` (https://www.nanoempireai.com/.well-known/skillproof-pubkey.json)
 
 ## Discovery files & Verified Live Registries
 
-- x402scan (RecallGuard API — 4/4 routes, $0.05 feed / $0.10 match): https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80
+- x402scan (RecallGuard API — 4/4 routes, $0.005 feed / $0.01 match): https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80
 - x402scan (Nano Empire Unified API — 24/24 routes, incl. $0.03 VIN): https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881
 - Poncho Agent Storefronts: https://tryponcho.com/m/recallguard.nanoempireai.com | https://tryponcho.com/m/www.nanoempireai.com
 - Glama MCP Connector (`com.nanoempireai/recallguard`): https://glama.ai/mcp/connectors/com.nanoempireai/recallguard

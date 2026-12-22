@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Nano Empire AI \u2014 Unified Machine-Native APIs",
-    "version": "1.7.5",
-    "description": "Unified OpenAPI 3.1.0 specification for Nano Empire AI deterministic verification and machine-settlement endpoints: RecallGuard US CPSC, FDA & Health Canada product recall API (free POST /api/v1/guard; x402 USDC on Base for GET /api/v1/feed $0.05, POST /api/v1/match $0.10, and POST /api/vin/decode $0.03), Streamable HTTP MCP (/api/mcp), SkillProof 70+ Pre-Audited Repos & RFC 8785 JCS Ed25519 Trust Manifest Status (/api/skillproof/status), BidShield Deontic Compliance Gate (/api/bidshield/gate), and x402 Pre-Settlement Overpayment Guard (/api/x402/guard). Corpus: 54,000+ records, rebuilt daily.",
+    "version": "1.8.0",
+    "description": "Unified OpenAPI 3.1.0 specification for Nano Empire AI non-custodial deterministic verification oracles and machine-settlement endpoints: Deliverable & Spec Verification Oracle (/api/verify-deliverable, ERC-8004 Validation Registry & A2A-ESCROW-RFC-v0.1 {pass, reasons[]} + offline-verifiable Ed25519 X-Agent-Proof JWS via /.well-known/jwks.json), RecallGuard US CPSC, FDA & Health Canada product recall API (free POST /api/v1/guard; x402 USDC on Base for GET /api/v1/feed $0.005, POST /api/v1/match $0.01, and POST /api/vin/decode $0.03), Streamable HTTP MCP (/api/mcp, 10 tools), SkillProof 70+ Pre-Audited Repos (/api/skillproof/status), BidShield Deontic Compliance Gate (/api/bidshield/gate), and x402 Pre-Settlement Overpayment Guard (/api/x402/guard). Corpus: 54,000+ records, rebuilt daily.",
     "contact": {
       "name": "Nano Empire AI",
       "url": "https://www.nanoempireai.com",
@@ -15,6 +15,7 @@
     "x-m2m-state-briefing": "https://www.nanoempireai.com/m2m-state.md",
     "x-workflow-plan": "https://www.nanoempireai.com/.well-known/workflow-plan.json",
     "x-agent-card": "https://www.nanoempireai.com/.well-known/agent-card.json",
+    "x-jwks-uri": "https://www.nanoempireai.com/.well-known/jwks.json",
     "x-network": "eip155:8453",
     "x-guidance": "Screen consumer products free first with POST /api/v1/guard ($0.00, 1-10 items, returns CLEAR or BLOCK_OR_UNLOCK). Escalate flagged products to POST /api/v1/match ($0.01 USDC on Base via x402, up to 100 items) for official hazard, remedy, severity, and agency URLs. Route 17-character automotive VINs to POST /api/vin/decode ($0.03 USDC on Base via x402) for NHTSA vPIC decode + active safety recall campaigns. Poll daily recall deltas via GET /api/v1/feed ($0.005 USDC on Base via x402)."
   },
@@ -38,9 +39,47 @@
     }
   ],
   "paths": {
+    "/.well-known/jwks.json": {
+      "get": {
+        "summary": "RFC 8037 Ed25519 Public Key Set (JWKS) for Offline Receipt & X-Agent-Proof JWS Verification",
+        "operationId": "getOracleJwks",
+        "responses": {
+          "200": {
+            "description": "Active and historical Ed25519 OKP JWKs for offline verification"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/verify-deliverable": {
+      "get": {
+        "summary": "ERC-8004 Validation Oracle & A2A-ESCROW-RFC-v0.1 Deliverable Gate Metadata",
+        "operationId": "getDeliverableGateInfo",
+        "responses": {
+          "200": {
+            "description": "Schema, RFC compatibility, and JWKS reference"
+          }
+        },
+        "security": []
+      },
+      "post": {
+        "summary": "Deterministic Spec-vs-Deliverable Verification Oracle ({pass, reasons[]}, SHA-256 Pins, Ed25519 X-Agent-Proof JWS)",
+        "operationId": "verifyDeliverable",
+        "responses": {
+          "200": {
+            "description": "Signed deterministic verdict with X-Agent-Proof compact EdDSA JWS header"
+          }
+        },
+        "x-network": "eip155:8453",
+        "x-payment-required": false,
+        "x-free": true,
+        "x-price": "0",
+        "security": []
+      }
+    },
     "/api/mcp": {
       "get": {
-        "summary": "MCP Server Metadata & 9 Live Tool Definitions (RecallGuard, VIN Decode, BidShield, SkillProof, VCIL)",
+        "summary": "MCP Server Metadata & 10 Live Tool Definitions (RecallGuard, VIN Decode, Deliverable Verification Gate, BidShield, SkillProof, VCIL)",
         "operationId": "getMcpManifest",
         "responses": {
           "200": {

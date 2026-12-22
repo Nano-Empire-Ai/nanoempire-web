@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { NextResponse } from 'next/server';
-import { signAttestation } from '@/lib/attestation';
+import { JWKS_URI, signAttestation, signCompactJws } from '@/lib/attestation';
 import { evaluateDeliverable } from '@/lib/deliverable-gate';
 import {
   attachTraceMeta,
@@ -735,6 +735,19 @@ export async function POST(req: Request) {
           },
         });
         const jcsBytes = Buffer.from(JSON.stringify(result.content_pins), 'utf8');
+        const proof = signCompactJws({
+          iss: 'https://www.nanoempireai.com',
+          sub: 'deliverable_verify_gate',
+          iat: Math.floor(Date.now() / 1000),
+          pass: result.pass,
+          verdict: result.verdict,
+          coverage_score: result.coverage_score,
+          spec_sha256: result.content_pins.spec_sha256,
+          deliverable_sha256: result.content_pins.deliverable_sha256,
+          verdict_sha256: result.content_pins.verdict_sha256,
+          reasons_count: result.reasons.length,
+          non_custodial: true,
+        });
         return mcpToolResponse({
           req,
           jsonrpc,
@@ -744,7 +757,9 @@ export async function POST(req: Request) {
             ...result,
             rest_endpoint: 'POST https://www.nanoempireai.com/api/verify-deliverable',
             interactive_playground: 'https://www.nanoempireai.com/verify',
+            jwks_uri: JWKS_URI,
             attestation: signAttestation(jcsBytes),
+            proof_jws: proof.jws,
           },
           trace,
           startedAt,

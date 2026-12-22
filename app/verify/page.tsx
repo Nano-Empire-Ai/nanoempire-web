@@ -33,8 +33,74 @@ interface GateResult {
     deliverable_sha256: string;
     verdict_sha256: string;
   };
+  attestation?: {
+    algorithm: string;
+    kid: string;
+    public_key_hex: string;
+    signature_hex: string;
+    key_binding: string;
+    jwks_uri: string | null;
+  };
+  proof_jws?: string;
   non_custodial_notice: string;
   evaluated_at: string;
+}
+
+interface OfflineVerifyState {
+  status: 'idle' | 'verifying' | 'verified' | 'unsupported' | 'failed';
+  detail: string;
+  kid?: string;
+}
+
+async function verifyProofInBrowser(jws: string): Promise<OfflineVerifyState> {
+  try {
+    const parts = jws.split('.');
+    if (parts.length !== 3) return { status: 'failed', detail: 'Malformed compact JWS' };
+    const b64uToBytes = (s: string) => {
+      const pad = s.length % 4 === 0 ? '' : '='.repeat(4 - (s.length % 4));
+      const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + pad);
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    };
+    const header = JSON.parse(new TextDecoder().decode(b64uToBytes(parts[0]))) as { kid?: string; alg?: string };
+    const jwksResp = await fetch('/.well-known/jwks.json');
+    const jwks = (await jwksResp.json()) as { keys?: Array<{ kid?: string; x?: string }> };
+    const match = (jwks.keys || []).find((k) => k.kid === header.kid);
+    if (!match || !match.x) {
+      return {
+        status: 'failed',
+        kid: header.kid,
+        detail: `Key ${header.kid || 'unknown'} not pinned in /.well-known/jwks.json`,
+      };
+    }
+    if (typeof crypto === 'undefined' || !crypto.subtle) {
+      return { status: 'unsupported', kid: header.kid, detail: 'WebCrypto API unavailable in this browser context' };
+    }
+    const pubKey = await crypto.subtle.importKey(
+      'jwk',
+      { kty: 'OKP', crv: 'Ed25519', x: match.x, ext: true },
+      { name: 'Ed25519' },
+      false,
+      ['verify'],
+    );
+    const valid = await crypto.subtle.verify(
+      { name: 'Ed25519' },
+      pubKey,
+      b64uToBytes(parts[2]),
+      new TextEncoder().encode(`${parts[0]}.${parts[1]}`),
+    );
+    return valid
+      ? {
+          status: 'verified',
+          kid: header.kid,
+          detail: `Ed25519 X-Agent-Proof JWS verified locally in your browser against /.well-known/jwks.json (kid=${header.kid})`,
+        }
+      : { status: 'failed', kid: header.kid, detail: 'Cryptographic Ed25519 signature check failed' };
+  } catch (err) {
+    return {
+      status: 'unsupported',
+      detail: `Browser WebCrypto Ed25519 note: ${err instanceof Error ? err.message : 'use 5-line Node.js offline verifier below'}`,
+    };
+  }
 }
 
 const PRESETS = [
@@ -98,6 +164,7 @@ export default function VerifyDeliverablePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<GateResult | null>(null);
+  const [offlineVerify, setOfflineVerify] = useState<OfflineVerifyState>({ status: 'idle', detail: '' });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   async function copyText(key: string, text: string) {
@@ -124,6 +191,21 @@ export default function VerifyDeliverablePage() {
     return lines.join('\n');
   }
 
+  function buildNodeOfflineVerifier(r: GateResult): string {
+    const jws = r.proof_jws || '<X-Agent-Proof header>';
+    return [
+      `// 5-line zero-dependency offline verifier (Node.js 20+)`,
+      `import crypto from 'node:crypto';`,
+      `const jws = ${JSON.stringify(jws)};`,
+      `const [h, p, s] = jws.split('.');`,
+      `const { kid } = JSON.parse(Buffer.from(h, 'base64url').toString());`,
+      `const { keys } = await (await fetch('https://www.nanoempireai.com/.well-known/jwks.json')).json();`,
+      `const key = crypto.createPublicKey({ key: keys.find(k => k.kid === kid), format: 'jwk' });`,
+      `console.log('VALID_ED25519:', crypto.verify(null, Buffer.from(h + '.' + p), key, Buffer.from(s, 'base64url')));`,
+      `console.log('CLAIMS:', JSON.parse(Buffer.from(p, 'base64url').toString()));`,
+    ].join('\n');
+  }
+
   function loadPreset(p: (typeof PRESETS)[number]) {
     setClausesText(p.clauses);
     setDeliverableText(p.deliverable);
@@ -132,6 +214,7 @@ export default function VerifyDeliverablePage() {
     setMaxBudget(p.maxBudget);
     setQuotedAmount(p.quotedAmount);
     setResult(null);
+    setOfflineVerify({ status: 'idle', detail: '' });
     setError(null);
   }
 
@@ -159,11 +242,18 @@ export default function VerifyDeliverablePage() {
           policy_checks,
         }),
       });
-      const data = await resp.json();
+      const data = (await resp.json()) as GateResult & { error?: string };
       if (!resp.ok) {
         setError(data?.error || `HTTP ${resp.status}`);
       } else {
-        setResult(data);
+        const proofHeader = resp.headers.get('X-Agent-Proof') || data.proof_jws || '';
+        const enriched: GateResult = proofHeader ? { ...data, proof_jws: proofHeader } : data;
+        setResult(enriched);
+        if (proofHeader) {
+          setOfflineVerify({ status: 'verifying', detail: 'Verifying Ed25519 JWS locally against /.well-known/jwks.json...' });
+          const check = await verifyProofInBrowser(proofHeader);
+          setOfflineVerify(check);
+        }
       }
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Request failed');
@@ -184,7 +274,7 @@ export default function VerifyDeliverablePage() {
       <div className="max-w-5xl mx-auto space-y-8">
         <header className="space-y-3 border-b border-slate-800 pb-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-mono text-emerald-300">
-            100% NON-CUSTODIAL · SUB-50MS DETERMINISTIC · REST + MCP TOOL #10
+            100% NON-CUSTODIAL · ERC-8004 VALIDATION ORACLE · ED25519 X-AGENT-PROOF · REST + MCP #10
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Agent Deliverable &amp; Spec Verification Gate
@@ -350,18 +440,51 @@ export default function VerifyDeliverablePage() {
 
             <div className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-slate-300">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                <div className="text-slate-400 uppercase tracking-wider">Content Pins (Tamper-Evident SHA-256 · RFC-v0.1 pass={String(result.pass)})</div>
-                <button
-                  type="button"
-                  onClick={() => copyText('receipt', buildMarkdownReceipt(result))}
-                  className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
-                >
-                  {copiedKey === 'receipt' ? 'Copied PR Receipt!' : 'Copy Signed Audit Receipt (MD)'}
-                </button>
+                <div className="text-slate-400 uppercase tracking-wider">Content Pins &amp; Offline-Verifiable Ed25519 Proof (RFC-v0.1 pass={String(result.pass)})</div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => copyText('receipt', buildMarkdownReceipt(result))}
+                    className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
+                  >
+                    {copiedKey === 'receipt' ? 'Copied PR Receipt!' : 'Copy Signed Audit Receipt (MD)'}
+                  </button>
+                  {result.proof_jws && (
+                    <button
+                      type="button"
+                      onClick={() => copyText('node-verify', buildNodeOfflineVerifier(result))}
+                      className="rounded-lg border border-sky-500/50 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition"
+                    >
+                      {copiedKey === 'node-verify' ? 'Copied Offline Verifier!' : 'Copy 5-Line Offline Verify (Node)'}
+                    </button>
+                  )}
+                </div>
               </div>
               <div className="truncate">spec_sha256:        {result.content_pins.spec_sha256}</div>
               <div className="truncate">deliverable_sha256: {result.content_pins.deliverable_sha256}</div>
               <div className="truncate text-emerald-300">verdict_sha256:     {result.content_pins.verdict_sha256}</div>
+              {result.attestation && (
+                <div className="truncate text-sky-300">
+                  ed25519_kid:        {result.attestation.kid} ({result.attestation.key_binding})
+                </div>
+              )}
+              {result.proof_jws && (
+                <div className="truncate text-slate-400">X-Agent-Proof JWS:  {result.proof_jws}</div>
+              )}
+              {offlineVerify.status !== 'idle' && (
+                <div
+                  className={`mt-2 rounded-lg border px-3 py-2 text-xs ${
+                    offlineVerify.status === 'verified'
+                      ? 'border-emerald-500/50 bg-emerald-950/60 text-emerald-300'
+                      : offlineVerify.status === 'failed'
+                        ? 'border-rose-500/50 bg-rose-950/60 text-rose-300'
+                        : 'border-slate-700 bg-slate-900 text-slate-300'
+                  }`}
+                >
+                  {offlineVerify.status === 'verified' ? '✓ ZERO-TRUST BROWSER VERIFIED: ' : ''}
+                  {offlineVerify.detail}
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4">
@@ -407,6 +530,7 @@ export default function VerifyDeliverablePage() {
 
         <footer className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 text-xs font-mono text-slate-400 space-y-2">
           <div>REST Endpoint: <span className="text-emerald-300">POST https://www.nanoempireai.com/api/verify-deliverable</span></div>
+          <div>Offline JWKS:  <a href="/.well-known/jwks.json" className="text-sky-300 underline">https://www.nanoempireai.com/.well-known/jwks.json</a> (<span className="text-slate-300">RFC 8037 Ed25519</span>)</div>
           <div>MCP Tool #10:  <span className="text-emerald-300">deliverable_verify_gate</span> on <span className="text-emerald-300">https://www.nanoempireai.com/api/mcp</span></div>
           <div>Custom Rule Packs &amp; Founding Pilot ($299/mo): <a href={CHECKOUT_CTA_URL} className="text-emerald-300 underline">Start Pilot</a> · <span className="text-white">rob@nanoempireai.com</span></div>
         </footer>

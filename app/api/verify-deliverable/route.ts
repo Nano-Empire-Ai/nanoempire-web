@@ -1,13 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { evaluateDeliverable, type DeliverableGateInput } from '@/lib/deliverable-gate';
 import { extractTraceContext, traceLogFields, type TraceContext } from '@/lib/traceparent';
+import { JWKS_URI, signAttestation, signCompactJws } from '@/lib/attestation';
 
-function attachHeaders(res: NextResponse, trace: TraceContext | null, verdictSha?: string): NextResponse {
+function attachHeaders(
+  res: NextResponse,
+  trace: TraceContext | null,
+  verdictSha?: string,
+  agentProofJws?: string,
+): NextResponse {
   res.headers.set('Access-Control-Allow-Origin', '*');
   res.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.headers.set('Access-Control-Allow-Headers', 'Content-Type, traceparent');
-  const expose = ['X-Deliverable-Verdict-SHA256'];
+  const expose = ['X-Deliverable-Verdict-SHA256', 'X-Agent-Proof'];
   if (verdictSha) res.headers.set('X-Deliverable-Verdict-SHA256', verdictSha);
+  if (agentProofJws) res.headers.set('X-Agent-Proof', agentProofJws);
   if (trace) {
     res.headers.set('X-Trace-Id', trace.trace_id);
     expose.push('X-Trace-Id');
@@ -23,7 +30,7 @@ export async function OPTIONS() {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, traceparent',
-      'Access-Control-Expose-Headers': 'X-Deliverable-Verdict-SHA256, X-Trace-Id',
+      'Access-Control-Expose-Headers': 'X-Deliverable-Verdict-SHA256, X-Agent-Proof, X-Trace-Id',
     },
   });
 }
@@ -31,16 +38,19 @@ export async function OPTIONS() {
 export async function GET(req: NextRequest) {
   const trace = extractTraceContext(req);
   const res = NextResponse.json({
-    service: 'Nano Empire AI — Non-Custodial Agent Deliverable & Spec Verification Gate',
+    service: 'Nano Empire AI — Non-Custodial Agent Deliverable & Spec Verification Oracle',
     endpoint: '/api/verify-deliverable',
     method: 'POST',
     playground_url: 'https://www.nanoempireai.com/verify',
     mcp_tool: 'deliverable_verify_gate (https://www.nanoempireai.com/api/mcp)',
+    jwks_uri: JWKS_URI,
+    proof_header: 'X-Agent-Proof (RFC 8037 EdDSA compact JWS — verifiable offline via /.well-known/jwks.json)',
+    erc8004_role: 'External Deterministic Validation Oracle (Proof-of-Delivery, 100% Non-Custodial)',
     rfc_compatibility: 'A2A-ESCROW-RFC-v0.1 Section 5 programmatic verificationURI (returns pass: boolean, reasons: string[])',
-    custody: '100% non-custodial (emits content-pinned SHA-256 PASS/CONDITIONAL_REVIEW/FAIL_DISPUTED verdicts; never holds or releases funds)',
+    custody: '100% non-custodial (emits offline-verifiable Ed25519 + SHA-256 PASS/CONDITIONAL_REVIEW/FAIL_DISPUTED receipts; never holds or releases funds)',
     use_cases: [
-      'Pre-delivery acceptance gate for internal AI agents (PII/secret leak blocking + budget ceiling + mandatory clause coverage)',
-      'Independent non-custodial dispute evidence oracle for A2A escrow contracts and B2B marketplaces',
+      'Pre-delivery acceptance gate for autonomous AI agents (PII/secret leak blocking + budget ceiling + mandatory clause coverage)',
+      'Independent non-custodial Proof-of-Delivery oracle for A2A escrow contracts (A2A-ESCROW-RFC-v0.1) and ERC-8004 Validation Registries',
     ],
     input_schema: {
       spec_clauses: 'string[] | string (required — mandatory SOW/contract clauses)',
@@ -55,7 +65,7 @@ export async function GET(req: NextRequest) {
       },
     },
     example_curl:
-      'curl -sS -X POST https://www.nanoempireai.com/api/verify-deliverable -H "Content-Type: application/json" -d \'{"spec_clauses":["Deliver OpenAPI 3.1 JSON spec","Include pytest test suite"],"deliverable_text":"Delivered OpenAPI 3.1 JSON spec with full pytest test suite passing.","policy_checks":{"block_pii":true,"block_secrets":true,"max_budget_usd":500,"quoted_amount_usd":450}}\'',
+      'curl -sS -i -X POST https://www.nanoempireai.com/api/verify-deliverable -H "Content-Type: application/json" -d \'{"spec_clauses":["Deliver OpenAPI 3.1 JSON spec","Include pytest test suite"],"deliverable_text":"Delivered OpenAPI 3.1 JSON spec with full pytest test suite passing.","policy_checks":{"block_pii":true,"block_secrets":true,"max_budget_usd":500,"quoted_amount_usd":450}}\'',
     contact: 'rob@nanoempireai.com',
   });
   return attachHeaders(res, trace);
@@ -96,15 +106,35 @@ export async function POST(req: NextRequest) {
     policy_checks: body.policy_checks,
   });
 
+  const pinBytes = Buffer.from(JSON.stringify(result.content_pins), 'utf8');
+  const attestation = signAttestation(pinBytes);
+  const proof = signCompactJws({
+    iss: 'https://www.nanoempireai.com',
+    sub: 'deliverable_verify_gate',
+    iat: Math.floor(Date.now() / 1000),
+    pass: result.pass,
+    verdict: result.verdict,
+    coverage_score: result.coverage_score,
+    spec_sha256: result.content_pins.spec_sha256,
+    deliverable_sha256: result.content_pins.deliverable_sha256,
+    verdict_sha256: result.content_pins.verdict_sha256,
+    reasons_count: result.reasons.length,
+    non_custodial: true,
+    ...(trace ? { trace_id: trace.trace_id } : {}),
+  });
+
   try {
     console.log(
       JSON.stringify({
         event: 'deliverable_gate_caller',
         ts: new Date().toISOString(),
         verdict: result.verdict,
+        pass: result.pass,
         coverage_score: result.coverage_score,
         clauses_total: result.clauses_total,
         policy_violations: result.policy_violations.length,
+        key_binding: attestation.key_binding,
+        kid: attestation.kid,
         latency_ms: Math.max(0, Date.now() - startedAt),
         ...traceLogFields(trace),
       }),
@@ -113,6 +143,13 @@ export async function POST(req: NextRequest) {
     /* non-fatal */
   }
 
-  const res = NextResponse.json(result, { status: 200 });
-  return attachHeaders(res, trace, result.content_pins.verdict_sha256);
+  const res = NextResponse.json(
+    {
+      ...result,
+      attestation,
+      proof_jws: proof.jws,
+    },
+    { status: 200 },
+  );
+  return attachHeaders(res, trace, result.content_pins.verdict_sha256, proof.jws);
 }

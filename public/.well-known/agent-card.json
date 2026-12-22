@@ -1,7 +1,17 @@
 {
   "name": "Nano Empire AI",
-  "description": "Optionality-expanding verification & compliance layer for autonomous agents and B2B procurement: machine-payable US & Canadian product-recall data (RecallGuard, x402 on Base), cryptographic SkillProof Ed25519 Trust Manifests & leaderboard (complementing ERC-8004/A2A identity), BidShield & HealthShield pre-action compliance gates, and CausalHarness (jev_causal_entropy_router) scoring optionality_delta_bps.",
+  "description": "Non-custodial pre-action & Proof-of-Delivery verification oracles for autonomous agents: ERC-8004 Validation Oracle & A2A-ESCROW-RFC-v0.1 Deliverable Verification Gate (/api/verify-deliverable, offline-verifiable Ed25519 X-Agent-Proof JWS via /.well-known/jwks.json), machine-payable US & Canadian product-recall data (RecallGuard, x402 on Base), cryptographic SkillProof Ed25519 Trust Manifests, and BidShield pre-action compliance gates.",
   "supportedInterfaces": [
+    {
+      "url": "https://www.nanoempireai.com/api/verify-deliverable",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://www.nanoempireai.com/.well-known/jwks.json",
+      "protocolBinding": "RFC-8037-JWKS",
+      "protocolVersion": "1.0"
+    },
     {
       "url": "https://recallguard-api.vercel.app/api/v1",
       "protocolBinding": "HTTP+JSON",
@@ -37,7 +47,7 @@
     "organization": "Nano Empire AI",
     "url": "https://www.nanoempireai.com"
   },
-  "version": "1.7.5",
+  "version": "1.8.0",
   "documentationUrl": "https://www.nanoempireai.com/llms.txt",
   "capabilities": {
     "streaming": false,
@@ -79,6 +89,22 @@
           "openapi": "https://www.nanoempireai.com/openapi.json",
           "limits": "https://www.nanoempireai.com/llms.txt",
           "m2m_state_briefing": "https://www.nanoempireai.com/m2m-state.md"
+        }
+      },
+      {
+        "uri": "https://standards.nanoempireai.com/ext/erc8004-validation-oracle/v1",
+        "description": "Non-custodial ERC-8004 Validation Registry & A2A-ESCROW-RFC-v0.1 Proof-of-Delivery Oracle emitting offline-verifiable Ed25519 X-Agent-Proof JWS receipts anchored to /.well-known/jwks.json.",
+        "required": false,
+        "params": {
+          "endpoint": "https://www.nanoempireai.com/api/verify-deliverable",
+          "playground_url": "https://www.nanoempireai.com/verify",
+          "mcp_tool": "deliverable_verify_gate",
+          "jwks_uri": "https://www.nanoempireai.com/.well-known/jwks.json",
+          "active_kid": "nanoempire-oracle-2026-12-534e2329",
+          "proof_header": "X-Agent-Proof",
+          "proof_alg": "EdDSA",
+          "rfc_compatibility": ["A2A-ESCROW-RFC-v0.1", "ERC-8004-Validation-Registry", "RFC-8037"],
+          "custody": "100% non-custodial (never holds or releases buyer/seller funds)"
         }
       },
       {
@@ -125,7 +151,7 @@
           "max_daily_budget_usdc": 10.0,
           "single_tx_unattended_limit_usdc": 1.0,
           "ap2_mandate_mode": "HUMAN_PRESENT_REQUIRED_ABOVE_1_USDC",
-          "network_isolation_policy": "AIR_GAPPED_LOCAL_EXTRACTION",
+          "network_isolation_policy": "DETERMINISTIC_NON_CUSTODIAL_VERIFICATION",
           "kill_criteria": [
             "Unverified outbound email dispatch attempt without human operator gate",
             "Single transaction spend exceeding 1.00 USDC without signed AP2/FIDO2 mandate",
@@ -143,6 +169,32 @@
     "application/json"
   ],
   "skills": [
+    {
+      "id": "deliverable-verification-oracle",
+      "name": "Non-Custodial Deliverable & Spec Verification Oracle (ERC-8004 / A2A-ESCROW-RFC-v0.1)",
+      "description": "SUPPORTS: Sub-50ms deterministic Proof-of-Delivery verification of agent or vendor outputs against mandatory SOW clauses, PII/secret leak scanners, and budget ceilings. Returns A2A-ESCROW-RFC-v0.1 native {pass, reasons[]}, SHA-256 content pins (spec_sha256, deliverable_sha256, verdict_sha256), and an offline-verifiable RFC 8037 EdDSA compact JWS in X-Agent-Proof anchored to /.well-known/jwks.json. EXCLUDES: 100% non-custodial — never holds or releases funds.",
+      "tags": [
+        "erc-8004",
+        "validation-oracle",
+        "a2a-escrow",
+        "proof-of-delivery",
+        "ed25519",
+        "jwks",
+        "non-custodial",
+        "verification"
+      ],
+      "examples": [
+        "POST https://www.nanoempireai.com/api/verify-deliverable {\"spec_clauses\":[\"Deliver OpenAPI 3.1 spec\"],\"deliverable_text\":\"Delivered OpenAPI 3.1 spec.\",\"policy_checks\":{\"block_pii\":true,\"block_secrets\":true}}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "price_micro_usd": 0,
+      "endpoint": "https://www.nanoempireai.com/api/verify-deliverable"
+    },
     {
       "id": "recallguard-guard",
       "name": "RecallGuard Free Pre-Purchase Guardrail",
@@ -442,8 +494,9 @@
   "schema_version": "a2a-1.0",
   "url": "https://www.nanoempireai.com",
   "mcp_endpoint": "https://www.nanoempireai.com/api/mcp",
+  "jwks_uri": "https://www.nanoempireai.com/.well-known/jwks.json",
   "public_key_uri": "https://www.nanoempireai.com/.well-known/skillproof-pubkey.json",
-  "key_id": "skillproof-2026-10",
+  "key_id": "nanoempire-oracle-2026-12-534e2329",
   "payment_rails": {
     "x402_guard": "https://www.nanoempireai.com/api/x402/guard",
     "currency": "USDC",
