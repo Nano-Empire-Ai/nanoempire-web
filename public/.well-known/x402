@@ -6,13 +6,13 @@
     "https://www.nanoempireai.com/api/v1/match",
     "https://www.nanoempireai.com/api/vin/decode"
   ],
-  "instructions": "Screen consumer products free first with POST https://www.nanoempireai.com/api/v1/guard. Pay per call via x402 USDC on Base mainnet (eip155:8453) for GET /api/v1/feed ($0.05), POST /api/v1/match ($0.10), and POST /api/vin/decode ($0.03).",
+  "instructions": "Screen consumer products free first with POST https://www.nanoempireai.com/api/v1/guard. Pay per call via x402 USDC on Base mainnet (eip155:8453) for GET /api/v1/feed ($0.005), POST /api/v1/match ($0.01), and POST /api/vin/decode ($0.03).",
   "x402Versions": [
     1,
     2
   ],
   "name": "Nano Empire AI - RecallGuard Product Recall Check",
-  "description": "Product recall check API: check if a product has been recalled — recall lookup by UPC, GTIN, barcode, brand or model, including baby and children's products — against CPSC, FDA & Health Canada records. Pay per call via x402 USDC on Base ($0.01 match / $0.05 feed / $0.03 VIN decode). Autonomous Agent Tooling and Dual x402 v1/v2 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009).",
+  "description": "Product recall check API: check if a product has been recalled \u2014 recall lookup by UPC, GTIN, barcode, brand or model, including baby and children's products \u2014 against CPSC, FDA & Health Canada records. Pay per call via x402 USDC on Base ($0.01 match / $0.005 feed / $0.03 VIN decode). Autonomous Agent Tooling and Dual x402 v1/v2 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009).",
   "facilitator": "https://facilitator.payai.network",
   "network": "eip155:8453",
   "networks": [
@@ -40,7 +40,15 @@
       "maxAmountRequired": "0",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Free pre-purchase / pre-listing recall guardrail (1-10 items, returns CLEAR or BLOCK_OR_UNLOCK)"
+      "description": "Free pre-purchase / pre-listing recall guardrail (1-10 items, returns CLEAR or BLOCK_OR_UNLOCK)",
+      "example": {
+        "items": [
+          {
+            "name": "Snuga Swing",
+            "brand": "Fisher-Price"
+          }
+        ]
+      }
     },
     {
       "path": "/api/v1/feed",
@@ -49,11 +57,16 @@
       "free": false,
       "paymentRequired": true,
       "price": "0.005",
-      "amount": "50000",
-      "maxAmountRequired": "50000",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Product recall feed API — paginated North American product recall feed (US CPSC, FDA & Health Canada, $0.005 USDC per call)"
+      "description": "Product recall feed API \u2014 paginated North American product recall feed (US CPSC, FDA & Health Canada, $0.005 USDC per call)",
+      "example": {
+        "queryParams": {
+          "limit": 50
+        }
+      }
     },
     {
       "path": "/api/v1/match",
@@ -62,11 +75,11 @@
       "free": false,
       "paymentRequired": true,
       "price": "0.01",
-      "amount": "100000",
-      "maxAmountRequired": "100000",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Product recall check API — recall lookup by UPC/GTIN/barcode, brand or model (including baby and children's products): real-time product recall screening (1-100 items) against US CPSC, FDA & Health Canada enforcement databases ($0.01 USDC per call)",
+      "description": "Product recall check API \u2014 recall lookup by UPC/GTIN/barcode, brand or model (including baby and children's products): real-time product recall screening (1-100 items) against US CPSC, FDA & Health Canada enforcement databases ($0.01 USDC per call)",
       "extensions": {
         "bazaar": {
           "category": "compliance",
@@ -98,6 +111,14 @@
             }
           }
         }
+      },
+      "example": {
+        "items": [
+          {
+            "name": "Snuga Swing",
+            "brand": "Fisher-Price"
+          }
+        ]
       }
     },
     {
@@ -131,5 +152,9 @@
         }
       }
     }
+  ],
+  "facilitators": [
+    "https://api.cdp.coinbase.com/platform/v2/x402",
+    "https://facilitator.payai.network"
   ]
 }
