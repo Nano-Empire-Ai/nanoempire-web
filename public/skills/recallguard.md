@@ -15,8 +15,8 @@
 | :--- | :--- | :--- | :--- |
 | **RecallGuard Free Guard** | `$0.00` | Free / No Auth | `POST https://recallguard.nanoempireai.com/api/v1/guard` (1–10 items boolean `CLEAR` / `BLOCK_OR_UNLOCK`) |
 | **Automotive VIN Decode** | `$0.03 USDC` | x402 (`eip155:8453`) | `POST https://www.nanoempireai.com/api/vin/decode` (11–17 char NHTSA vPIC + safety recall campaigns) |
-| **Normalized Recall Feed** | `$0.05 USDC` | x402 (`eip155:8453`) | `GET https://recallguard.nanoempireai.com/api/v1/feed` (paginated CPSC/FDA/Health Canada delta stream) |
-| **SKU / UPC Exact Match** | `$0.10 USDC` | x402 (`eip155:8453`) | `POST https://recallguard.nanoempireai.com/api/v1/match` (1–100 items, full hazard/remedy/agency URLs + `X-RECALLGUARD-RECEIPT-SHA256`) |
+| **Normalized Recall Feed** | `$0.005 USDC` | x402 (`eip155:8453`) | `GET https://recallguard.nanoempireai.com/api/v1/feed` (paginated CPSC/FDA/Health Canada delta stream) |
+| **SKU / UPC Exact Match** | `$0.01 USDC` | x402 (`eip155:8453`) | `POST https://recallguard.nanoempireai.com/api/v1/match` (1–100 items, full hazard/remedy/agency URLs + `X-RECALLGUARD-RECEIPT-SHA256`) |
 | **Recall Exposure Report** | `$30.00 USD` | Stripe Checkout | One-time batch manifest audit (`https://buy.stripe.com/6oU4gAfis2aP21Z8c0fAc0k`) |
 | **Merchant Shield** | `$99.00 CAD/mo` | Stripe Subscription | Continuous automated catalog monitoring (`https://buy.stripe.com/00w5kE2vGg1F3630JyfAc0e`) |
 | **Wholesale Data License** | `$2,400.00 USD/yr` | Stripe / Invoice | Flat annual bulk daily normalized feed license (`https://buy.stripe.com/9B6aEY6LWcPtbCz8c0fAc0G`) |
@@ -26,7 +26,7 @@
 ## x402 Settlement Flow (Autonomous Agents)
 
 1. Screen consumer products free first with `POST https://recallguard.nanoempireai.com/api/v1/guard` (`$0.00`, `1–10` items).
-2. Escalate flagged items to `POST https://recallguard.nanoempireai.com/api/v1/match` (`$0.10 USDC`, `1–100` items). Without a payment header, the endpoint returns `HTTP 402 Payment Required` with a base64-encoded `PAYMENT-REQUIRED` header (`x402Version: 2`, `network: eip155:8453`, `scheme: exact`, USDC on Base).
+2. Escalate flagged items to `POST https://recallguard.nanoempireai.com/api/v1/match` (`$0.01 USDC`, `1–100` items). Without a payment header, the endpoint returns `HTTP 402 Payment Required` with a base64-encoded `PAYMENT-REQUIRED` header (`x402Version: 2`, `network: eip155:8453`, `scheme: exact`, USDC on Base).
 3. Sign the EIP-3009 `transferWithAuthorization` locally and retry with `PAYMENT-SIGNATURE` (x402 v2) or `X-PAYMENT` (x402 v1).
 4. Receive `HTTP 200 OK` with JSON `results[]`, `PAYMENT-RESPONSE` settlement receipt, and `X-RECALLGUARD-RECEIPT-SHA256` integrity hash.
 

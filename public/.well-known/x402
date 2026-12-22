@@ -12,7 +12,7 @@
     2
   ],
   "name": "Nano Empire AI - RecallGuard Product Recall Check",
-  "description": "Product recall check API: check if a product has been recalled — recall lookup by UPC, GTIN, barcode, brand or model, including baby and children's products — against CPSC, FDA & Health Canada records. Pay per call via x402 USDC on Base ($0.10 match / $0.05 feed / $0.03 VIN decode). Autonomous Agent Tooling and Dual x402 v1/v2 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009).",
+  "description": "Product recall check API: check if a product has been recalled — recall lookup by UPC, GTIN, barcode, brand or model, including baby and children's products — against CPSC, FDA & Health Canada records. Pay per call via x402 USDC on Base ($0.01 match / $0.05 feed / $0.03 VIN decode). Autonomous Agent Tooling and Dual x402 v1/v2 Micropayment Ecosystem on Base Mainnet (USDC EIP-3009).",
   "facilitator": "https://facilitator.payai.network",
   "network": "eip155:8453",
   "networks": [
@@ -48,12 +48,12 @@
       "method": "GET",
       "free": false,
       "paymentRequired": true,
-      "price": "0.05",
+      "price": "0.005",
       "amount": "50000",
       "maxAmountRequired": "50000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Product recall feed API — paginated North American product recall feed (US CPSC, FDA & Health Canada, $0.05 USDC per call)"
+      "description": "Product recall feed API — paginated North American product recall feed (US CPSC, FDA & Health Canada, $0.005 USDC per call)"
     },
     {
       "path": "/api/v1/match",
@@ -61,12 +61,12 @@
       "method": "POST",
       "free": false,
       "paymentRequired": true,
-      "price": "0.10",
+      "price": "0.01",
       "amount": "100000",
       "maxAmountRequired": "100000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Product recall check API — recall lookup by UPC/GTIN/barcode, brand or model (including baby and children's products): real-time product recall screening (1-100 items) against US CPSC, FDA & Health Canada enforcement databases ($0.10 USDC per call)",
+      "description": "Product recall check API — recall lookup by UPC/GTIN/barcode, brand or model (including baby and children's products): real-time product recall screening (1-100 items) against US CPSC, FDA & Health Canada enforcement databases ($0.01 USDC per call)",
       "extensions": {
         "bazaar": {
           "category": "compliance",

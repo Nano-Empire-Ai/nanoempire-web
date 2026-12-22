@@ -16,7 +16,7 @@
     "x-workflow-plan": "https://www.nanoempireai.com/.well-known/workflow-plan.json",
     "x-agent-card": "https://www.nanoempireai.com/.well-known/agent-card.json",
     "x-network": "eip155:8453",
-    "x-guidance": "Screen consumer products free first with POST /api/v1/guard ($0.00, 1-10 items, returns CLEAR or BLOCK_OR_UNLOCK). Escalate flagged products to POST /api/v1/match ($0.10 USDC on Base via x402, up to 100 items) for official hazard, remedy, severity, and agency URLs. Route 17-character automotive VINs to POST /api/vin/decode ($0.03 USDC on Base via x402) for NHTSA vPIC decode + active safety recall campaigns. Poll daily recall deltas via GET /api/v1/feed ($0.05 USDC on Base via x402)."
+    "x-guidance": "Screen consumer products free first with POST /api/v1/guard ($0.00, 1-10 items, returns CLEAR or BLOCK_OR_UNLOCK). Escalate flagged products to POST /api/v1/match ($0.01 USDC on Base via x402, up to 100 items) for official hazard, remedy, severity, and agency URLs. Route 17-character automotive VINs to POST /api/vin/decode ($0.03 USDC on Base via x402) for NHTSA vPIC decode + active safety recall campaigns. Poll daily recall deltas via GET /api/v1/feed ($0.005 USDC on Base via x402)."
   },
   "servers": [
     {
@@ -312,7 +312,7 @@
     },
     "/api/v1/feed": {
       "get": {
-        "summary": "RecallGuard Normalized North American Recall Feed (HTTP 402 \u00b7 0.05 USDC on Base)",
+        "summary": "RecallGuard Normalized North American Recall Feed (HTTP 402 \u00b7 0.005 USDC on Base)",
         "operationId": "getRecallguardFeedV1",
         "parameters": [
           {
@@ -346,7 +346,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.050000"
+            "amount": "0.005000"
           },
           "protocols": [
             {
@@ -359,7 +359,7 @@
     },
     "/api/v1/match": {
       "post": {
-        "summary": "RecallGuard Deterministic SKU/UPC/Brand Matcher (HTTP 402 \u00b7 0.10 USDC on Base)",
+        "summary": "RecallGuard Deterministic SKU/UPC/Brand Matcher (HTTP 402 \u00b7 0.01 USDC on Base)",
         "operationId": "postRecallguardMatchV1",
         "requestBody": {
           "required": true,
@@ -393,7 +393,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.100000"
+            "amount": "0.010000"
           },
           "protocols": [
             {
@@ -690,7 +690,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.050000"
+            "amount": "0.005000"
           },
           "protocols": [
             {
@@ -740,7 +740,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.050000"
+            "amount": "0.005000"
           },
           "protocols": [
             {
@@ -800,7 +800,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.100000"
+            "amount": "0.010000"
           },
           "protocols": [
             {
@@ -942,7 +942,7 @@
           "Safety Guardrail"
         ],
         "security": [],
-        "description": "Zero-cost screening gate for autonomous shopping, listing, and procurement agents. Returns CLEAR or BLOCK_OR_UNLOCK without exposing paid recall records. Upgrade flagged items via POST /api/v1/match ($0.10 USDC via x402).",
+        "description": "Zero-cost screening gate for autonomous shopping, listing, and procurement agents. Returns CLEAR or BLOCK_OR_UNLOCK without exposing paid recall records. Upgrade flagged items via POST /api/v1/match ($0.01 USDC via x402).",
         "requestBody": {
           "required": true,
           "content": {

@@ -46,7 +46,7 @@
     "extensions": [
       {
         "uri": "https://github.com/google-agentic-commerce/a2a-x402",
-        "description": "x402 v2 payment terms for RecallGuard feed ($0.05 USDC), match ($0.10 USDC), and automotive VIN decode ($0.03 USDC) on Base.",
+        "description": "x402 v2 payment terms for RecallGuard feed ($0.005 USDC), match ($0.01 USDC), and automotive VIN decode ($0.03 USDC) on Base.",
         "required": false,
         "params": {
           "network": "eip155:8453",
@@ -193,7 +193,7 @@
     {
       "id": "recallguard-feed",
       "name": "RecallGuard feed",
-      "description": "Product recall feed API: SUPPORTS: Continuous machine-payable feed of 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records settled via HTTP 402 (0.05 USDC per call on Base). DIFFERS FROM BASELINE: Unlike fragmented agency RSS feeds or HTML scrapers, emits a single schema-normalized JSON feed with unilateral CPSC safety warnings included. EXCLUDES: Does not issue statutory legal warranties or physical lab certifications.",
+      "description": "Product recall feed API: SUPPORTS: Continuous machine-payable feed of 54,000+ normalized US & Canadian (CPSC, FDA & Health Canada) recall records settled via HTTP 402 (0.005 USDC per call on Base). DIFFERS FROM BASELINE: Unlike fragmented agency RSS feeds or HTML scrapers, emits a single schema-normalized JSON feed with unilateral CPSC safety warnings included. EXCLUDES: Does not issue statutory legal warranties or physical lab certifications.",
       "tags": [
         "recalls",
         "cpsc",
@@ -215,12 +215,12 @@
       "outputModes": [
         "application/json"
       ],
-      "price_micro_usd": 50000
+      "price_micro_usd": 5000
     },
     {
       "id": "recallguard-match",
       "name": "RecallGuard Product Recall Check",
-      "description": "Product recall check API: check if a product has been recalled \u2014 recall lookup by UPC/GTIN/barcode; is this baby product recalled? SUPPORTS: Deterministic sub-second SKU/UPC/GTIN and brand/model matching against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records via HTTP 402 (0.10 USDC per call on Base; 1 operator self-test settled on Base block 51961194, 0 outside paying customers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,000+ record corpus and emits verifiable receipts. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
+      "description": "Product recall check API: check if a product has been recalled \u2014 recall lookup by UPC/GTIN/barcode; is this baby product recalled? SUPPORTS: Deterministic sub-second SKU/UPC/GTIN and brand/model matching against 54,000+ normalized North American (CPSC, FDA & Health Canada) recall records via HTTP 402 (0.01 USDC per call on Base; 1 operator self-test settled on Base block 51961194, 0 outside paying customers). DIFFERS FROM BASELINE: Unlike generic keyword web-scrapers or RAG chatbots that hallucinate recall statuses, RecallRadar executes exact entity resolution against a hash-locked 54,000+ record corpus and emits verifiable receipts. EXCLUDES: Does not issue statutory legal warranties, formal Certificates of Compliance, or physical lab testing certifications.",
       "tags": [
         "recalls",
         "inventory",
@@ -246,7 +246,7 @@
       "outputModes": [
         "application/json"
       ],
-      "price_micro_usd": 100000
+      "price_micro_usd": 10000
     },
     {
       "id": "skillproof-status",

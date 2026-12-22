@@ -48,12 +48,12 @@
       "method": "GET",
       "free": false,
       "paymentRequired": true,
-      "price": "0.05",
+      "price": "0.005",
       "amount": "50000",
       "maxAmountRequired": "50000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Paginated North American product recall feed (US CPSC, FDA & Health Canada, $0.05 USDC per call)"
+      "description": "Paginated North American product recall feed (US CPSC, FDA & Health Canada, $0.005 USDC per call)"
     },
     {
       "path": "/api/v1/match",
@@ -61,12 +61,12 @@
       "method": "POST",
       "free": false,
       "paymentRequired": true,
-      "price": "0.10",
+      "price": "0.01",
       "amount": "100000",
       "maxAmountRequired": "100000",
       "currency": "USDC",
       "network": "eip155:8453",
-      "description": "Real-time product recall screening (1-100 items) against US CPSC, FDA & Health Canada enforcement databases ($0.10 USDC per call)",
+      "description": "Real-time product recall screening (1-100 items) against US CPSC, FDA & Health Canada enforcement databases ($0.01 USDC per call)",
       "extensions": {
         "bazaar": {
           "category": "compliance",

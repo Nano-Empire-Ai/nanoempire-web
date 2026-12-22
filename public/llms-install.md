@@ -76,8 +76,8 @@ Expected: `HTTP 200` returning deterministic CPSC/Health Canada recall match det
 
 When an agent needs batch matching (`1–100` items), daily delta feeds, or full NHTSA VIN safety campaign decodes, invoke the pay-per-call HTTP 402 endpoints directly:
 - **Free Pre-Check:** `POST https://recallguard.nanoempireai.com/api/v1/guard` (`$0.00`, `1–10` items)
-- **Batch Match:** `POST https://recallguard.nanoempireai.com/api/v1/match` (`$0.10` USDC on Base, `1–100` items)
-- **Daily Delta Feed:** `GET https://recallguard.nanoempireai.com/api/v1/feed` (`$0.05` USDC on Base)
+- **Batch Match:** `POST https://recallguard.nanoempireai.com/api/v1/match` (`$0.01` USDC on Base, `1–100` items)
+- **Daily Delta Feed:** `GET https://recallguard.nanoempireai.com/api/v1/feed` (`$0.005` USDC on Base)
 - **Automotive VIN Decode:** `POST https://www.nanoempireai.com/api/vin/decode` (`$0.03` USDC on Base)
 
 ## Observability & Discovery Links
