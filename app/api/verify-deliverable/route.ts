@@ -1,0 +1,115 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { evaluateDeliverable, type DeliverableGateInput } from '@/lib/deliverable-gate';
+import { extractTraceContext, traceLogFields, type TraceContext } from '@/lib/traceparent';
+
+function attachHeaders(res: NextResponse, trace: TraceContext | null, verdictSha?: string): NextResponse {
+  res.headers.set('Access-Control-Allow-Origin', '*');
+  res.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.headers.set('Access-Control-Allow-Headers', 'Content-Type, traceparent');
+  const expose = ['X-Deliverable-Verdict-SHA256'];
+  if (verdictSha) res.headers.set('X-Deliverable-Verdict-SHA256', verdictSha);
+  if (trace) {
+    res.headers.set('X-Trace-Id', trace.trace_id);
+    expose.push('X-Trace-Id');
+  }
+  res.headers.set('Access-Control-Expose-Headers', expose.join(', '));
+  return res;
+}
+
+export async function OPTIONS() {
+  return new NextResponse(null, {
+    status: 204,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, traceparent',
+      'Access-Control-Expose-Headers': 'X-Deliverable-Verdict-SHA256, X-Trace-Id',
+    },
+  });
+}
+
+export async function GET(req: NextRequest) {
+  const trace = extractTraceContext(req);
+  const res = NextResponse.json({
+    service: 'Nano Empire AI — Non-Custodial Agent Deliverable & Spec Verification Gate',
+    endpoint: '/api/verify-deliverable',
+    method: 'POST',
+    custody: '100% non-custodial (emits content-pinned SHA-256 PASS/CONDITIONAL_REVIEW/FAIL_DISPUTED verdicts; never holds or releases funds)',
+    use_cases: [
+      'Pre-delivery acceptance gate for internal AI agents (PII/secret leak blocking + budget ceiling + mandatory clause coverage)',
+      'Independent non-custodial dispute evidence oracle for A2A escrow contracts and B2B marketplaces',
+    ],
+    input_schema: {
+      spec_clauses: 'string[] | string (required — mandatory SOW/contract clauses)',
+      deliverable_text: 'string (required — submitted agent or vendor output)',
+      policy_checks: {
+        block_pii: 'boolean (optional, default false)',
+        block_secrets: 'boolean (optional, default true)',
+        max_budget_usd: 'number (optional)',
+        quoted_amount_usd: 'number (optional)',
+        required_terms: 'string[] (optional)',
+        forbidden_terms: 'string[] (optional)',
+      },
+    },
+    example_curl:
+      'curl -sS -X POST https://www.nanoempireai.com/api/verify-deliverable -H "Content-Type: application/json" -d \'{"spec_clauses":["Deliver OpenAPI 3.1 JSON spec","Include pytest test suite"],"deliverable_text":"Delivered OpenAPI 3.1 JSON spec with full pytest test suite passing.","policy_checks":{"block_pii":true,"block_secrets":true,"max_budget_usd":500,"quoted_amount_usd":450}}\'',
+    contact: 'rob@nanoempireai.com',
+  });
+  return attachHeaders(res, trace);
+}
+
+export async function POST(req: NextRequest) {
+  const startedAt = Date.now();
+  const trace = extractTraceContext(req);
+  let body: Partial<DeliverableGateInput>;
+  try {
+    body = await req.json();
+  } catch {
+    return attachHeaders(NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 }), trace);
+  }
+
+  if (!body || (!body.spec_clauses || (Array.isArray(body.spec_clauses) && body.spec_clauses.length === 0))) {
+    return attachHeaders(
+      NextResponse.json({ error: 'spec_clauses (non-empty string or string[]) is required' }, { status: 400 }),
+      trace,
+    );
+  }
+  if (typeof body.deliverable_text !== 'string' || body.deliverable_text.trim().length === 0) {
+    return attachHeaders(
+      NextResponse.json({ error: 'deliverable_text (non-empty string) is required' }, { status: 400 }),
+      trace,
+    );
+  }
+  if (body.deliverable_text.length > 250000) {
+    return attachHeaders(
+      NextResponse.json({ error: 'deliverable_text exceeds 250KB limit' }, { status: 413 }),
+      trace,
+    );
+  }
+
+  const result = evaluateDeliverable({
+    spec_clauses: body.spec_clauses,
+    deliverable_text: body.deliverable_text,
+    policy_checks: body.policy_checks,
+  });
+
+  try {
+    console.log(
+      JSON.stringify({
+        event: 'deliverable_gate_caller',
+        ts: new Date().toISOString(),
+        verdict: result.verdict,
+        coverage_score: result.coverage_score,
+        clauses_total: result.clauses_total,
+        policy_violations: result.policy_violations.length,
+        latency_ms: Math.max(0, Date.now() - startedAt),
+        ...traceLogFields(trace),
+      }),
+    );
+  } catch {
+    /* non-fatal */
+  }
+
+  const res = NextResponse.json(result, { status: 200 });
+  return attachHeaders(res, trace, result.content_pins.verdict_sha256);
+}
