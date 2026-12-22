@@ -3,15 +3,15 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   return NextResponse.json({
     mcpVersion: '2024-11-05',
-    serverVersion: '1.1.5',
-    schemaVersion: '1.7.5',
+    serverVersion: '1.1.6',
+    schemaVersion: '1.7.6',
     name: 'Nano Empire AI — RecallGuard, SkillProof, BidShield & Astryx MCP',
     description:
       'Streamable HTTP MCP server exposing 9 deterministic Skill++ tools: (1) recallradar_check_product (54,000+ normalized US/CA recalls + unilateral CPSC warnings), (2) recallguard_vin_decode (11-17 char VIN syntax check + $0.03 USDC x402 NHTSA vPIC/campaign contract), (3) recallradar_audit_manifest_info, (4) skillproof_verify_repo (70+-repo MCP pre-audit index + RFC 8785 JCS Ed25519 trust verification), (5) bidshield_triage_info (800+ live federal tenders & 8 NAICS compliance hubs), (6) bidshield_evaluate_solicitation_gate (sentence-bounded deontic compliance gate for federal tenders & AP2 Human-Not-Present mandates), (7) astryx_compose_proof_ui (constraint-governed React 19 Proof-Native UI composer), (8) jev_causal_entropy_router (CausalHarness Jev model router + Wissner-Gross optionality_delta_bps evaluator), and (9) vcil_compliance_graph_verify (Verified Compliance Intelligence Layer graph verifier).',
     serverUrl: 'https://www.nanoempireai.com/api/mcp',
     transport: 'streamable-http',
     authentication: 'none',
-    tool_count: 9,
+    tool_count: 10,
     tools: [
       'recallradar_check_product',
       'recallguard_vin_decode',
@@ -22,6 +22,7 @@ export async function GET() {
       'astryx_compose_proof_ui',
       'jev_causal_entropy_router',
       'vcil_compliance_graph_verify',
+      'deliverable_verify_gate',
     ],
     observability: {
       w3c_traceparent: true,

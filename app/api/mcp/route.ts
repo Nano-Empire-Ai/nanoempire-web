@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { signAttestation } from '@/lib/attestation';
+import { evaluateDeliverable } from '@/lib/deliverable-gate';
 import {
   attachTraceMeta,
   extractTraceContext,
@@ -196,6 +197,31 @@ const MCP_TOOLS = [
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
+  {
+    name: 'deliverable_verify_gate',
+    description:
+      'SUPPORTS: Non-custodial deterministic Spec-vs-Deliverable verification gate and pre-dispute oracle. Evaluates a submitted agent or vendor deliverable against mandatory SOW/contract clauses, detects leaked API keys/secrets, optional PII leaks, and budget-ceiling overruns, and emits SHA-256 content pins (spec_sha256, deliverable_sha256, verdict_sha256) plus an Ed25519 attestation. USAGE GUIDELINES: Call BEFORE accepting an agent/contractor deliverable or triggering an A2A escrow release when you need an objective PASS / CONDITIONAL_REVIEW / FAIL_DISPUTED verdict; pass `spec_clauses` and `deliverable_text` (both required). NEVER call this for product safety recalls (use `recallradar_check_product`) or federal tender triage (use `bidshield_evaluate_solicitation_gate`). EXCLUDES: 100% non-custodial — never holds or releases funds.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        spec_clauses: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Required list of mandatory specification or contract clauses to verify',
+        },
+        deliverable_text: {
+          type: 'string',
+          description: 'Required submitted agent or vendor deliverable text to verify',
+        },
+        block_pii: { type: 'boolean', description: 'Optional: flag emails, phone numbers, or SSN/SIN patterns as FATAL (default: false)' },
+        block_secrets: { type: 'boolean', description: 'Optional: flag leaked API keys or private keys as FATAL (default: true)' },
+        max_budget_usd: { type: 'number', description: 'Optional authorized budget ceiling in USD' },
+        quoted_amount_usd: { type: 'number', description: 'Optional invoiced/quoted amount in USD to check against max_budget_usd' },
+      },
+      required: ['spec_clauses', 'deliverable_text'],
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
 ];
 
 const FLEET_UA_RE = /(antigravity|hermes|nanoempire|vercel-cron|github-actions)/i;
@@ -297,7 +323,7 @@ export async function GET(req: Request) {
   });
   return NextResponse.json({
     name: 'recallradar-mcp',
-    version: '1.1.5',
+    version: '1.1.6',
     protocol: 'mcp-streamable-http',
     provider: 'Nano Empire AI',
     endpoint: 'https://www.nanoempireai.com/api/mcp',
@@ -332,7 +358,7 @@ export async function POST(req: Request) {
           capabilities: { tools: {} },
           serverInfo: {
             name: 'recallradar-mcp',
-            version: '1.1.5',
+            version: '1.1.6',
           },
         },
       });
@@ -690,6 +716,39 @@ export async function POST(req: Request) {
           trace,
           startedAt,
           verdict: (recallRes.match_count || 0) > 0 ? 'RECALL_FLAGGED' : 'CLEAR',
+        });
+      }
+
+      if (toolName === 'deliverable_verify_gate') {
+        const rawClauses = Array.isArray(args.spec_clauses)
+          ? args.spec_clauses.map((c: unknown) => String(c || ''))
+          : String(args.spec_clauses || '');
+        const deliverableText = String(args.deliverable_text || '');
+        const result = evaluateDeliverable({
+          spec_clauses: rawClauses,
+          deliverable_text: deliverableText,
+          policy_checks: {
+            block_pii: Boolean(args.block_pii),
+            block_secrets: args.block_secrets !== false,
+            max_budget_usd: typeof args.max_budget_usd === 'number' ? args.max_budget_usd : undefined,
+            quoted_amount_usd: typeof args.quoted_amount_usd === 'number' ? args.quoted_amount_usd : undefined,
+          },
+        });
+        const jcsBytes = Buffer.from(JSON.stringify(result.content_pins), 'utf8');
+        return mcpToolResponse({
+          req,
+          jsonrpc,
+          id,
+          toolName,
+          payload: {
+            ...result,
+            rest_endpoint: 'POST https://www.nanoempireai.com/api/verify-deliverable',
+            interactive_playground: 'https://www.nanoempireai.com/verify',
+            attestation: signAttestation(jcsBytes),
+          },
+          trace,
+          startedAt,
+          verdict: result.verdict,
         });
       }
 
