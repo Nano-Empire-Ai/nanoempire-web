@@ -31,6 +31,8 @@ export interface PolicyViolation {
 }
 
 export interface DeliverableGateResult {
+  pass: boolean;
+  reasons: string[];
   verdict: 'PASS' | 'CONDITIONAL_REVIEW' | 'FAIL_DISPUTED';
   coverage_score: number;
   clauses_total: number;
@@ -210,6 +212,15 @@ export function evaluateDeliverable(input: DeliverableGateInput): DeliverableGat
     verdict = 'CONDITIONAL_REVIEW';
   }
 
+  const pass = verdict === 'PASS';
+  const reasons: string[] = [
+    ...policy_violations.map((v) => `[${v.code}] ${v.detail}`),
+    ...missing_clauses.map((c) => `[MISSING_CLAUSE] ${c}`),
+    ...clause_results
+      .filter((c) => c.status === 'PARTIAL')
+      .map((c) => `[PARTIAL_CLAUSE] ${c.clause_id}: ${c.clause} (missing: ${c.missing_tokens.join(', ')})`),
+  ];
+
   const spec_sha256 = sha256(JSON.stringify(clauses));
   const deliverable_sha256 = sha256(deliverable);
   const verdict_sha256 = sha256(
@@ -223,6 +234,8 @@ export function evaluateDeliverable(input: DeliverableGateInput): DeliverableGat
   );
 
   return {
+    pass,
+    reasons,
     verdict,
     coverage_score,
     clauses_total: clauses.length,

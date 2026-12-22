@@ -17,6 +17,8 @@ interface PolicyViolation {
 }
 
 interface GateResult {
+  pass: boolean;
+  reasons: string[];
   verdict: 'PASS' | 'CONDITIONAL_REVIEW' | 'FAIL_DISPUTED';
   coverage_score: number;
   clauses_total: number;
@@ -68,6 +70,24 @@ const PRESETS = [
   },
 ];
 
+const CHECKOUT_CTA_URL =
+  process.env.NEXT_PUBLIC_DELIVERABLE_GATE_STRIPE_URL ||
+  'mailto:rob@nanoempireai.com?subject=Deliverable%20Gate%20%24299%2Fmo%20Founding%20Pilot&body=Hi%20Robert%2C%20I%20tested%20nanoempireai.com%2Fverify%20and%20want%20to%20run%20a%20real%20deliverable%20through%20the%20%24299%2Fmo%20Founding%20Pilot.';
+
+const MCP_SNIPPET = JSON.stringify(
+  {
+    mcpServers: {
+      'nanoempire-verify': {
+        url: 'https://www.nanoempireai.com/api/mcp',
+        transport: 'streamable-http',
+        tool: 'deliverable_verify_gate',
+      },
+    },
+  },
+  null,
+  2,
+);
+
 export default function VerifyDeliverablePage() {
   const [clausesText, setClausesText] = useState(PRESETS[0].clauses);
   const [deliverableText, setDeliverableText] = useState(PRESETS[0].deliverable);
@@ -78,6 +98,31 @@ export default function VerifyDeliverablePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<GateResult | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  async function copyText(key: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
+    } catch {
+      /* ignore clipboard error */
+    }
+  }
+
+  function buildMarkdownReceipt(r: GateResult): string {
+    const lines = [
+      `### Nano Empire AI — Deterministic Deliverable Verification Receipt`,
+      `- **Verdict:** \`${r.verdict}\` (\`pass: ${r.pass}\`)`,
+      `- **Coverage:** \`${r.coverage_score}%\` (${r.clauses_satisfied}/${r.clauses_total} clauses satisfied)`,
+      `- **verdict_sha256:** \`${r.content_pins.verdict_sha256}\``,
+      `- **spec_sha256:** \`${r.content_pins.spec_sha256}\``,
+      `- **deliverable_sha256:** \`${r.content_pins.deliverable_sha256}\``,
+      ...(r.reasons.length > 0 ? [`- **Reasons:** ${r.reasons.join(' | ')}`] : []),
+      `- **Verified via:** https://www.nanoempireai.com/verify (100% non-custodial)`,
+    ];
+    return lines.join('\n');
+  }
 
   function loadPreset(p: (typeof PRESETS)[number]) {
     setClausesText(p.clauses);
@@ -304,19 +349,66 @@ export default function VerifyDeliverablePage() {
             </div>
 
             <div className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-slate-300">
-              <div className="text-slate-400 uppercase tracking-wider mb-1">Content Pins (Tamper-Evident SHA-256)</div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <div className="text-slate-400 uppercase tracking-wider">Content Pins (Tamper-Evident SHA-256 · RFC-v0.1 pass={String(result.pass)})</div>
+                <button
+                  type="button"
+                  onClick={() => copyText('receipt', buildMarkdownReceipt(result))}
+                  className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
+                >
+                  {copiedKey === 'receipt' ? 'Copied PR Receipt!' : 'Copy Signed Audit Receipt (MD)'}
+                </button>
+              </div>
               <div className="truncate">spec_sha256:        {result.content_pins.spec_sha256}</div>
               <div className="truncate">deliverable_sha256: {result.content_pins.deliverable_sha256}</div>
               <div className="truncate text-emerald-300">verdict_sha256:     {result.content_pins.verdict_sha256}</div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4">
+              <div className="space-y-1">
+                <div className="text-sm font-semibold text-white">Deploy the Full Gate for Your Engineering Team — $299/mo Founding Pilot</div>
+                <div className="text-xs text-slate-300">
+                  Custom vertical rule packs, Ed25519-attested MCP receipts, and audit-ready exports. 100% non-custodial.
+                </div>
+              </div>
+              <a
+                href={CHECKOUT_CTA_URL}
+                target={CHECKOUT_CTA_URL.startsWith('http') ? '_blank' : undefined}
+                rel={CHECKOUT_CTA_URL.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition whitespace-nowrap"
+              >
+                Start $299/mo Founding Pilot →
+              </a>
             </div>
             <p className="text-xs text-slate-500">{result.non_custodial_notice}</p>
           </section>
         )}
 
+        <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold text-white">Drop Into Claude Code, Cursor, or MCP Scooter (10 Seconds)</h2>
+              <p className="text-xs text-slate-400">
+                Also compatible with Arbitova <code className="text-emerald-300">A2A-ESCROW-RFC-v0.1</code> Section 5 programmatic <code className="text-emerald-300">verificationURI</code> (<code className="text-emerald-300">{'{ pass, reasons[] }'}</code>).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => copyText('mcp', MCP_SNIPPET)}
+              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-mono text-emerald-300 hover:border-emerald-400 transition"
+            >
+              {copiedKey === 'mcp' ? 'Copied MCP Config!' : 'Copy MCP Config'}
+            </button>
+          </div>
+          <pre className="overflow-x-auto rounded-lg border border-slate-800 bg-slate-950 p-3 text-xs font-mono text-slate-300">
+            {MCP_SNIPPET}
+          </pre>
+        </section>
+
         <footer className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 text-xs font-mono text-slate-400 space-y-2">
           <div>REST Endpoint: <span className="text-emerald-300">POST https://www.nanoempireai.com/api/verify-deliverable</span></div>
           <div>MCP Tool #10:  <span className="text-emerald-300">deliverable_verify_gate</span> on <span className="text-emerald-300">https://www.nanoempireai.com/api/mcp</span></div>
-          <div>Custom Rule Packs &amp; Founding Engineering Pilot: <span className="text-white">rob@nanoempireai.com</span></div>
+          <div>Custom Rule Packs &amp; Founding Pilot ($299/mo): <a href={CHECKOUT_CTA_URL} className="text-emerald-300 underline">Start Pilot</a> · <span className="text-white">rob@nanoempireai.com</span></div>
         </footer>
       </div>
     </main>

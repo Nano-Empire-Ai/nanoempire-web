@@ -34,6 +34,9 @@ export async function GET(req: NextRequest) {
     service: 'Nano Empire AI — Non-Custodial Agent Deliverable & Spec Verification Gate',
     endpoint: '/api/verify-deliverable',
     method: 'POST',
+    playground_url: 'https://www.nanoempireai.com/verify',
+    mcp_tool: 'deliverable_verify_gate (https://www.nanoempireai.com/api/mcp)',
+    rfc_compatibility: 'A2A-ESCROW-RFC-v0.1 Section 5 programmatic verificationURI (returns pass: boolean, reasons: string[])',
     custody: '100% non-custodial (emits content-pinned SHA-256 PASS/CONDITIONAL_REVIEW/FAIL_DISPUTED verdicts; never holds or releases funds)',
     use_cases: [
       'Pre-delivery acceptance gate for internal AI agents (PII/secret leak blocking + budget ceiling + mandatory clause coverage)',

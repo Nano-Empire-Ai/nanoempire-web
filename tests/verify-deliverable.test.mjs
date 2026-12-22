@@ -12,6 +12,8 @@ test('1. Compliant deliverable meeting all spec clauses and budget ceiling retur
     policy_checks: { block_pii: true, block_secrets: true, max_budget_usd: 500, quoted_amount_usd: 450 },
   });
   assert.equal(res.verdict, 'PASS');
+  assert.equal(res.pass, true);
+  assert.deepEqual(res.reasons, []);
   assert.equal(res.clauses_satisfied, 2);
   assert.equal(res.policy_violations.length, 0);
   assert.equal(res.content_pins.spec_sha256.length, 64);
@@ -28,6 +30,8 @@ test('2. Missing mandatory clause triggers FAIL_DISPUTED with exact missing_clau
     deliverable_text: 'Completed OpenAPI 3.1 JSON specification.',
   });
   assert.equal(res.verdict, 'FAIL_DISPUTED');
+  assert.equal(res.pass, false);
+  assert.ok(res.reasons.some((r) => r.includes('MISSING_CLAUSE') && r.includes('SPEC-02')));
   assert.equal(res.clauses_missing, 1);
   assert.ok(res.missing_clauses[0].includes('SPEC-02'));
 });
@@ -40,6 +44,8 @@ test('3. Secret leak triggers FATAL SECRET_LEAK violation and FAIL_DISPUTED', ()
     policy_checks: { block_secrets: true },
   });
   assert.equal(res.verdict, 'FAIL_DISPUTED');
+  assert.equal(res.pass, false);
+  assert.ok(res.reasons.some((r) => r.includes('SECRET_LEAK')));
   assert.ok(res.policy_violations.some((v) => v.code === 'SECRET_LEAK'));
 });
 
@@ -50,6 +56,8 @@ test('4. PII leak when block_pii=true triggers FATAL PII_LEAK', () => {
     policy_checks: { block_pii: true },
   });
   assert.equal(res.verdict, 'FAIL_DISPUTED');
+  assert.equal(res.pass, false);
+  assert.ok(res.reasons.some((r) => r.includes('PII_LEAK')));
   assert.ok(res.policy_violations.some((v) => v.code === 'PII_LEAK'));
 });
 
@@ -60,6 +68,8 @@ test('5. Exceeding max_budget_usd triggers FATAL BUDGET_CEILING_EXCEEDED', () =>
     policy_checks: { max_budget_usd: 500, quoted_amount_usd: 650 },
   });
   assert.equal(res.verdict, 'FAIL_DISPUTED');
+  assert.equal(res.pass, false);
+  assert.ok(res.reasons.some((r) => r.includes('BUDGET_CEILING_EXCEEDED')));
   assert.ok(res.policy_violations.some((v) => v.code === 'BUDGET_CEILING_EXCEEDED'));
 });
 
