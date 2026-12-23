@@ -14,6 +14,7 @@ test('1. Compliant deliverable meeting all spec clauses and budget ceiling retur
   assert.equal(res.verdict, 'PASS');
   assert.equal(res.pass, true);
   assert.deepEqual(res.reasons, []);
+  assert.ok(typeof res.spoken_summary === 'string' && res.spoken_summary.startsWith('Passed.') && res.spoken_summary.length <= 160);
   assert.equal(res.clauses_satisfied, 2);
   assert.equal(res.policy_violations.length, 0);
   assert.equal(res.content_pins.spec_sha256.length, 64);

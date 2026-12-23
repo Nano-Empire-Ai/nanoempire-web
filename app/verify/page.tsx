@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface ClauseResult {
   clause_id: string;
@@ -19,6 +19,7 @@ interface PolicyViolation {
 interface GateResult {
   pass: boolean;
   reasons: string[];
+  spoken_summary?: string;
   verdict: 'PASS' | 'CONDITIONAL_REVIEW' | 'FAIL_DISPUTED';
   coverage_score: number;
   clauses_total: number;
@@ -167,6 +168,38 @@ export default function VerifyDeliverablePage() {
   const [offlineVerify, setOfflineVerify] = useState<OfflineVerifyState>({ status: 'idle', detail: '' });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
+  // Progressive-enhancement WebMCP registration for browser & voice AI agents
+  useEffect(() => {
+    const mc = (navigator as unknown as { modelContext?: { registerTool?: (t: unknown) => void } }).modelContext;
+    if (!mc || typeof mc.registerTool !== 'function') return;
+    try {
+      mc.registerTool({
+        name: 'deliverable_verify_gate',
+        description:
+          'Non-custodial deterministic Spec-vs-Deliverable verification oracle. Returns A2A-ESCROW-RFC-v0.1 {pass, reasons[], spoken_summary}, SHA-256 content pins, and an offline-verifiable Ed25519 X-Agent-Proof JWS.',
+        inputSchema: {
+          type: 'object',
+          required: ['spec_clauses', 'deliverable_text'],
+          properties: {
+            spec_clauses: { type: 'array', items: { type: 'string' } },
+            deliverable_text: { type: 'string' },
+            policy_checks: { type: 'object' },
+          },
+        },
+        execute: async (input: Record<string, unknown>) => {
+          const resp = await fetch('/api/verify-deliverable', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(input),
+          });
+          return resp.json();
+        },
+      });
+    } catch {
+      /* non-fatal in browsers without WebMCP */
+    }
+  }, []);
+
   async function copyText(key: string, text: string) {
     try {
       await navigator.clipboard.writeText(text);
@@ -302,12 +335,14 @@ export default function VerifyDeliverablePage() {
           ))}
         </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Deliverable verification inputs">
           <div className="space-y-2">
-            <label className="block text-xs font-mono uppercase tracking-wider text-slate-400">
+            <label htmlFor="spec-clauses-input" className="block text-xs font-mono uppercase tracking-wider text-slate-400">
               Mandatory Spec / SOW Clauses (one per line)
             </label>
             <textarea
+              id="spec-clauses-input"
+              aria-label="Mandatory Spec or SOW Clauses"
               rows={7}
               value={clausesText}
               onChange={(e) => setClausesText(e.target.value)}
@@ -315,10 +350,12 @@ export default function VerifyDeliverablePage() {
             />
           </div>
           <div className="space-y-2">
-            <label className="block text-xs font-mono uppercase tracking-wider text-slate-400">
+            <label htmlFor="deliverable-text-input" className="block text-xs font-mono uppercase tracking-wider text-slate-400">
               Submitted Deliverable Text
             </label>
             <textarea
+              id="deliverable-text-input"
+              aria-label="Submitted Deliverable Text"
               rows={7}
               value={deliverableText}
               onChange={(e) => setDeliverableText(e.target.value)}
@@ -327,7 +364,7 @@ export default function VerifyDeliverablePage() {
           </div>
         </section>
 
-        <section className="flex flex-wrap items-end gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+        <section className="flex flex-wrap items-end gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-4" aria-label="Verification policy checks">
           <label className="flex items-center gap-2 text-sm text-slate-200 cursor-pointer">
             <input
               type="checkbox"
@@ -347,8 +384,9 @@ export default function VerifyDeliverablePage() {
             Block API Keys / Secrets
           </label>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-slate-400">Max Budget ($):</span>
+            <label htmlFor="max-budget-input" className="text-xs font-mono text-slate-400">Max Budget ($):</label>
             <input
+              id="max-budget-input"
               type="number"
               value={maxBudget}
               onChange={(e) => setMaxBudget(e.target.value)}
@@ -356,8 +394,9 @@ export default function VerifyDeliverablePage() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-slate-400">Quoted ($):</span>
+            <label htmlFor="quoted-amount-input" className="text-xs font-mono text-slate-400">Quoted ($):</label>
             <input
+              id="quoted-amount-input"
               type="number"
               value={quotedAmount}
               onChange={(e) => setQuotedAmount(e.target.value)}
@@ -381,9 +420,9 @@ export default function VerifyDeliverablePage() {
         )}
 
         {result && (
-          <section className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+          <section className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/80 p-6" aria-live="polite" role="region" aria-label="Verification verdict">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className={`rounded-xl border px-4 py-2 font-mono text-lg font-bold ${verdictStyle}`}>
+              <div role="status" className={`rounded-xl border px-4 py-2 font-mono text-lg font-bold ${verdictStyle}`}>
                 VERDICT: {result.verdict}
               </div>
               <div className="flex gap-6 text-sm font-mono">
@@ -401,6 +440,12 @@ export default function VerifyDeliverablePage() {
                 </div>
               </div>
             </div>
+            {result.spoken_summary && (
+              <p className="rounded-lg border border-slate-800 bg-slate-950/70 px-4 py-2.5 text-sm text-slate-200">
+                <span className="font-mono text-xs uppercase text-slate-400 mr-2">Voice Summary:</span>
+                {result.spoken_summary}
+              </p>
+            )}
 
             {result.policy_violations.length > 0 && (
               <div className="space-y-2">
