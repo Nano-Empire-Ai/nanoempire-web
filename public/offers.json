@@ -82,7 +82,7 @@
       "accepts": {
         "scheme": "exact",
         "network": "base",
-        "maxAmountRequired": "50000",
+        "maxAmountRequired": "5000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01"
       }
@@ -103,7 +103,7 @@
       "accepts": {
         "scheme": "exact",
         "network": "base",
-        "maxAmountRequired": "100000",
+        "maxAmountRequired": "10000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01"
       }
@@ -212,8 +212,8 @@
       "id": "bidshield-tender-feed",
       "name": "BidShield Tender Feed API",
       "description": "Filtered live government tenders (800+ index, rebuilt daily) via HTTP 402 on Base: keyword, closing window, minimum value, jurisdiction. Free counts at ?preview=1.",
-      "price_usd": 0.005,
-      "price_micro_usd": 5000,
+      "price_usd": 0.05,
+      "price_micro_usd": 50000,
       "currency": "USDC",
       "rail": "x402",
       "endpoint": "https://www.nanoempireai.com/api/v1/tenders",

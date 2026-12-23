@@ -95,7 +95,7 @@ const itemSchema: JsonSchema = {
 };
 
 export const MATCH_DESCRIPTION =
-  'RecallGuard Match ($0.10 USDC/call, x402 on Base): screen 1-100 inventory items by name, brand, or UPC/GTIN against 54,000+ US and Canadian product-recall records (US CPSC, US FDA food/drug/device, Health Canada), rebuilt daily. Returns scored recall matches with severity, hazard, remedy, and official record links. Use before listing, buying, or shipping consumer products.';
+  'RecallGuard Match ($0.01 USDC/call, x402 on Base): screen 1-100 inventory items by name, brand, or UPC/GTIN against 54,000+ US and Canadian product-recall records (US CPSC, US FDA food/drug/device, Health Canada), rebuilt daily. Returns scored recall matches with severity, hazard, remedy, and official record links. Use before listing, buying, or shipping consumer products.';
 
 export const MATCH_BAZAAR = bodyDiscovery({
   method: 'POST',
@@ -139,7 +139,7 @@ export const MATCH_BAZAAR = bodyDiscovery({
 });
 
 export const FEED_DESCRIPTION =
-  'RecallGuard Feed ($0.05 USDC/call, x402 on Base): one page of normalized US and Canadian product recalls from a 54,000+ record corpus (US CPSC, US FDA food/drug/device, Health Canada), rebuilt daily. Filter by date, source, and severity; paginate with the opaque cursor. Use to monitor new recalls affecting a catalogue or inventory.';
+  'RecallGuard Feed ($0.005 USDC/call, x402 on Base): one page of normalized US and Canadian product recalls from a 54,000+ record corpus (US CPSC, US FDA food/drug/device, Health Canada), rebuilt daily. Filter by date, source, and severity; paginate with the opaque cursor. Use to monitor new recalls affecting a catalogue or inventory.';
 
 export const FEED_BAZAAR = queryDiscovery({
   queryExample: { limit: 50 },

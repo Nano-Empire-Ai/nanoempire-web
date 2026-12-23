@@ -39,7 +39,7 @@
       "metadata": {
         "endpoint": "https://www.nanoempireai.com/api/mcp",
         "transport": "streamable-http",
-        "toolCount": 9
+        "toolCount": 10
       }
     },
     {
@@ -47,7 +47,7 @@
       "displayName": "RecallGuard Match API",
       "type": "application/openapi+json",
       "url": "https://www.nanoempireai.com/api/v1/match",
-      "description": "POST product name/brand/UPC items, get full recall evidence (recall_id, hazard, remedy, severity, source). $0.10 USDC per call via x402 on Base; unpaid calls return HTTP 402.",
+      "description": "POST product name/brand/UPC items, get full recall evidence (recall_id, hazard, remedy, severity, source). $0.01 USDC per call via x402 on Base; unpaid calls return HTTP 402.",
       "representativeQueries": [
         "product recall check API",
         "recall lookup UPC",
@@ -77,7 +77,7 @@
         "chainId": 8453,
         "asset": "USDC",
         "method": "POST",
-        "priceUsdc": 0.1
+        "priceUsdc": 0.01
       }
     },
     {
@@ -85,7 +85,7 @@
       "displayName": "RecallGuard Feed API",
       "type": "application/openapi+json",
       "url": "https://www.nanoempireai.com/api/v1/feed",
-      "description": "GET normalized US & Canadian recall feed (54,000+ records, rebuilt daily). $0.05 USDC per call via x402 on Base.",
+      "description": "GET normalized US & Canadian recall feed (54,000+ records, rebuilt daily). $0.005 USDC per call via x402 on Base.",
       "representativeQueries": [
         "get the latest product recall feed",
         "stream new CPSC and Health Canada recalls"
@@ -102,7 +102,7 @@
         "chainId": 8453,
         "asset": "USDC",
         "method": "GET",
-        "priceUsdc": 0.05
+        "priceUsdc": 0.005
       }
     },
     {

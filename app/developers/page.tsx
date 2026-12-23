@@ -53,7 +53,7 @@ const VERIFICATION_MENU_HTML = `<section id="verification-menu" style="max-width
 
   <div style="display: grid; gap: 1rem; margin: 2rem 0;">
     <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem;">
-      <h3 style="margin-top: 0;">RecallRadar Match API — $0.10 / call</h3>
+      <h3 style="margin-top: 0;">RecallRadar Match API — $0.01 / call</h3>
       <p>Machine-to-machine x402 screening across 54,000+ normalized CPSC, FDA & Health Canada recall records. Settle via Base USDC.</p>
     </div>
     <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem;">
@@ -95,9 +95,9 @@ const SKUS = [
 
   // Machine SKUs (x402 on Base)
 
-  { id: "recallguard-feed", price: "$0.05 USDC", buyer: "machine", payment: "x402", status: "live", category: "recallguard", desc: "Continuous CPSC & FDA recall feed sync. Settle via HTTP 402 on Base." },
+  { id: "recallguard-feed", price: "$0.005 USDC", buyer: "machine", payment: "x402", status: "live", category: "recallguard", desc: "Continuous CPSC & FDA recall feed sync. Settle via HTTP 402 on Base." },
 
-  { id: "recallguard-match", price: "$0.10 USDC", buyer: "machine", payment: "x402", status: "live", category: "recallguard", desc: "Machine-native recall screening. Settle directly inside HTTP 402 request on Base." },
+  { id: "recallguard-match", price: "$0.01 USDC", buyer: "machine", payment: "x402", status: "live", category: "recallguard", desc: "Machine-native recall screening. Settle directly inside HTTP 402 request on Base." },
 
   { id: "trial-onramp", price: "Free (1,000 credits)", buyer: "machine", payment: "Trial Token", status: "live", category: "utility", desc: "Provisioned via /api/v1/trial/verify. Pre-funded key for developer testing." },
 
@@ -111,9 +111,9 @@ const ENDPOINTS = [
 
   { method: "GET", path: "/openapi.json", auth: "None", price: "Free", desc: "Spec on recallguard-api.vercel.app. Docs: recallguard-docs.vercel.app" },
 
-  { method: "GET", path: "/api/v1/feed", auth: "x402", price: "$0.05 USDC", desc: "HTTP 402. Network string base. Settled via Base USDC." },
+  { method: "GET", path: "/api/v1/feed", auth: "x402", price: "$0.005 USDC", desc: "HTTP 402. Network string base. Settled via Base USDC." },
 
-  { method: "POST", path: "/api/v1/match", auth: "x402", price: "$0.10 USDC", desc: "HTTP 402. Settle on Base USDC via x402." },
+  { method: "POST", path: "/api/v1/match", auth: "x402", price: "$0.01 USDC", desc: "HTTP 402. Settle on Base USDC via x402." },
 
 ];
 
@@ -166,7 +166,7 @@ export default function Home() {
 
             <span className="text-[#F4F1EA] font-semibold">Agent Endpoints:</span>
 
-            <span>RecallGuard x402 on Base (feed $0.05, match $0.10 USDC) · Health endpoint is free</span>
+            <span>RecallGuard x402 on Base (feed $0.005, match $0.01 USDC) · Health endpoint is free</span>
 
           </div>
 
@@ -294,7 +294,7 @@ export default function Home() {
 
               <p className="text-[#8C92A4] text-lg sm:text-xl max-w-xl font-sans leading-relaxed border-l-2 border-[#00B5E2] pl-4">
 
-                Screen your inventory CSV against 54,000+ normalized CPSC, FDA & Health Canada recall records with an instant Signed Recall Match Report (PDF + CSV) ($30 USD), or query machine-to-machine via HTTP 402 on Base ($0.10 USDC).
+                Screen your inventory CSV against 54,000+ normalized CPSC, FDA & Health Canada recall records with an instant Signed Recall Match Report (PDF + CSV) ($30 USD), or query machine-to-machine via HTTP 402 on Base ($0.01 USDC).
 
               </p>
 
@@ -420,7 +420,7 @@ export default function Home() {
 
                     <div className="text-[#FF7B00] font-medium">Unpaid calls return 402</div>
 
-                    <div className="text-[#8C92A4] text-xs">Feed $0.05 and match $0.10. Network string is base. Asset is official Base USDC.</div>
+                    <div className="text-[#8C92A4] text-xs">Feed $0.005 and match $0.01. Network string is base. Asset is official Base USDC.</div>
 
                   </div>
 

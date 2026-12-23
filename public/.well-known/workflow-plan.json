@@ -36,16 +36,16 @@
         "tiers": [
           {
             "sku": "recallguard-feed",
-            "price_micro_usd": 50000,
-            "display_price": "$0.05 USDC",
+            "price_micro_usd": 5000,
+            "display_price": "$0.005 USDC",
             "rail": "x402_base",
             "endpoint": "https://recallguard-api.vercel.app/api/v1/feed",
             "status": "live"
           },
           {
             "sku": "recallguard-match",
-            "price_micro_usd": 100000,
-            "display_price": "$0.10 USDC",
+            "price_micro_usd": 10000,
+            "display_price": "$0.01 USDC",
             "rail": "x402_base",
             "endpoint": "https://recallguard-api.vercel.app/api/v1/match",
             "status": "live"

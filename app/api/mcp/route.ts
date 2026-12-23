@@ -330,8 +330,8 @@ export async function GET(req: Request) {
     pricing: {
       guard_call_usd: 0.0,
       vin_decode_call_usd: 0.03,
-      feed_call_usd: 0.05,
-      match_call_usd: 0.10,
+      feed_call_usd: 0.005,
+      match_call_usd: 0.01,
       manifest_certificate_usd: 30.0,
       merchant_shield_cad_mo: 99.0,
       command_center_yearly_usd: 2400.0,
@@ -458,8 +458,8 @@ export async function POST(req: Request) {
             pricing: {
               free_guard_usd: 0.0,
               x402_vin_decode_usd: 0.03,
-              x402_feed_usd: 0.05,
-              x402_match_usd: 0.10,
+              x402_feed_usd: 0.005,
+              x402_match_usd: 0.01,
               signed_manifest_report_usd: 30.0,
               merchant_shield_cad_mo: 99.0,
               enterprise_data_license_yearly_usd: 2400.0,

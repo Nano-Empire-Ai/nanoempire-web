@@ -27,7 +27,7 @@ export default function DoorB() {
             </div>
             <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800 text-left">
               <h3 className="text-lg font-semibold text-white mb-2">RecallGuard Match API</h3>
-              <p className="text-slate-400 mb-4">$0.10 USDC — x402 on Base</p>
+              <p className="text-slate-400 mb-4">$0.01 USDC — x402 on Base</p>
               <ul className="text-sm text-slate-400 space-y-1 mb-4">
                 <li>• Machine-native HTTP 402 paywall</li>
                 <li>• Micro-settlement in USDC on Base</li>

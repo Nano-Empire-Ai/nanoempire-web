@@ -16,11 +16,10 @@ Sovereign web gateway, machine-readable discovery surface (`A2A` / `PAP` / `MCP`
 
 RecallGuard (com.nanoempireai/recallguard) is listed on the [Glama MCP Directory](https://glama.ai/mcp/connectors/com.nanoempireai/recallguard) and the Official MCP Registry (1.1.4). Before connecting from your agent, you can:
 
-- Browse all 9 live Streamable HTTP MCP tools (https://www.nanoempireai.com/api/mcp) and inspect the TDQS quality score on [Glama](https://glama.ai/mcp/connectors/com.nanoempireai/recallguard)
+- Browse all 10 live Streamable HTTP MCP tools (https://www.nanoempireai.com/api/mcp) and inspect the TDQS quality score on [Glama](https://glama.ai/mcp/connectors/com.nanoempireai/recallguard)
 - Test the server online with [MCP Inspector](https://glama.ai/mcp/inspector)
 - Inspect live x402 v2 payment schemas and endpoints on **x402scan**:
-  - [RecallGuard API (
-ecallguard.nanoempireai.com)](https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80) — $0.00 Guard, $0.05 Feed, $0.10 Match
+  - [RecallGuard API (recallguard.nanoempireai.com)](https://www.x402scan.com/server/28bb7562-ea9e-4f4c-ae98-f4c2f4704f80) — $0.00 Guard, $0.005 Feed, $0.01 Match
   - [Nano Empire Unified API (www.nanoempireai.com)](https://www.x402scan.com/server/91ac07e3-1a24-407a-b0f0-6afd50259881) — includes $0.03 VIN Decode + NHTSA safety campaigns
 - Browse auto-generated **Poncho** agent storefronts: [recallguard.nanoempireai.com](https://tryponcho.com/m/recallguard.nanoempireai.com) | [www.nanoempireai.com](https://tryponcho.com/m/www.nanoempireai.com)
 
@@ -78,8 +77,8 @@ npm run dev
 | Endpoint | Method | Price (USDC) | Base Units (6 dec) | Status |
 |----------|--------|--------------|--------------------|--------|
 | `https://recallguard.nanoempireai.com/api/v1/health` | `GET` | **Free** | `0` | **LIVE** (`54,000+` records) |
-| `https://recallguard.nanoempireai.com/api/v1/feed` | `GET` | **$0.05 USDC** | `50000` | **LIVE** (HTTP 402 active) |
-| `https://recallguard.nanoempireai.com/api/v1/match` | `POST` | **$0.10 USDC** | `100000` | **LIVE** (HTTP 402 active) |
+| `https://recallguard.nanoempireai.com/api/v1/feed` | `GET` | **$0.005 USDC** | `5000` | **LIVE** (HTTP 402 active) |
+| `https://recallguard.nanoempireai.com/api/v1/match` | `POST` | **$0.01 USDC** | `10000` | **LIVE** (HTTP 402 active) |
 
 ### Rail B — Human / Enterprise Checkout (Stripe Live)
 
