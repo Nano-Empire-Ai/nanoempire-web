@@ -20,19 +20,39 @@ import {
 import { VIN_BAZAAR, VIN_DESCRIPTION, enrichResource, withBazaarDiscovery } from '@/lib/bazaar-discovery';
 import { extractTraceContext, traceLogFields, type TraceContext } from '@/lib/traceparent';
 
+const VIN_CORS_ALLOW_HEADERS =
+  'Content-Type, X-PAYMENT, PAYMENT-SIGNATURE, Access-Control-Expose-Headers, traceparent';
+const VIN_CORS_EXPOSE_HEADERS =
+  'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Trace-Id';
+
 function withTraceHeader(res: NextResponse, trace: TraceContext | null): NextResponse {
+  res.headers.set('Access-Control-Allow-Origin', '*');
+  res.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.headers.set('Access-Control-Allow-Headers', VIN_CORS_ALLOW_HEADERS);
+  const existingExpose = res.headers.get('Access-Control-Expose-Headers');
+  if (existingExpose) {
+    if (!existingExpose.toLowerCase().includes('x-trace-id')) {
+      res.headers.set('Access-Control-Expose-Headers', `${existingExpose}, X-Trace-Id`);
+    }
+  } else {
+    res.headers.set('Access-Control-Expose-Headers', VIN_CORS_EXPOSE_HEADERS);
+  }
   if (trace) {
     res.headers.set('X-Trace-Id', trace.trace_id);
-    const existingExpose = res.headers.get('Access-Control-Expose-Headers');
-    if (existingExpose) {
-      if (!existingExpose.toLowerCase().includes('x-trace-id')) {
-        res.headers.set('Access-Control-Expose-Headers', `${existingExpose}, X-Trace-Id`);
-      }
-    } else {
-      res.headers.set('Access-Control-Expose-Headers', 'PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Trace-Id');
-    }
   }
   return res;
+}
+
+export async function OPTIONS() {
+  return new NextResponse(null, {
+    status: 204,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': VIN_CORS_ALLOW_HEADERS,
+      'Access-Control-Expose-Headers': VIN_CORS_EXPOSE_HEADERS,
+    },
+  });
 }
 
 function logVinCaller(

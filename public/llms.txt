@@ -2,10 +2,11 @@
 
 > Non-custodial pre-action & Proof-of-Delivery verification oracles for autonomous agents: ERC-8004 Validation Oracle & A2A-ESCROW-RFC-v0.1 Deliverable Verification Gate (/verify, /api/verify-deliverable, offline-verifiable Ed25519 X-Agent-Proof JWS anchored to /.well-known/jwks.json), machine-payable US & Canadian product-recall data (RecallGuard, paid per call in USDC on Base via x402), cryptographic SkillProof Trust Manifests, and BidShield pre-action compliance gates.
 
-Updated: 2026-12-22
+Updated: 2026-12-23
 
 Contact: rob@nanoempireai.com
 Interactive Verification Playground: https://www.nanoempireai.com/verify
+A2A JSON-RPC 2.0 Agent Endpoint (message/send, SendMessage): https://www.nanoempireai.com/api/a2a
 Offline Verification Public Keys (RFC 8037 JWKS): https://www.nanoempireai.com/.well-known/jwks.json
 Machine Skill Spec (RecallGuard): https://www.nanoempireai.com/skills/recallguard.md
 Machine & Voice Skill Spec (Deliverable Verify Oracle): https://www.nanoempireai.com/skills/verify.md
