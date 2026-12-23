@@ -448,8 +448,16 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    const vehicleLabel = [decoded.ModelYear || modelyear, decoded.Make, decoded.Model].filter(Boolean).join(' ') || 'Vehicle';
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const spokenSummary =
+      campaigns.length > 0
+        ? `${vehicleLabel}. ${campaigns.length} recall campaign${campaigns.length === 1 ? '' : 's'} on record with NHTSA. Check open status by VIN.`
+        : `${vehicleLabel}. No recall campaigns on record in NHTSA data as of ${todayStr}. Not a safety clearance.`;
+
     const response = NextResponse.json({
       vin: normalizedVin,
+      spoken_summary: spokenSummary,
       decoded,
       recall_campaigns: campaigns,
       campaign_count: campaigns.length,
@@ -496,7 +504,7 @@ export async function GET(req: NextRequest) {
       'X-402-Receipt': 'base64-encoded Stripe PaymentIntent receipt (metadata.service = vin-decode)',
       traceparent: 'optional W3C traceparent header (parsed trace_id echoed via X-Trace-Id)',
     },
-    response_fields: ['vin', 'decoded', 'recall_campaigns', 'campaign_count', 'cached'],
+    response_fields: ['vin', 'spoken_summary', 'decoded', 'recall_campaigns', 'campaign_count', 'cached'],
   });
   logVinCaller(req, trace, res.status, 'descriptor', startedAt);
   return withTraceHeader(res, trace);

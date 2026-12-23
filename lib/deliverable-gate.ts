@@ -13,6 +13,7 @@ export interface DeliverableGateInput {
   spec_clauses: string[] | string;
   deliverable_text: string;
   policy_checks?: DeliverablePolicyChecks;
+  escrow_id?: string;
 }
 
 export interface ClauseEvaluation {
@@ -35,6 +36,7 @@ export interface DeliverableGateResult {
   reasons: string[];
   spoken_summary: string;
   verdict: 'PASS' | 'CONDITIONAL_REVIEW' | 'FAIL_DISPUTED';
+  escrow_id?: string;
   coverage_score: number;
   clauses_total: number;
   clauses_satisfied: number;
@@ -222,12 +224,35 @@ export function evaluateDeliverable(input: DeliverableGateInput): DeliverableGat
       .map((c) => `[PARTIAL_CLAUSE] ${c.clause_id}: ${c.clause} (missing: ${c.missing_tokens.join(', ')})`),
   ];
 
-  const spoken_summary =
-    verdict === 'PASS'
-      ? `Passed. All ${clauses.length} spec clauses satisfied with zero policy violations and a verified receipt.`
-      : verdict === 'FAIL_DISPUTED'
-        ? `Failed. ${policy_violations.length} policy violation${policy_violations.length === 1 ? '' : 's'} and ${clauses_missing} missing clause${clauses_missing === 1 ? '' : 's'} detected. Do not release funds.`
-        : `Review required. ${clauses_partial} partial clause${clauses_partial === 1 ? '' : 's'} and ${policy_violations.length} warning${policy_violations.length === 1 ? '' : 's'} need human confirmation.`;
+  const violationLabels: Record<PolicyViolation['code'], string> = {
+    PII_LEAK: 'PII leak',
+    SECRET_LEAK: 'secret leak',
+    BUDGET_CEILING_EXCEEDED: 'budget ceiling exceeded',
+    FORBIDDEN_TERM: 'forbidden term',
+    MISSING_REQUIRED_TERM: 'missing required term',
+  };
+  const uniqueViolations = [...new Set(policy_violations.map((v) => violationLabels[v.code]))];
+  const vText = uniqueViolations.join(' and ');
+  const mText = `${clauses_missing} required clause${clauses_missing === 1 ? '' : 's'} missing`;
+
+  let spoken_summary: string;
+  if (verdict === 'PASS') {
+    spoken_summary = `Passed. All ${clauses.length} spec clauses satisfied with zero policy violations and a verified receipt.`;
+  } else if (verdict === 'FAIL_DISPUTED') {
+    if (uniqueViolations.length > 0 && clauses_missing > 0) {
+      spoken_summary = `Failed. ${vText}; ${mText}. Do not release funds.`;
+    } else if (uniqueViolations.length > 0) {
+      spoken_summary = `Failed. ${vText}. Do not release funds.`;
+    } else {
+      spoken_summary = `Failed. ${mText}; no policy violations. Do not release funds.`;
+    }
+  } else {
+    spoken_summary = `Review required. ${clauses_partial} partial clause${clauses_partial === 1 ? '' : 's'} need human confirmation before release.`;
+  }
+
+  const cleanEscrowId = typeof input.escrow_id === 'string' && input.escrow_id.trim()
+    ? input.escrow_id.trim().slice(0, 128)
+    : undefined;
 
   const spec_sha256 = sha256(JSON.stringify(clauses));
   const deliverable_sha256 = sha256(deliverable);
@@ -238,6 +263,7 @@ export function evaluateDeliverable(input: DeliverableGateInput): DeliverableGat
       spec_sha256,
       deliverable_sha256,
       policy_violations: policy_violations.map((v) => v.code),
+      ...(cleanEscrowId ? { escrow_id: cleanEscrowId } : {}),
     }),
   );
 
@@ -246,6 +272,7 @@ export function evaluateDeliverable(input: DeliverableGateInput): DeliverableGat
     reasons,
     spoken_summary,
     verdict,
+    ...(cleanEscrowId ? { escrow_id: cleanEscrowId } : {}),
     coverage_score,
     clauses_total: clauses.length,
     clauses_satisfied,

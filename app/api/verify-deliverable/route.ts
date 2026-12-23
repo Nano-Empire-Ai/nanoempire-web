@@ -74,7 +74,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const startedAt = Date.now();
   const trace = extractTraceContext(req);
-  let body: Partial<DeliverableGateInput>;
+  let body: Partial<DeliverableGateInput> & { escrowId?: string };
   try {
     body = await req.json();
   } catch {
@@ -100,10 +100,17 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const rawEscrowId = typeof body.escrow_id === 'string'
+    ? body.escrow_id
+    : typeof body.escrowId === 'string'
+      ? body.escrowId
+      : undefined;
+
   const result = evaluateDeliverable({
     spec_clauses: body.spec_clauses,
     deliverable_text: body.deliverable_text,
     policy_checks: body.policy_checks,
+    escrow_id: rawEscrowId,
   });
 
   const pinBytes = Buffer.from(JSON.stringify(result.content_pins), 'utf8');
@@ -120,6 +127,7 @@ export async function POST(req: NextRequest) {
     verdict_sha256: result.content_pins.verdict_sha256,
     reasons_count: result.reasons.length,
     non_custodial: true,
+    ...(result.escrow_id ? { escrow_id: result.escrow_id } : {}),
     ...(trace ? { trace_id: trace.trace_id } : {}),
   });
 

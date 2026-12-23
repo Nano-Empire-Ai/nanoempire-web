@@ -32,6 +32,8 @@ test('2. Missing mandatory clause triggers FAIL_DISPUTED with exact missing_clau
   });
   assert.equal(res.verdict, 'FAIL_DISPUTED');
   assert.equal(res.pass, false);
+  assert.ok(!res.spoken_summary.includes('0 policy violations'));
+  assert.ok(res.spoken_summary.includes('1 required clause missing'));
   assert.ok(res.reasons.some((r) => r.includes('MISSING_CLAUSE') && r.includes('SPEC-02')));
   assert.equal(res.clauses_missing, 1);
   assert.ok(res.missing_clauses[0].includes('SPEC-02'));
@@ -58,6 +60,7 @@ test('4. PII leak when block_pii=true triggers FATAL PII_LEAK', () => {
   });
   assert.equal(res.verdict, 'FAIL_DISPUTED');
   assert.equal(res.pass, false);
+  assert.ok(res.spoken_summary.includes('PII leak'));
   assert.ok(res.reasons.some((r) => r.includes('PII_LEAK')));
   assert.ok(res.policy_violations.some((v) => v.code === 'PII_LEAK'));
 });
@@ -85,4 +88,19 @@ test('6. Content pinning is deterministic and changes if deliverable text is tam
   });
   assert.equal(base.content_pins.spec_sha256, tampered.content_pins.spec_sha256);
   assert.notEqual(base.content_pins.deliverable_sha256, tampered.content_pins.deliverable_sha256);
+});
+
+test('7. escrow_id binds verdict_sha256 to prevent cross-escrow receipt replay', () => {
+  const e1 = evaluateDeliverable({
+    spec_clauses: ['Deliver CSV export'],
+    deliverable_text: 'Delivered CSV export with 100 rows.',
+    escrow_id: 'esc-101',
+  });
+  const e2 = evaluateDeliverable({
+    spec_clauses: ['Deliver CSV export'],
+    deliverable_text: 'Delivered CSV export with 100 rows.',
+    escrow_id: 'esc-102',
+  });
+  assert.equal(e1.escrow_id, 'esc-101');
+  assert.notEqual(e1.content_pins.verdict_sha256, e2.content_pins.verdict_sha256);
 });
