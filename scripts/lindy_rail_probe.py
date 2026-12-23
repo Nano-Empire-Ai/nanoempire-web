@@ -46,18 +46,18 @@ def probe_http(url: str, method: str = "GET", body=None, follow: bool = False):
 def run_probes():
     checks = {}
 
-    # 1. Feed ($0.05 x402 -> HTTP 402 + 50000)
+    # 1. Feed ($0.005 x402 -> HTTP 402 + 5000)
     st, ms, body = probe_http("https://recallguard-api.vercel.app/api/v1/feed", "GET")
-    ok = st == 402 and '"50000"' in body
+    ok = st == 402 and '"5000"' in body
     checks["feed"] = {"url": "https://recallguard-api.vercel.app/api/v1/feed", "status": st, "ms": ms, "pass": ok}
 
-    # 2. Match ($0.10 x402 -> HTTP 402 + 100000)
+    # 2. Match ($0.01 x402 -> HTTP 402 + 10000)
     st, ms, body = probe_http(
         "https://recallguard-api.vercel.app/api/v1/match",
         "POST",
         {"items": [{"name": "Snuga Swing", "brand": "Fisher-Price"}]},
     )
-    ok = st == 402 and '"100000"' in body
+    ok = st == 402 and '"10000"' in body
     checks["match"] = {"url": "https://recallguard-api.vercel.app/api/v1/match", "status": st, "ms": ms, "pass": ok}
 
     # 3. Guard (free -> HTTP 200 + BLOCK_OR_UNLOCK)

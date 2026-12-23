@@ -3,6 +3,11 @@
   "description": "Non-custodial pre-action & Proof-of-Delivery verification oracles for autonomous agents: ERC-8004 Validation Oracle & A2A-ESCROW-RFC-v0.1 Deliverable Verification Gate (/api/verify-deliverable, offline-verifiable Ed25519 X-Agent-Proof JWS via /.well-known/jwks.json), machine-payable US & Canadian product-recall data (RecallGuard, x402 on Base), cryptographic SkillProof Ed25519 Trust Manifests, and BidShield pre-action compliance gates.",
   "supportedInterfaces": [
     {
+      "url": "https://www.nanoempireai.com/api/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
       "url": "https://www.nanoempireai.com/api/verify-deliverable",
       "protocolBinding": "HTTP+JSON",
       "protocolVersion": "1.0"
@@ -47,7 +52,7 @@
     "organization": "Nano Empire AI",
     "url": "https://www.nanoempireai.com"
   },
-  "version": "1.8.0",
+  "version": "1.9.0",
   "documentationUrl": "https://www.nanoempireai.com/llms.txt",
   "capabilities": {
     "streaming": false,
@@ -492,7 +497,8 @@
     }
   ],
   "schema_version": "a2a-1.0",
-  "url": "https://www.nanoempireai.com",
+  "url": "https://www.nanoempireai.com/api/a2a",
+  "a2a_endpoint": "https://www.nanoempireai.com/api/a2a",
   "mcp_endpoint": "https://www.nanoempireai.com/api/mcp",
   "jwks_uri": "https://www.nanoempireai.com/.well-known/jwks.json",
   "public_key_uri": "https://www.nanoempireai.com/.well-known/skillproof-pubkey.json",
