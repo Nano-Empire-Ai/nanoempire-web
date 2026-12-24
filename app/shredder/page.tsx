@@ -59,7 +59,7 @@ const SAMPLE_ADDENDUM = `Addendum 1 — Schedule Update
 The Contractor shall submit monthly progress reports within 5 business days of month end.`;
 
 const STRIPE_PILOT_URL =
-  process.env.NEXT_PUBLIC_DELIVERABLE_GATE_STRIPE_URL || 'https://www.nanoempireai.com/bidshield';
+  process.env.NEXT_PUBLIC_BIDSHIELD_PILOT_STRIPE_URL || 'https://buy.stripe.com/00weVec6g7v9eOLbocfAc0v';
 
 export default function ShredderPlaygroundPage() {
   const [solicitationId, setSolicitationId] = useState('PW-26-0118');
@@ -251,7 +251,7 @@ export default function ShredderPlaygroundPage() {
                 href={STRIPE_PILOT_URL}
                 className="block w-full text-center rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-medium py-2 text-xs transition"
               >
-                Get Metered API Key — $299 Pilot / $999/mo Retainer
+                Get Metered API Key — $299 CAD Pilot / $999 USD/mo Retainer
               </a>
               <p className="text-[11px] text-slate-400">
                 Also live as MCP Tool #11 (<code className="text-slate-300">bidshield_shred_rfp_matrix</code>) at{' '}

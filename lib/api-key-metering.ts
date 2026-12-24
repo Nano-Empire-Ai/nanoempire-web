@@ -148,7 +148,7 @@ export function meterRequest(
   const upgradeUrl =
     options?.upgradeUrl ||
     process.env.NEXT_PUBLIC_DELIVERABLE_GATE_STRIPE_URL ||
-    'https://www.nanoempireai.com/verify#founding-pilot';
+    'https://buy.stripe.com/aFa00kfisdTx6iffEsfAc0N';
 
   const rawKey = extractApiKeyFromRequest(req);
 

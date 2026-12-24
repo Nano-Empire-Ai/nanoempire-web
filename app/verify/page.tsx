@@ -139,7 +139,7 @@ const PRESETS = [
 
 const CHECKOUT_CTA_URL =
   process.env.NEXT_PUBLIC_DELIVERABLE_GATE_STRIPE_URL ||
-  'mailto:rob@nanoempireai.com?subject=Deliverable%20Gate%20%24299%2Fmo%20Founding%20Pilot&body=Hi%20Robert%2C%20I%20tested%20nanoempireai.com%2Fverify%20and%20want%20to%20run%20a%20real%20deliverable%20through%20the%20%24299%2Fmo%20Founding%20Pilot.';
+  'https://buy.stripe.com/aFa00kfisdTx6iffEsfAc0N';
 
 const MCP_SNIPPET = JSON.stringify(
   {
@@ -534,7 +534,7 @@ export default function VerifyDeliverablePage() {
 
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4">
               <div className="space-y-1">
-                <div className="text-sm font-semibold text-white">Deploy the Full Gate for Your Engineering Team — $299/mo Founding Pilot</div>
+                <div className="text-sm font-semibold text-white">Deploy the Full Gate for Your Engineering Team — $299/mo CAD Founding Pilot</div>
                 <div className="text-xs text-slate-300">
                   Custom vertical rule packs, Ed25519-attested MCP receipts, and audit-ready exports. 100% non-custodial.
                 </div>
@@ -545,7 +545,7 @@ export default function VerifyDeliverablePage() {
                 rel={CHECKOUT_CTA_URL.startsWith('http') ? 'noopener noreferrer' : undefined}
                 className="rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition whitespace-nowrap"
               >
-                Start $299/mo Founding Pilot →
+                Start $299/mo CAD Founding Pilot →
               </a>
             </div>
             <p className="text-xs text-slate-500">{result.non_custodial_notice}</p>
@@ -577,7 +577,7 @@ export default function VerifyDeliverablePage() {
           <div>REST Endpoint: <span className="text-emerald-300">POST https://www.nanoempireai.com/api/verify-deliverable</span></div>
           <div>Offline JWKS:  <a href="/.well-known/jwks.json" className="text-sky-300 underline">https://www.nanoempireai.com/.well-known/jwks.json</a> (<span className="text-slate-300">RFC 8037 Ed25519</span>)</div>
           <div>MCP Tool #10:  <span className="text-emerald-300">deliverable_verify_gate</span> on <span className="text-emerald-300">https://www.nanoempireai.com/api/mcp</span></div>
-          <div>Custom Rule Packs &amp; Founding Pilot ($299/mo): <a href={CHECKOUT_CTA_URL} className="text-emerald-300 underline">Start Pilot</a> · <span className="text-white">rob@nanoempireai.com</span></div>
+          <div>Custom Rule Packs &amp; Founding Pilot ($299/mo CAD): <a href={CHECKOUT_CTA_URL} className="text-emerald-300 underline">Start Pilot</a> · <span className="text-white">rob@nanoempireai.com</span></div>
         </footer>
       </div>
     </main>

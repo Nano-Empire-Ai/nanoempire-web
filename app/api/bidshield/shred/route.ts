@@ -54,7 +54,8 @@ export async function GET(req: NextRequest) {
       paid_api_key: 'Pass Authorization: Bearer ne_live_... or X-API-Key: ne_live_... for up to 500 clauses/RFP, 500–25,000 shreds/day, and full 19-column CSV export.',
     },
     pricing_ladder: {
-      pilot_one_time_usd: 299,
+      pilot_one_time_cad: 299,
+      pilot_checkout_url: 'https://buy.stripe.com/00weVec6g7v9eOLbocfAc0v',
       standard_matrix_usd: 499,
       monthly_api_retainer_usd: 999,
       contact: 'rob@nanoempireai.com',
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
   const startedAt = Date.now();
   const trace = extractTraceContext(req);
   const meter = meterRequest(req, 'shred', {
-    upgradeUrl: 'https://www.nanoempireai.com/bidshield',
+    upgradeUrl: 'https://buy.stripe.com/00weVec6g7v9eOLbocfAc0v',
   });
 
   if (!meter.ok) {
