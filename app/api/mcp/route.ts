@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { JWKS_URI, signAttestation, signCompactJws } from '@/lib/attestation';
 import { evaluateDeliverable } from '@/lib/deliverable-gate';
+import { shredRfpDocument } from '@/lib/rfp-shredder';
 import {
   attachTraceMeta,
   extractTraceContext,
@@ -219,6 +220,22 @@ const MCP_TOOLS = [
         quoted_amount_usd: { type: 'number', description: 'Optional invoiced/quoted amount in USD to check against max_budget_usd' },
       },
       required: ['spec_clauses', 'deliverable_text'],
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'bidshield_shred_rfp_matrix',
+    description:
+      'SUPPORTS: Deterministic RFP / SOW / PWS Compliance Shredder extracting every mandatory (shall/must/doit) and rated requirement into a 19-column compliance matrix + Excel-safe RFC 4180 CSV with bidirectional negation filtering, fatal disqualifier tagging, and pinned Ed25519 X-Agent-Proof JWS. USAGE GUIDELINES: Call when an agent or procurement team needs to shred raw solicitation text (and optional addenda) into structured compliance rows; pass `solicitation_text` (required). Sandbox returns up to 15 clauses; pass a metered `ne_live_...` key to POST https://www.nanoempireai.com/api/bidshield/shred for up to 500 clauses + CSV download. EXCLUDES: Does not submit bids or replace licensed legal counsel.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        solicitation_text: { type: 'string', description: 'Required raw RFP / SOW / PWS text to shred into compliance requirements' },
+        addenda_text: { type: 'string', description: 'Optional solicitation addendum text to merge and tag as addendum overrides' },
+        solicitation_id: { type: 'string', description: 'Optional tender or solicitation reference ID (e.g. PW-26-0118)' },
+        naics_code: { type: 'string', description: 'Optional NAICS code (e.g. 541512)' },
+      },
+      required: ['solicitation_text'],
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -764,6 +781,65 @@ export async function POST(req: Request) {
           trace,
           startedAt,
           verdict: result.verdict,
+        });
+      }
+
+      if (toolName === 'bidshield_shred_rfp_matrix') {
+        const solicitationText = String(args.solicitation_text || '').trim();
+        if (!solicitationText) {
+          return mcpToolResponse({
+            req,
+            jsonrpc,
+            id,
+            toolName,
+            payload: { error: 'solicitation_text is required' },
+            trace,
+            startedAt,
+            verdict: 'INVALID_INPUT',
+          });
+        }
+        const shredded = shredRfpDocument({
+          solicitation_text: solicitationText,
+          addenda_text: typeof args.addenda_text === 'string' ? args.addenda_text : undefined,
+          solicitation_id: typeof args.solicitation_id === 'string' ? args.solicitation_id : undefined,
+          naics_code: typeof args.naics_code === 'string' ? args.naics_code : undefined,
+          max_clauses: 15,
+        });
+        const pinBytes = Buffer.from(
+          JSON.stringify({
+            solicitation_id: shredded.solicitation_id,
+            matrix_sha256: shredded.matrix_sha256,
+            total: shredded.summary.total_requirements_detected,
+          }),
+          'utf8',
+        );
+        const proof = signCompactJws({
+          iss: 'https://www.nanoempireai.com',
+          sub: 'bidshield_shred_rfp_matrix',
+          iat: Math.floor(Date.now() / 1000),
+          solicitation_id: shredded.solicitation_id,
+          matrix_sha256: shredded.matrix_sha256,
+          total_requirements: shredded.summary.total_requirements_detected,
+          fatal_traps: shredded.summary.fatal_traps_count,
+          non_custodial: true,
+          ...(trace ? { trace_id: trace.trace_id } : {}),
+        });
+        return mcpToolResponse({
+          req,
+          jsonrpc,
+          id,
+          toolName,
+          payload: {
+            ...shredded,
+            rest_endpoint: 'POST https://www.nanoempireai.com/api/bidshield/shred',
+            csv_download_hint: 'POST https://www.nanoempireai.com/api/bidshield/shred?format=csv',
+            jwks_uri: JWKS_URI,
+            attestation: signAttestation(pinBytes),
+            proof_jws: proof.jws,
+          },
+          trace,
+          startedAt,
+          verdict: shredded.summary.fatal_traps_count > 0 ? 'FATAL_TRAPS_DETECTED' : 'SHREDDED_CLEAN',
         });
       }
 

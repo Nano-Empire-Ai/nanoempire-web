@@ -60,8 +60,11 @@ Autonomous MCP Install Guide: https://www.nanoempireai.com/llms-install.md
 - Deliverable & Spec Verification Oracle (FREE sandbox, ERC-8004 Validation Oracle & A2A-ESCROW-RFC-v0.1 Section 5 native): POST https://www.nanoempireai.com/api/verify-deliverable (Interactive Playground: https://www.nanoempireai.com/verify)
   Input: {"spec_clauses":["string"],"deliverable_text":"string","policy_checks":{"block_pii":true,"block_secrets":true,"max_budget_usd":500,"quoted_amount_usd":450}}
   Output: {"pass":true,"reasons":[],"verdict":"PASS","coverage_score":100,"content_pins":{"spec_sha256":"...","deliverable_sha256":"...","verdict_sha256":"..."},"attestation":{"algorithm":"Ed25519","kid":"nanoempire-oracle-2026-12-534e2329","key_binding":"pinned_published","jwks_uri":"https://www.nanoempireai.com/.well-known/jwks.json"},"proof_jws":"<RFC 8037 EdDSA compact JWS>"} + `X-Agent-Proof` header.
-- Streamable HTTP MCP Server (10 live tools, v1.1.6): POST https://www.nanoempireai.com/api/mcp
-  Tools: `recallradar_check_product`, `recallguard_vin_decode`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`, `deliverable_verify_gate`
+- BidShield Hosted RFP Compliance Shredder API (FREE metered sandbox 5 shreds/day up to 15 clauses; metered `ne_live_...` subscription API key up to 500 clauses + Excel-safe 19-column CSV via `?format=csv`): POST https://www.nanoempireai.com/api/bidshield/shred
+  Input: {"solicitation_id":"PW-26-0118","solicitation_text":"Section 3.1 ...","addenda_text":"Optional addendum ..."}
+  Output: 19-column compliance matrix JSON + RFC 4180 CSV + `matrix_sha256` + Ed25519 `X-Agent-Proof` JWS + deterministic `spoken_summary`.
+- Streamable HTTP MCP Server (11 live tools, v1.1.6): POST https://www.nanoempireai.com/api/mcp
+  Tools: `recallradar_check_product`, `recallguard_vin_decode`, `recallradar_audit_manifest_info`, `skillproof_verify_repo`, `bidshield_triage_info`, `bidshield_evaluate_solicitation_gate`, `bidshield_shred_rfp_matrix`, `astryx_compose_proof_ui`, `jev_causal_entropy_router`, `vcil_compliance_graph_verify`, `deliverable_verify_gate`
 - Verified Compliance Intelligence Layer (VCIL Compliance Graph & Delta API): GET / POST https://www.nanoempireai.com/api/vcil
   Unifies 54,000+ recalls, 800+ live federal tenders, and 70+ pre-audited MCP repos into cryptographically signed Entity -> Obligation -> Risk -> Evidence compliance edges.
 - SkillProof Pre-Audit Status & Ed25519 Verification Gate (free JSON): GET https://www.nanoempireai.com/api/skillproof/status?repo=owner/repo

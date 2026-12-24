@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { evaluateDeliverable, type DeliverableGateInput } from '@/lib/deliverable-gate';
+import { attachMeteringHeaders, meterRequest } from '@/lib/api-key-metering';
 import { extractTraceContext, traceLogFields, type TraceContext } from '@/lib/traceparent';
 import { JWKS_URI, signAttestation, signCompactJws } from '@/lib/attestation';
 
@@ -11,15 +12,17 @@ function attachHeaders(
 ): NextResponse {
   res.headers.set('Access-Control-Allow-Origin', '*');
   res.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.headers.set('Access-Control-Allow-Headers', 'Content-Type, traceparent');
-  const expose = ['X-Deliverable-Verdict-SHA256', 'X-Agent-Proof'];
+  res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key, traceparent');
+  const expose = new Set(['X-Deliverable-Verdict-SHA256', 'X-Agent-Proof']);
   if (verdictSha) res.headers.set('X-Deliverable-Verdict-SHA256', verdictSha);
   if (agentProofJws) res.headers.set('X-Agent-Proof', agentProofJws);
   if (trace) {
     res.headers.set('X-Trace-Id', trace.trace_id);
-    expose.push('X-Trace-Id');
+    expose.add('X-Trace-Id');
   }
-  res.headers.set('Access-Control-Expose-Headers', expose.join(', '));
+  const existing = res.headers.get('Access-Control-Expose-Headers') || '';
+  for (const h of existing.split(',').map((s) => s.trim()).filter(Boolean)) expose.add(h);
+  res.headers.set('Access-Control-Expose-Headers', Array.from(expose).join(', '));
   return res;
 }
 
@@ -29,8 +32,9 @@ export async function OPTIONS() {
     headers: {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, traceparent',
-      'Access-Control-Expose-Headers': 'X-Deliverable-Verdict-SHA256, X-Agent-Proof, X-Trace-Id',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Key, traceparent',
+      'Access-Control-Expose-Headers':
+        'X-Deliverable-Verdict-SHA256, X-Agent-Proof, X-Trace-Id, X-Metered-Tier, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-Upgrade-Url',
     },
   });
 }
@@ -74,6 +78,22 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const startedAt = Date.now();
   const trace = extractTraceContext(req);
+  const meter = meterRequest(req, 'verify');
+  if (!meter.ok) {
+    const errRes = NextResponse.json(
+      {
+        error: meter.error,
+        metered_tier: meter.tier,
+        limit_per_day: meter.limit,
+        reset_utc: meter.reset_utc,
+        upgrade_url: meter.upgrade_url,
+        contact: 'rob@nanoempireai.com',
+      },
+      { status: meter.status },
+    );
+    return attachHeaders(attachMeteringHeaders(errRes, meter), trace);
+  }
+
   let body: Partial<DeliverableGateInput> & { escrowId?: string };
   try {
     body = await req.json();
@@ -154,10 +174,16 @@ export async function POST(req: NextRequest) {
   const res = NextResponse.json(
     {
       ...result,
+      metered: {
+        tier: meter.tier,
+        remaining_today: meter.remaining,
+        limit_per_day: meter.limit,
+        upgrade_url: meter.is_paid ? null : meter.upgrade_url,
+      },
       attestation,
       proof_jws: proof.jws,
     },
     { status: 200 },
   );
-  return attachHeaders(res, trace, result.content_pins.verdict_sha256, proof.jws);
+  return attachHeaders(attachMeteringHeaders(res, meter), trace, result.content_pins.verdict_sha256, proof.jws);
 }
