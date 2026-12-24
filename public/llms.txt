@@ -6,6 +6,7 @@ Updated: 2026-12-23
 
 Contact: rob@nanoempireai.com
 Interactive Verification Playground: https://www.nanoempireai.com/verify
+Interactive RFP Shredder Playground: https://www.nanoempireai.com/shredder
 A2A JSON-RPC 2.0 Agent Endpoint (message/send, SendMessage): https://www.nanoempireai.com/api/a2a
 Offline Verification Public Keys (RFC 8037 JWKS): https://www.nanoempireai.com/.well-known/jwks.json
 Machine Skill Spec (RecallGuard): https://www.nanoempireai.com/skills/recallguard.md

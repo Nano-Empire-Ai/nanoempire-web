@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { evaluateDeliverable, type DeliverableGateInput } from '@/lib/deliverable-gate';
+import { shredRfpDocument } from '@/lib/rfp-shredder';
 import { extractTraceContext, traceLogFields, type TraceContext } from '@/lib/traceparent';
 import { JWKS_URI, signAttestation, signCompactJws } from '@/lib/attestation';
 
@@ -133,6 +134,11 @@ export async function GET(req: NextRequest) {
         id: 'recallguard-guard',
         input_hint:
           'Send a DataPart (or JSON TextPart) with { "items": [{ "name": "...", "brand": "..." }] }',
+      },
+      {
+        id: 'bidshield-rfp-shredder',
+        input_hint:
+          'Send a DataPart (or JSON TextPart) with { "solicitation_text": "Section 3.1 ... shall ...", "solicitation_id": "PW-26-0118" }',
       },
     ],
     non_custodial: true,
@@ -321,7 +327,76 @@ export async function POST(req: NextRequest) {
     return attachHeaders(res, trace, proof.jws, result.content_pins.verdict_sha256);
   }
 
-  // Route 2: RecallGuard Free Pre-Check (items array)
+  // Route 2: BidShield RFP Compliance Shredder (solicitation_text)
+  if (data && typeof data.solicitation_text === 'string' && data.solicitation_text.trim().length > 0) {
+    const shredded = shredRfpDocument({
+      solicitation_text: data.solicitation_text,
+      addenda_text: typeof data.addenda_text === 'string' ? data.addenda_text : undefined,
+      solicitation_id: typeof data.solicitation_id === 'string' ? data.solicitation_id : undefined,
+      naics_code: typeof data.naics_code === 'string' ? data.naics_code : undefined,
+      max_clauses: 15,
+    });
+    const pinBytes = Buffer.from(
+      JSON.stringify({
+        solicitation_id: shredded.solicitation_id,
+        matrix_sha256: shredded.matrix_sha256,
+        total: shredded.summary.total_requirements_detected,
+      }),
+      'utf8',
+    );
+    const attestation = signAttestation(pinBytes);
+    const proof = signCompactJws({
+      iss: 'https://www.nanoempireai.com',
+      sub: 'a2a_bidshield_rfp_shredder',
+      iat: Math.floor(Date.now() / 1000),
+      solicitation_id: shredded.solicitation_id,
+      matrix_sha256: shredded.matrix_sha256,
+      total_requirements: shredded.summary.total_requirements_detected,
+      fatal_traps: shredded.summary.fatal_traps_count,
+      non_custodial: true,
+      ...(trace ? { trace_id: trace.trace_id } : {}),
+    });
+    const taskId = `task-shred-${shredded.matrix_sha256.slice(0, 16)}`;
+    const task = {
+      kind: 'task',
+      id: taskId,
+      contextId,
+      status: {
+        state: 'completed',
+        timestamp: nowIso,
+        message: {
+          kind: 'message',
+          messageId: `msg-${randomUUID()}`,
+          role: 'agent',
+          contextId,
+          taskId,
+          parts: [{ kind: 'text', text: shredded.spoken_summary }],
+        },
+      },
+      artifacts: [
+        {
+          artifactId: `shred-${shredded.matrix_sha256.slice(0, 12)}`,
+          name: 'bidshield-compliance-matrix',
+          description: 'Deterministic 19-column RFP compliance matrix & Excel-safe CSV with Ed25519 X-Agent-Proof JWS.',
+          parts: [
+            { kind: 'text', text: shredded.spoken_summary },
+            { kind: 'data', data: { ...shredded, attestation, proof_jws: proof.jws } },
+          ],
+        },
+      ],
+      metadata: {
+        skill: 'bidshield-rfp-shredder',
+        non_custodial: true,
+        jwks_uri: JWKS_URI,
+        matrix_sha256: shredded.matrix_sha256,
+        fatal_traps: shredded.summary.fatal_traps_count,
+      },
+    };
+    const res = NextResponse.json({ jsonrpc: '2.0', id: rpcId, result: task }, { status: 200 });
+    return attachHeaders(res, trace, proof.jws, shredded.matrix_sha256);
+  }
+
+  // Route 3: RecallGuard Free Pre-Check (items array)
   if (data && Array.isArray(data.items) && data.items.length > 0) {
     let guardPayload: Record<string, unknown>;
     try {
