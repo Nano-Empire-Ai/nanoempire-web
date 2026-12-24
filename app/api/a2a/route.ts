@@ -470,6 +470,80 @@ export async function POST(req: NextRequest) {
     return attachHeaders(res, trace, proof.jws, payloadSha);
   }
 
+  // Route 4: Paid x402 skills — quote, don't guess (A2A x402 census fix, 2026-12-24)
+  // A structured request naming a paid skill returns input-required WITH x402 v2
+  // payment terms + expected input shape, instead of generic capabilities.
+  const PAID_SKILLS: Record<string, { amount: string; price_usd: string; resource: string; method: string; input_shape: Record<string, unknown>; example: Record<string, unknown> }> = {
+    'recallguard-match': {
+      amount: '10000', price_usd: '0.01', method: 'POST',
+      resource: 'https://recallguard-api.vercel.app/api/v1/match',
+      input_shape: { product_name: 'string (or upc/gtin)', brand: 'string (optional)', upc: 'string (optional)' },
+      example: { product_name: 'Snuga Swing', brand: 'Fisher-Price' },
+    },
+    'recallguard-feed': {
+      amount: '5000', price_usd: '0.005', method: 'GET',
+      resource: 'https://recallguard-api.vercel.app/api/v1/feed',
+      input_shape: { since: 'ISO date (optional)', limit: 'number (optional)' },
+      example: { limit: 10 },
+    },
+    'recallguard-vin-decode': {
+      amount: '30000', price_usd: '0.03', method: 'POST',
+      resource: 'https://www.nanoempireai.com/api/vin/decode',
+      input_shape: { vin: '17-character VIN string' },
+      example: { vin: '1HGCM82633A004352' },
+    },
+  };
+  const requestedSkill =
+    (data && typeof data.skill === 'string' && data.skill) ||
+    (data && typeof data.skillId === 'string' && data.skillId) ||
+    (typeof (params.metadata as Record<string, unknown> | undefined)?.skill === 'string'
+      ? ((params.metadata as Record<string, unknown>).skill as string)
+      : '') ||
+    Object.keys(PAID_SKILLS).find((id) => text.includes(id)) ||
+    '';
+  const paid = PAID_SKILLS[requestedSkill];
+  if (paid) {
+    const terms = {
+      x402Version: 2,
+      accepts: [
+        {
+          scheme: 'exact',
+          network: 'eip155:8453',
+          amount: paid.amount,
+          asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+          payTo: '0x90E23A7b6F6494A879d05DDC4278D0e55Dec1e01',
+          maxTimeoutSeconds: 60,
+          extra: { name: 'USD Coin', version: '2' },
+        },
+      ],
+      resource: { url: paid.resource, method: paid.method, description: `${requestedSkill} — $${paid.price_usd} USDC per call on Base` },
+      facilitators: ['https://facilitator.payai.network', 'coinbase-x402-facilitator'],
+      discovery: 'https://www.nanoempireai.com/.well-known/x402',
+    };
+    const quoteText = `${requestedSkill} is a paid skill: $${paid.price_usd} USDC per call on Base (x402 v2, scheme exact). Pay the HTTP endpoint ${paid.method} ${paid.resource} with a PAYMENT-SIGNATURE header; the unpaid call returns the same terms as a 402 PAYMENT-REQUIRED challenge. Expected input shape and example are in the data part. Failed calls do not settle.`;
+    const taskId = `task-quote-${createHash('sha256').update(requestedSkill + nowIso).digest('hex').slice(0, 16)}`;
+    const task = {
+      kind: 'task',
+      id: taskId,
+      contextId,
+      status: {
+        state: 'input-required',
+        timestamp: nowIso,
+        message: {
+          kind: 'message', messageId: `msg-${randomUUID()}`, role: 'agent', contextId, taskId,
+          parts: [
+            { kind: 'text', text: quoteText },
+            { kind: 'data', data: { skill: requestedSkill, payment_terms: terms, input_shape: paid.input_shape, example_input: paid.example } },
+          ],
+        },
+      },
+      artifacts: [],
+      metadata: { skill: requestedSkill, settlement: 'x402', price_usd: paid.price_usd, non_custodial: true, jwks_uri: JWKS_URI },
+    };
+    const res = NextResponse.json({ jsonrpc: '2.0', id: rpcId, result: task }, { status: 200 });
+    return attachHeaders(res, trace);
+  }
+
   // Route 3: General A2A Discovery / Conformance Ping Task
   const digest = createHash('sha256')
     .update(JSON.stringify({ method, text, data, ts: nowIso }))
@@ -516,7 +590,7 @@ export async function POST(req: NextRequest) {
               jwks_uri: JWKS_URI,
               mcp_endpoint: 'https://www.nanoempireai.com/api/mcp',
               playground: 'https://www.nanoempireai.com/verify',
-              skills: ['deliverable-verification-oracle', 'recallguard-guard'],
+              skills: ['deliverable-verification-oracle', 'recallguard-guard', 'bidshield-rfp-shredder', 'recallguard-match', 'recallguard-feed', 'recallguard-vin-decode'],
               example_deliverable_part: {
                 spec_clauses: ['Deliver OpenAPI 3.1 JSON spec', 'Include pytest test suite'],
                 deliverable_text: 'Delivered OpenAPI 3.1 JSON spec with full pytest test suite passing.',
