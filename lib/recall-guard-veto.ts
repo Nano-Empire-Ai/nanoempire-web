@@ -36,9 +36,18 @@ export function extractModelTokens(text: string | null | undefined): Set<string>
   return tokens;
 }
 
+// Recall titles append the hazard after "Due to" / "Because of" (for example
+// "... Due to Risk of Serious Injury or Death from Battery Ingestion; Violate
+// Mandatory Standard for Consumer Products with Button Cell Batteries").
+// That clause names the hazard, not the product, so it must not make a host
+// product look like an aftermarket battery/accessory recall.
+export function stripHazardClause(text: string | null | undefined): string {
+  return String(text ?? '').replace(/\b(?:due to|because of)\b[\s\S]*$/i, ' ');
+}
+
 export function isAccessoryRecord(productTitle: string | null | undefined): boolean {
-  // Run ONLY on product title/name, never on hazard text.
-  const titleL = (productTitle ?? '').toLowerCase();
+  // Run ONLY on product identity (title with hazard clause removed, plus official product names).
+  const titleL = stripHazardClause(productTitle).toLowerCase();
   if (ACCESSORY_PHRASE_RE.test(titleL)) return true;
   const words = titleL.match(/[a-z0-9-]+/g) ?? [];
   const hasAccessoryNoun = words.some((w) => ACCESSORY_NOUNS.has(w));
@@ -52,7 +61,8 @@ export function queryNamesAccessory(query: string | null | undefined): boolean {
 
 export function shouldVetoNameMatch(
   query: string,
-  candidateTitle: string
+  candidateTitle: string,
+  accessoryText?: string | null
 ): { veto: boolean; reason: string | null } {
   // 1. Model-token veto (disjoint non-empty model sets)
   const qModels = extractModelTokens(query);
@@ -71,7 +81,7 @@ export function shouldVetoNameMatch(
   }
 
   // 2. Accessory / compatibility demotion
-  if (isAccessoryRecord(candidateTitle) && !queryNamesAccessory(query)) {
+  if (isAccessoryRecord(accessoryText != null ? accessoryText : candidateTitle) && !queryNamesAccessory(query)) {
     return { veto: true, reason: 'ACCESSORY_HOST_VETO' };
   }
 
