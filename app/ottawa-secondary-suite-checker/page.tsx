@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BASE_QUESTIONS_BEFORE_Q9,
   DUAL_BYLAW_BANNER_COPY,
@@ -15,10 +15,11 @@ import {
 const faqs = [
   ["Can I add a basement apartment in Barrhaven, Kanata, Orléans or Nepean under 2026 zoning?", "In most cases yes, if the house is a detached, semi-detached, duplex, linked-detached or townhouse dwelling on a fully serviced lot and the lot stays at three units or fewer (two total on private services). Ottawa is currently in a dual by-law period (2008-250 and 2026-50 enacted March 11, 2026; more restrictive rule applies while appeals continue). A building permit is required before construction. (City of Ottawa, checked Dec 28, 2026.)"],
   ["What is the minimum ceiling height for a legal basement apartment in Ottawa?", "1.95 metres in the suite's rooms and 1.85 metres under beams and ducts, under the Ontario Building Code (Division B 9.5.3). Measure floor to underside of joists — this is the single most common blocker. (OBC 2024 municipal guide, revised Feb 11, 2026.)"],
-  ["Can I get the Canada Secondary Suite Loan of $80,000 at 2%?", "No — and be careful with sites that say you can. The program was announced in 2024 but Budget 2025 states it 'will not be implemented.' What does exist since Jan 15, 2025 is insured mortgage refinancing for secondary suites: up to 90% of post-renovation value, up to $2M, amortized up to 30 years. The Multigenerational Home Renovation Tax Credit also provides up to $7,500 for a suite for a senior or an adult eligible for the Disability Tax Credit. (Finance Canada Dec 10, 2024; Budget 2025 Annex 3.)"],
+  ["Can I get the Canada Secondary Suite Loan of $80,000 at 2%?", "No — and be careful with sites that say you can. The program was announced in 2024 but Budget 2025 states it 'will not be implemented.' What does exist since Jan 15, 2025 is insured mortgage refinancing for secondary suites: up to 90% of post-renovation value, up to $2M, amortized up to 30 years. The Multigenerational Home Renovation Tax Credit provides up to $7,250 (14.5% of up to $50,000 in qualifying costs) if eligible — a senior or DTC-eligible adult living with a qualifying relation; CRA rules apply. (Finance Canada Dec 10, 2024; Budget 2025 Annex 3; CRA MHRTC pages checked Dec 29, 2026.)"],
   ["What does a legal basement apartment cost in Ottawa, including egress and fire separation?", "Published 2026 Ottawa ranges conflict wildly ($30k–$180k) because scope differs. A realistic planning range for a legal basement suite is $80,000–$120,000, with egress windows roughly $3,500–$6,000 each. Treat any single number without a site visit as marketing. Our feasibility report itemizes your house, not an average."],
-  ["Coach house in Greely, Manotick or Osgoode on septic and well — what blocks it?", "Servicing capacity and private-services caps. On private services (septic and well), lots are capped at one additional unit (two total) regardless of capacity, and added bedrooms can still exceed septic design capacity ($15,000–$35,000 replacement). Coach houses also carry Area D 0.4 ha lot-area, footprint, yard, setback, and height caps. Verify records before paying for drawings."],
+  ["Coach house in Greely, Manotick or Osgoode on septic and well — what blocks it?", "Servicing capacity and private-services caps. On private services (septic and well), lots are capped at one additional unit (two total) regardless of capacity, and added bedrooms can still exceed septic design capacity (full replacement commonly published at $25,000–$50,000+ in 2026 Ontario guides depending on system class; tank-only $5,000–$12,000 — planning ranges, not quotes). Coach houses also carry Area D 0.4 ha lot-area, footprint, yard, setback, and height caps. Verify records before paying for drawings."],
   ["What changed with Ottawa's three-units-as-of-right rules?", "A fully serviced lot with a principal dwelling may have up to two additional dwelling units, three total, where permitted (on private services, the cap is one additional unit / two total). No additional parking space is required, tandem driveway parking is permitted, and front-yard parking for the unit is not allowed. A building permit is still required. (City of Ottawa, checked Dec 28, 2026.)"],
+  ["Can Better Homes Ottawa pay for my rental suite?", "Only partly, and do not budget a suite around it. Better Homes Ottawa is an energy-retrofit loan (up to $125,000 or 10% of assessed value, 4.33% fixed over 20 years, 4% admin fee), and rental suites are capped at 30% of the loan value — about $37,500 only at the full loan amount. Verify current availability and minimums before counting on it. (betterhomesottawa.ca, checked Dec 30, 2026.)"],
   ["Is this checker legal or permit advice?", "No. It is a screening tool based on published City of Ottawa and Ontario Building Code rules, checked Dec 28, 2026. UNKNOWN answers count as flags, never passes. A PASS means 'passes this screen,' not legal approval. Only the City can approve your permit; confirm with a Development Information Officer and a BCIN designer before committing money."],
 ];
 
@@ -28,6 +29,42 @@ export default function Page() {
   const [area, setArea] = useState("");
 
   const evaluation = useMemo(() => evaluateChecker(answers), [answers]);
+  const sessionRef = useRef<string>("");
+  const trackedRef = useRef<Record<string, boolean>>({});
+  const track = (event: string, extra: Record<string, unknown> = {}) => {
+    try {
+      if (!sessionRef.current) sessionRef.current = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      const q = new URLSearchParams(window.location.search);
+      const body = JSON.stringify({
+        event,
+        session_id: sessionRef.current,
+        utm_source: q.get("utm_source") || "direct",
+        utm_medium: q.get("utm_medium") || "",
+        utm_campaign: q.get("utm_campaign") || "",
+        synthetic: q.get("synthetic") === "1" || q.get("utm_source") === "synthetic",
+        ...extra,
+      });
+      if (navigator.sendBeacon) navigator.sendBeacon("/api/checker-events", new Blob([body], { type: "application/json" }));
+      else fetch("/api/checker-events", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
+    } catch {}
+  };
+  useEffect(() => {
+    if (!trackedRef.current.view) { trackedRef.current.view = true; track("checker_view"); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (evaluation.answeredCount > 0 && !trackedRef.current.start) { trackedRef.current.start = true; track("checker_start"); }
+    if (evaluation.done && !trackedRef.current.complete) {
+      trackedRef.current.complete = true;
+      track("checker_complete", {
+        overall: evaluation.overall,
+        pass_count: evaluation.lines.filter((l) => l.displayVerdict === "PASS-screen").length,
+        flag_count: evaluation.lines.filter((l) => l.displayVerdict === "FLAG").length,
+        unknown_count: evaluation.lines.filter((l) => l.displayVerdict === "UNKNOWN").length,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [evaluation.done, evaluation.answeredCount]);
 
   const receipt = useMemo(() => {
     const s = JSON.stringify(answers);
@@ -47,7 +84,7 @@ export default function Page() {
 
   return (
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 20px 80px", fontFamily: "Georgia, 'Times New Roman', serif", color: "#1a1a18", lineHeight: 1.55 }}>
-      <p style={{ fontFamily: "system-ui, sans-serif", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "#8a5a00" }}>Nano Empire AI · Ottawa · Updated Dec 28, 2026</p>
+      <p style={{ fontFamily: "system-ui, sans-serif", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "#8a5a00" }}>Nano Empire AI · Ottawa · Updated Jan 1, 2027</p>
       <h1 style={{ fontSize: 40, lineHeight: 1.15, margin: "8px 0" }}>Can my Ottawa house legally add a suite — and what blocks it?</h1>
       <p style={{ fontSize: 19 }}>Ottawa allows up to <strong>three units on a fully serviced lot</strong> (and up to <strong>two units total on private septic/well</strong>), and a legal basement suite typically costs <strong>$80,000–$120,000</strong> to build. The expensive mistake is paying for drawings before checking the five things that actually block suites: ceiling height, egress, fire separation, servicing, and unit count. This free 2-minute checker screens all of them and gives you a PASS-screen / FLAG / UNKNOWN receipt. <strong>UNKNOWN counts as a flag, never a pass.</strong></p>
 
@@ -140,7 +177,7 @@ export default function Page() {
       <div style={{ fontFamily: "system-ui, sans-serif", display: "grid", gap: 10, maxWidth: 480 }}>
         <input aria-label="Your name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} style={{ padding: 12, fontSize: 16 }} />
         <input aria-label="Neighbourhood or village" placeholder="Neighbourhood / village (e.g. Barrhaven, Greely)" value={area} onChange={(e) => setArea(e.target.value)} style={{ padding: 12, fontSize: 16 }} />
-        <a href={mailto} style={{ background: "#1a1a18", color: "#fff", padding: "14px 18px", textAlign: "center", textDecoration: "none", fontWeight: 700 }}>Email my receipt + request the report</a>
+        <a href={mailto} onClick={() => track("report_interest")} style={{ background: "#1a1a18", color: "#fff", padding: "14px 18px", textAlign: "center", textDecoration: "none", fontWeight: 700 }}>Email my receipt + request the report</a>
         <p style={{ fontSize: 13, color: "#55534a" }}>Opens your email to rob@nanoempireai.com with the receipt attached in the message. Nothing is sent until you press send. No list, no spam.</p>
       </div>
 
@@ -159,6 +196,7 @@ export default function Page() {
         <li><a href="https://www.oshawa.ca/media/hqmd3xjs/obc-guide-to-basement-secondary-suite.pdf">Ontario Building Code 2024 guide to basement secondary suites (municipal summary, revised Feb 11, 2026)</a></li>
         <li><a href="https://www.canada.ca/en/department-finance/news/2024/12/2024-fall-economic-statement-making-it-easier-for-homeowners-to-build-secondary-suites.html">Finance Canada, Dec 10, 2024 — secondary suites announcement</a></li>
         <li><a href="https://budget.canada.ca/2025/report-rapport/anx3-en.html">Budget 2025, Annex 3 — Canada Secondary Suite Loan will not be implemented</a></li>
+        <li><a href="https://betterhomesottawa.ca">Better Homes Ottawa — energy-retrofit loan, rental suites capped at 30% of loan value (checked Dec 30, 2026)</a></li>
       </ul>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) }} />
       <p style={{ marginTop: 40, fontSize: 14, color: "#55534a" }}>Robert Lambert, Nano Empire AI, Greely, Ontario. Information and referral only — no design, permit drawings, legal or tax advice. Prices labelled proposed are not locked.</p>
